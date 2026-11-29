@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-26",
+ "updated": "2026-11-29",
  "items": [
   {
    "id": "ATT-KYE",
@@ -3366,15 +3366,15 @@
      "beds": 2,
      "code": "2 Bed",
      "name": "2 спальни (с выходом в сад 103,5 м²)",
-     "note": "фрихолд, прайс 17.11.2026",
+     "note": "фрихолд, прайс 22.11.2026",
      "count": 78,
      "areaMax": 103.5,
      "areaMin": 93,
      "area_sqm": 93,
      "price_to_thb": 18842000,
-     "price_from_thb": 14947000,
+     "price_from_thb": 15309000,
      "area": 93,
-     "from": 14947000
+     "from": 15309000
     },
     {
      "beds": 2,
@@ -3385,7 +3385,7 @@
      "areaMax": 136,
      "areaMin": 124.5,
      "area_sqm": 124.5,
-     "price_to_thb": 22069000,
+     "price_to_thb": 21496000,
      "price_from_thb": 19999000,
      "area": 124.5,
      "from": 19999000
@@ -3721,12 +3721,12 @@
     {
      "beds": 1,
      "code": "1BM",
-     "free": 81,
+     "free": 77,
      "name": "1 спальня",
      "area_sqm": 30.3,
-     "price_from_thb": 3333700,
+     "price_from_thb": 3622400,
      "area": 30.3,
-     "from": 3333700
+     "from": 3622400
     },
     {
      "beds": 1,
@@ -3801,12 +3801,12 @@
     {
      "beds": 2,
      "code": "2BM",
-     "free": 22,
+     "free": 21,
      "name": "2 спальни",
      "area_sqm": 58.1,
-     "price_from_thb": 6634600,
+     "price_from_thb": 6817500,
      "area": 58.1,
-     "from": 6634600
+     "from": 6817500
     },
     {
      "beds": 2,
