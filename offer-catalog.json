@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29",
+ "updated": "2026-11-30",
  "items": [
   {
    "id": "ATT-KYE",
@@ -1672,8 +1672,89 @@
    "name": "The Title Cielo Rawai · 2 спальни, вторичка",
    "district": "Равай",
    "type": "Кондо",
-   "price_from": 7578947,
-   "units": []
+   "price_from": 6500000,
+   "units": [
+    {
+     "beds": 1,
+     "code": "1BLAC",
+     "free": 1,
+     "name": "1 спальня",
+     "area_sqm": 47,
+     "price_from_thb": 7558583,
+     "area": 47,
+     "from": 7558583
+    },
+    {
+     "beds": 1,
+     "code": "1BLA",
+     "free": 1,
+     "name": "1 спальня",
+     "area_sqm": 48,
+     "price_from_thb": 7930020,
+     "area": 48,
+     "from": 7930020
+    },
+    {
+     "beds": 1,
+     "code": "1BXLC",
+     "free": 1,
+     "name": "1 спальня",
+     "area_sqm": 48.5,
+     "price_from_thb": 6500000,
+     "area": 48.5,
+     "from": 6500000
+    },
+    {
+     "beds": 1,
+     "code": "1BPMC",
+     "free": 1,
+     "name": "1 спальня",
+     "area_sqm": 55.5,
+     "price_from_thb": 8056440,
+     "area": 55.5,
+     "from": 8056440
+    },
+    {
+     "beds": 2,
+     "code": "2BMC",
+     "free": 1,
+     "name": "2 спальни",
+     "area_sqm": 73,
+     "price_from_thb": 12001080,
+     "area": 73,
+     "from": 12001080
+    },
+    {
+     "beds": 2,
+     "code": "2BSAC",
+     "free": 1,
+     "name": "2 спальни",
+     "area_sqm": 77,
+     "price_from_thb": 12732825,
+     "area": 77,
+     "from": 12732825
+    },
+    {
+     "beds": 2,
+     "code": "2BLC",
+     "free": 1,
+     "name": "2 спальни",
+     "area_sqm": 81,
+     "price_from_thb": 12548550,
+     "area": 81,
+     "from": 12548550
+    },
+    {
+     "beds": 2,
+     "code": "2BLAC",
+     "free": 1,
+     "name": "2 спальни",
+     "area_sqm": 85.5,
+     "price_from_thb": 13882575,
+     "area": 85.5,
+     "from": 13882575
+    }
+   ]
   },
   {
    "id": "PLP-CITYGATE-R1",
@@ -2252,8 +2333,29 @@
    "name": "Fantasea Condo Kamala · 1 спальня, вторичка",
    "district": "Камала",
    "type": "Кондо",
-   "price_from": 3600000,
-   "units": []
+   "price_from": 3570000,
+   "units": [
+    {
+     "beds": 1,
+     "code": null,
+     "free": 62,
+     "name": "1 спальня",
+     "area_sqm": 34,
+     "price_from_thb": 3570000,
+     "area": 34,
+     "from": 3570000
+    },
+    {
+     "beds": 2,
+     "code": null,
+     "free": 60,
+     "name": "2 спальни",
+     "area_sqm": 52,
+     "price_from_thb": 5460000,
+     "area": 52,
+     "from": 5460000
+    }
+   ]
   },
   {
    "id": "PLP-FANTASY-RAWAI",
@@ -2491,8 +2593,39 @@
    "name": "The Title Halo 1 Naiyang · 1 спальня, вторичка",
    "district": "Най Янг",
    "type": "Кондо",
-   "price_from": 3700000,
-   "units": []
+   "price_from": 3946800,
+   "units": [
+    {
+     "beds": 1,
+     "code": "A1",
+     "free": 2,
+     "name": "1 спальня",
+     "area_sqm": 36,
+     "price_from_thb": 3946800,
+     "area": 36,
+     "from": 3946800
+    },
+    {
+     "beds": 1,
+     "code": "B1",
+     "free": 2,
+     "name": "1 спальня",
+     "area_sqm": 40,
+     "price_from_thb": 4392300,
+     "area": 40,
+     "from": 4392300
+    },
+    {
+     "beds": 2,
+     "code": null,
+     "free": 1,
+     "name": "2 спальни",
+     "area_sqm": 58.5,
+     "price_from_thb": 6426200,
+     "area": 58.5,
+     "from": 6426200
+    }
+   ]
   },
   {
    "id": "PLP-HERITAGE",
@@ -3079,8 +3212,49 @@
    "name": "The Title Legendary · 2 спальни, вторичка",
    "district": "Банг Тао",
    "type": "Кондо",
-   "price_from": 6600000,
-   "units": []
+   "price_from": 6679500,
+   "units": [
+    {
+     "beds": 1,
+     "code": "L3",
+     "free": 9,
+     "name": "1 спальня",
+     "area_sqm": 50,
+     "price_from_thb": 6858900,
+     "area": 50,
+     "from": 6858900
+    },
+    {
+     "beds": 1,
+     "code": "WN3",
+     "free": 4,
+     "name": "1 спальня",
+     "area_sqm": 52.5,
+     "price_from_thb": 8524200,
+     "area": 52.5,
+     "from": 8524200
+    },
+    {
+     "beds": 1,
+     "code": "WN3",
+     "free": 8,
+     "name": "1 спальня",
+     "area_sqm": 53.5,
+     "price_from_thb": 8583600,
+     "area": 53.5,
+     "from": 8583600
+    },
+    {
+     "beds": 1,
+     "code": "L6",
+     "free": 4,
+     "name": "1 спальня",
+     "area_sqm": 54,
+     "price_from_thb": 8105200,
+     "area": 54,
+     "from": 8105200
+    }
+   ]
   },
   {
    "id": "PLP-LIBERTY",
@@ -3711,7 +3885,7 @@
     {
      "beds": 1,
      "code": "1BS",
-     "free": 67,
+     "free": 66,
      "name": "1 спальня",
      "area_sqm": 28.4,
      "price_from_thb": 3145400,
@@ -3930,49 +4104,49 @@
    "name": "SUN HILLS Layan",
    "district": "Лаян",
    "type": "Кондо",
-   "price_from": 4160500,
+   "price_from": 4218600,
    "units": [
     {
      "beds": 0,
-     "free": 63,
+     "free": 53,
      "name": "Студия",
      "areaMax": 31.4,
      "areaMin": 26.5,
      "area_sqm": 26.5,
-     "price_from_thb": 4160500,
+     "price_from_thb": 4218600,
      "area": 26.5,
-     "from": 4160500
+     "from": 4218600
     },
     {
      "beds": 1,
-     "free": 76,
+     "free": 71,
      "name": "1 спальня",
      "areaMax": 53.4,
      "areaMin": 42.5,
      "area_sqm": 42.5,
-     "price_from_thb": 5907500,
+     "price_from_thb": 6035000,
      "area": 42.5,
-     "from": 5907500
+     "from": 6035000
     },
     {
      "beds": 2,
-     "free": 20,
+     "free": 19,
      "name": "2 спальни",
      "areaMax": 70.4,
      "areaMin": 45,
      "area_sqm": 45,
-     "price_from_thb": 6525000,
+     "price_from_thb": 6570000,
      "area": 45,
-     "from": 6525000
+     "from": 6570000
     },
     {
      "beds": 3,
-     "free": 5,
+     "free": 6,
      "name": "3 спальни",
      "area_sqm": 70.4,
-     "price_from_thb": 11264000,
+     "price_from_thb": 11334400,
      "area": 70.4,
-     "from": 11264000
+     "from": 11334400
     }
    ]
   },
