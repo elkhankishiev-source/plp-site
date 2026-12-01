@@ -167,8 +167,8 @@ CNAME                 привязка домена, не удалять
 ```bash
 # WhatsApp → чат → Экспорт чата → Без медиафайлов → сохранить .txt
 export PLP_WEBHOOK_KEY=...
-python3 build/wa_history.py ~/Downloads/chat.txt PLP-003816 --dry   # посмотреть
-python3 build/wa_history.py ~/Downloads/chat.txt PLP-003816         # залить
+python3 ~/plp-ops/tools/сайт_внутр/wa_history.py ~/Downloads/chat.txt PLP-003816 --dry   # посмотреть
+python3 ~/plp-ops/tools/сайт_внутр/wa_history.py ~/Downloads/chat.txt PLP-003816         # залить
 ```
 
 Даты сохраняются исходные: разговор 2023 года ляжет в ленту 2023 годом.
