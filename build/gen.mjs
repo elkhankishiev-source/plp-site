@@ -1418,6 +1418,9 @@ function objectPage(o, benchmarks, ratesBy, allObjects) {
   })();
   const area = String(areaLabel(o) || '').replace(/(\d)\.(\d)/g, '$1,$2');
   const dl = deadline(o.handover_date);
+  /* 03.12.2026 ВЕРДИКТ #1217: у перепродажи прошедшая дата сдачи = год постройки: «Построен в 2011», не «Сдача 3Q 2011».
+     Переуступка (сдача впереди) и объекты застройщика остаются «Сдача». */
+  const построен = isResaleObj(o) && (daysToHandoverQ(o.handover_date) ?? 0) < 0 ? String(o.handover_date).slice(0, 4) : '';
   const yr = yieldRange(benchmarks, en, o.type);
   const usp = (o.usp || '').trim();
   /* 02.10.2026 Эльнур: «карточка аренды = описание проекта + описание юнита; карточка проекта = общее
@@ -1871,7 +1874,7 @@ function objectPage(o, benchmarks, ratesBy, allObjects) {
     return 'осталось около ' + mo + ' мес.';
   })();
   const progressRows = [
-    { k: 'Срок сдачи', v: dl.ru ? (dl.ru + (leftWord ? ' · ' + leftWord : '')) : '' },
+    { k: построен ? 'Построен' : 'Срок сдачи', v: построен ? 'в ' + построен : dl.ru ? (dl.ru + (leftWord ? ' · ' + leftWord : '')) : '' },
     { k: 'Стадия', v: (GROUP_RU[grp] || '') + (grp !== 'resale' && isResaleObj(o) ? (grp === 'construction' ? ' · переуступка' : ' · перепродажа') : '') },
     { k: 'Отчёт застройщика', v: bpReport ? ('на ' + ruDate(bpReport.on)) : (bpRaw && bpRaw.as_of ? 'на ' + ruDate(bpRaw.as_of) : '') },
     { k: 'Готовность', v: bpReport && bpReport.body['готовность'] ? String(bpReport.body['готовность']) : '' },
@@ -2046,7 +2049,7 @@ function objectPage(o, benchmarks, ratesBy, allObjects) {
     { k: 'Тип', v: t.ru },
     { k: 'Спальни', v: beds },
     { k: 'Площадь', v: area },
-    { k: 'Сдача', v: isRent ? '' : dl.ru },
+    { k: построен ? 'Построен' : 'Сдача', v: isRent ? '' : построен ? 'в ' + построен : dl.ru },
     // 16.09: стадия — одной функцией saleGroup на весь сайт, иначе страница
     // объекта и карточка спорят между собой («старт продаж» против «в продаже»)
     /* 02.10 Эльнур: в аренде стадия, застройщик и юрлицо — лишнее, объект и так в разделе аренды */
