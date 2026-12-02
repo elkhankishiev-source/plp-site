@@ -2219,11 +2219,11 @@ if(dark) i.src='../img/brand/plp-mark-white.png';})();</script>
   ${usp ? '<section class="desc"><h2>' + (uspProject ? 'Об этом объекте' : 'Об объекте') + '</h2><p>' + htmlEsc(noContacts(usp)) + '</p>' +
      (uspEn ? '<details class="desc-en"><summary>In English</summary><p lang="en">' + htmlEsc(uspEn) + '</p></details>' : '') +
      '</section>' : (uspEn ? '<section class="desc" lang="en"><h2>About</h2><p>' + htmlEsc(uspEn) + '</p></section>' : '')}
+  ${facBlock /* 03.12 №531: рендеры проекта и инфраструктура выше планировок и цен (порядок блоков канона 17.09 уточнён) */}
   ${unitsBlock}
   ${isRent ? '' : promoBlock}  <!-- 08.10.2026 Эльнур: «интересно на сайте нет этого графика?» — блок акции был написан, но не вставлен -->
   ${isRent ? '' : payBlock}
   ${isRent ? '' : ownBlock}
-  ${facBlock}
   ${showBlock}
   ${plansBlock /* 03.12 №531 (новее канона 17.09): схемы, поэтажки и мастер-план внизу, после рендеров */}
   ${isRent ? '' : progressBlock}
