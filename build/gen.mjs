@@ -601,6 +601,30 @@ function безНомеровКвартир(list) {
     const n = Object.assign({}, u); delete n.code; delete n.type_code; return n;
   });
 }
+/* 02.12.2026 Эльнур (кнопка «Убрать чертежи с сайта»): номера квартир только в личке с лидом, публично не
+   выкладываем, и для вторички тоже. Чертёж застройщика, в имени файла которого стоит номер квартиры этого же
+   объекта (код типа из его прайса, одни цифры или «PH» с номером), на витрину не идёт: ни в группы фото
+   вшитого каталога, ни в блок планировок страницы, ни в галерею. В базе и R2 файлы остаются для лички.
+   Одна точка: зовётся сразу после загрузки каждой строки objects. Пустая после чистки группа уходит целиком. */
+function чертежиБезНомеров(o) {
+  if (!o) return o;
+  const коды = new Set();
+  for (const f of ['unit_types', 'price_tiers']) for (const t of (Array.isArray(o[f]) ? o[f] : [])) {
+    const к = String(t && t.code != null ? t.code : '').trim();
+    if (к && КОД_НОМЕР_КВАРТИРЫ.test(к)) коды.add(к.toUpperCase());
+  }
+  if (!коды.size) return o;
+  const имя = u => { try { return decodeURIComponent(String(u).split('/').pop() || ''); } catch (e) { return String(u); } };
+  const сНомером = u => имя(u).toUpperCase().split(/[^0-9A-Z]+/).some(т => коды.has(т));
+  const n = Object.assign({}, o);
+  if (Array.isArray(o.gallery_urls)) n.gallery_urls = o.gallery_urls.filter(u => !сНомером(u));
+  if (Array.isArray(o.photo_groups)) n.photo_groups = o.photo_groups
+    .map(g => (g && Array.isArray(g.urls)) ? Object.assign({}, g, { urls: g.urls.filter(u => !сНомером(u)) }) : g)
+    .filter(g => !(g && Array.isArray(g.urls) && !g.urls.length));
+  if (n.main_image_url && сНомером(n.main_image_url)) n.main_image_url = null;
+  if (n.floorplan_url && сНомером(n.floorplan_url)) n.floorplan_url = null;
+  return n;
+}
 function unitsOf(o) {
   /* Типы приходят из разных источников и называют поля по-разному
      (area/area_sqm, beds/bedrooms). Приводим к одному виду, а ставки аренды
@@ -2284,7 +2308,8 @@ async function main() {
     'brochure_url,floorplan_url,video_url,website_url,map_url,current_promo,' +
     'season_rates,occupancy_est_pct,maintenance_fee_thb_sqm,lat,lng,coord_source,last_synced_at,availability,' +
     'first_payment,payment_plan,payment_schedule,main_image_url,gallery_urls,unit_types,price_tiers,build_progress,photo_groups,hot_rank,public_code,' +
-    'plot_area_sqm,built_area_sqm,ownership,amenities,nearby,distance_airport_km,source');
+    'plot_area_sqm,built_area_sqm,ownership,amenities,nearby,distance_airport_km,source')
+    .then(a => (a || []).map(чертежиБезНомеров));
   const benchmarks = await sbGet(env,
     'rental_benchmarks?select=district,unit_type,disp_yield_low_pct,disp_yield_high_pct,net_yield_low_pct,net_yield_high_pct');
 
@@ -2297,7 +2322,8 @@ async function main() {
     'main_image_url,gallery_urls,photo_groups,unit_types,price_tiers,season_rates,rent_price_month_thb,' +
     'plot_area_sqm,built_area_sqm,developer,stage,is_resale,stage_note,sale_started_on,handover_date,parent_object_id' +
     '&and=(or(purpose.eq.' + encodeURIComponent('аренда') + ',purpose.eq.rent),' +
-    'on_site.eq.true)&order=plp_property_id');
+    'on_site.eq.true)&order=plp_property_id')
+    .then(a => (a || []).map(чертежиБезНомеров));
 
   // Ставки посуточной аренды: истина — uk_rates (договор/реальные брони),
   // ниже по иерархии — objects.season_rates собственника. Ниже не переписываем.
@@ -2449,7 +2475,8 @@ async function main() {
   let rentFull = [];
   if (rentIds.length) {
     rentFull = await sbGet(env, 'objects?plp_property_id=in.(' +
-      rentIds.map(encodeURIComponent).join(',') + ')&select=*');
+      rentIds.map(encodeURIComponent).join(',') + ')&select=*')
+      .then(a => (a || []).map(чертежиБезНомеров));
   }
   const seenPage = new Set();
   const pageList = [];
