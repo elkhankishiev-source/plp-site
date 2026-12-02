@@ -736,6 +736,8 @@ function promoShort(o) {
   /* 14.10.2026 Эльнур: скидки для клиентов PL (200/300/400/500 тыс. и ещё 5%) «закреплять в файл не надо, это доп текст УТП»: на витрину не выводим */
   if (/для\s+клиентов\s+Property\s+Library/i.test(t)) return null;
   if (!t || /\(estimated\)/i.test(t) || /^\s*(уточнить|нужно|\[)/i.test(t)) return null;
+  /* 02.12.2026 №360: пометка «ВНУТРЕННЕЕ» в current_promo (Mouana Petite) наружу не идёт ни при каком тексте */
+  if (/ВНУТРЕНН/i.test(t)) return null;
   if (promoIsTimed(t)) return null;
   /* 01.11.2026 решение №360: скидки и спецусловия только в личной переписке, на витрину не выводим (место им objects.financing_options) */
   if (/скидк|discount/i.test(t)) return null;
@@ -1740,6 +1742,7 @@ function objectPage(o, benchmarks, ratesBy, allObjects) {
     /* 14.10.2026 Эльнур: скидки для клиентов PL (200/300/400/500 тыс. и ещё 5%) «закреплять в файл не надо, это доп текст УТП»: на витрину не выводим */
   if (/для\s+клиентов\s+Property\s+Library/i.test(txt)) return '';
     if (/\(estimated\)/i.test(txt)) return '';
+    if (/ВНУТРЕНН/i.test(txt)) return '';   /* 02.12.2026 №360: пометка «ВНУТРЕННЕЕ» наружу не идёт */
     if (promoIsTimed(txt)) return '';
     /* 01.11.2026 решение №360: скидки только в личной переписке, на витрину не выводим */
     if (/скидк|discount/i.test(txt)) return '';
@@ -2316,6 +2319,13 @@ async function main() {
     if (o && o.name) o.name = String(o.name).replace(/\s*\((?=[^()]*,)[^()]*\)\s*$/, '');
   }
 
+  /* 02.12.2026 (Эльнур 02.12 «Ставь от 5,91 млн везде», KUARTZ): тип с available:false (в прайсе застройщика нет свободных)
+     на витрину не идёт: ни в окно, ни на страницу, ни в offer-catalog.json, ни в «от» по спальням. Один фильтр на входе. */
+  for (const arr of [objects, rentals]) for (const o of (arr || [])) for (const k of ['unit_types', 'price_tiers']) {
+    if (!Array.isArray(o && o[k])) continue;
+    const до = o[k].length; o[k] = o[k].filter(x => !(x && x.available === false));
+    if (o[k].length < до) console.log('[gen] Скрыты типы без свободных:', o.public_code, k, до - o[k].length);
+  }
   /* 25.11.2026 №459: коды объектов на витрине, по ним unitsOf отсекает снятые лоты в unit_types родителя */
   for (const arr of [objects, rentals]) for (const o of (arr || [])) if (o && o.public_code) КОДЫ_НА_ВИТРИНЕ.add(String(o.public_code));
   console.log('[gen] Кодов на витрине для отбора лотов:', КОДЫ_НА_ВИТРИНЕ.size);

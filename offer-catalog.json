@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-02",
  "items": [
   {
    "id": "ATT-KYE",
@@ -682,13 +682,17 @@
    "units": [
     {
      "area": "140,50–175,00 м²",
+     "beds": 3,
      "name": "3 спальни",
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 17900000,
      "from": 17900000
     },
     {
      "area": "199,40–213,80 м²",
+     "beds": 4,
      "name": "4 спальни",
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 28000000,
      "from": 28000000
     }
@@ -2046,61 +2050,81 @@
    "units": [
     {
      "area": "52 м²",
+     "beds": 1,
      "name": "1 спальня (A Plus)",
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 11904800,
      "from": 11904800
     },
     {
      "area": "80,53 м²",
+     "beds": 2,
      "name": "2 спальни (A Plus)",
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 16911300,
      "from": 16911300
     },
     {
      "area": "123,71 м²",
+     "beds": 3,
      "name": "3 спальни (A Plus)",
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 25979100,
      "from": 25979100
     },
     {
      "area": "49 м²",
+     "beds": 1,
      "name": "1 спальня (корпус Mango)",
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 9800000,
      "from": 9800000
     },
     {
      "area": "77 м²",
+     "beds": 2,
      "name": "2 спальни (корпус Mango)",
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 14630000,
      "from": 14630000
     },
     {
      "area": "63 м²",
+     "beds": 1,
      "name": "1 спальня (B Plus)",
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 12015600,
      "from": 12015600
     },
     {
      "area": "62,48 м²",
+     "beds": 1,
      "name": "1 спальня (C)",
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 12496000,
      "from": 12496000
     },
     {
      "area": "77,57 м²",
+     "beds": 1,
      "name": "1 спальня (D Plus)",
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 18616800,
      "from": 18616800
     },
     {
      "area": "100,28 м²",
+     "beds": 2,
      "name": "2 спальни (B)",
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 19053200,
      "from": 19053200
     },
     {
      "area": "118,65 м²",
+     "beds": 2,
      "name": "2 спальни (C)",
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 27289500,
      "from": 27289500
     }
@@ -2117,73 +2141,97 @@
    "units": [
     {
      "area": "49 м²",
+     "beds": 1,
      "name": "1 спальня (A)",
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 14100000,
      "from": 14100000
     },
     {
      "area": "62 м²",
+     "beds": 1,
      "name": "1 спальня (B)",
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 13900000,
      "from": 13900000
     },
     {
      "area": "63 м²",
+     "beds": 1,
      "name": "1 спальня (C)",
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 17800000,
      "from": 17800000
     },
     {
      "area": "79 м²",
+     "beds": 2,
      "name": "2 спальни (A)",
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 20700000,
      "from": 20700000
     },
     {
      "area": "100 м²",
+     "beds": 2,
      "name": "2 спальни (B)",
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 22300000,
      "from": 22300000
     },
     {
      "area": "100 м²",
+     "beds": 2,
      "name": "2 спальни (D)",
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 23600000,
      "from": 23600000
     },
     {
      "area": "111 м²",
+     "beds": 2,
      "name": "2 спальни (B Plus)",
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 22500000,
      "from": 22500000
     },
     {
      "area": "122 м²",
+     "beds": 3,
      "name": "3 спальни (A)",
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 26654100,
      "from": 26654100
     },
     {
      "area": "161 м²",
+     "beds": 3,
      "name": "3 спальни (B Plus)",
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 35700000,
      "from": 35700000
     },
     {
      "area": "133 м²",
+     "beds": 2,
      "name": "пентхаус 2 спальни",
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 46800000,
      "from": 46800000
     },
     {
      "area": "200 м²",
+     "beds": 3,
      "name": "пентхаус 3 спальни (Plus)",
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 70300000,
      "from": 70300000
     },
     {
      "area": "223 м²",
+     "beds": 4,
      "name": "4 спальни (A)",
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 64900000,
      "from": 64900000
     }
@@ -2200,37 +2248,49 @@
    "units": [
     {
      "area": "72–75 м²",
+     "beds": 1,
      "name": "1 спальня",
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 21600000,
      "from": 21600000
     },
     {
      "area": "105–132 м²",
+     "beds": 2,
      "name": "2 спальни",
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 31800000,
      "from": 31800000
     },
     {
      "area": "179–229,5 м²",
+     "beds": 3,
      "name": "3 спальни",
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 62650000,
      "from": 62650000
     },
     {
      "area": "190 м²",
+     "beds": 3,
      "name": "дуплекс 3 спальни",
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 66500000,
      "from": 66500000
     },
     {
      "area": "260 м²",
+     "beds": 2,
      "name": "пентхаус 2 спальни",
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 72800000,
      "from": 72800000
     },
     {
      "area": "381 м²",
+     "beds": 4,
      "name": "пентхаус 4 спальни",
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 110490000,
      "from": 110490000
     }
@@ -2265,54 +2325,59 @@
    "price_from": 4788784,
    "units": [
     {
+     "beds": 1,
      "name": "1 спальня",
      "area_sqm": 32.89,
      "bedrooms": 1,
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 4788784,
      "freehold_from_thb": 5507102,
      "area": 32.89,
-     "from": 4788784,
-     "beds": 1
+     "from": 4788784
     },
     {
+     "beds": 1,
      "name": "1 спальня",
      "area_sqm": 44.84,
      "bedrooms": 1,
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 6528704,
      "freehold_from_thb": 7508010,
      "area": 44.84,
-     "from": 6528704,
-     "beds": 1
+     "from": 6528704
     },
     {
+     "beds": 2,
      "name": "2 спальни",
      "area_sqm": 46.53,
      "bedrooms": 2,
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 6886440,
      "freehold_from_thb": 7919406,
      "area": 46.53,
-     "from": 6886440,
-     "beds": 2
+     "from": 6886440
     },
     {
+     "beds": 2,
      "name": "2 спальни",
      "area_sqm": 60.09,
      "bedrooms": 2,
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 8749104,
      "freehold_from_thb": 10061470,
      "area": 60.09,
-     "from": 8749104,
-     "beds": 2
+     "from": 8749104
     },
     {
+     "beds": 4,
      "name": "4 спальни",
      "area_sqm": 176.35,
      "bedrooms": 4,
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 26099800,
      "freehold_from_thb": 30014770,
      "area": 176.35,
-     "from": 26099800,
-     "beds": 4
+     "from": 26099800
     }
    ]
   },
@@ -3020,77 +3085,77 @@
    "name": "KUARTZ, Карон",
    "district": "Карон",
    "type": "Кондо",
-   "price_from": 5767967,
+   "price_from": 5911594,
    "units": [
     {
+     "beds": 1,
      "code": "1 Bedroom",
      "name": "1 спальня",
      "units": 70,
+     "beds_src": "из названия типа 30.11",
      "price_to_thb": 7699260,
-     "price_from_thb": 5767967,
-     "from": 5767967
+     "price_from_thb": 5911594,
+     "from": 5911594
     },
     {
+     "beds": 1,
      "code": "1 Bedroom Mirror",
      "name": "1 спальня Mirror",
      "units": 25,
-     "price_to_thb": 7093864,
-     "price_from_thb": 5806306,
-     "from": 5806306
+     "beds_src": "из названия типа 30.11",
+     "price_to_thb": 6869024,
+     "price_from_thb": 6005681,
+     "from": 6005681
     },
     {
+     "beds": 1,
      "code": "1 Bedroom Corner",
      "name": "1 спальня угловая",
      "units": 9,
-     "price_to_thb": 7227873,
+     "beds_src": "из названия типа 30.11",
+     "price_to_thb": 6582309,
      "price_from_thb": 6079499,
      "from": 6079499
     },
     {
+     "beds": 1,
      "code": "1 Bedroom Plus",
      "name": "1 спальня плюс",
      "units": 38,
+     "beds_src": "из названия типа 30.11",
      "price_to_thb": 11175447,
-     "price_from_thb": 8289744,
-     "from": 8289744
+     "price_from_thb": 8538894,
+     "from": 8538894
     },
     {
+     "beds": 1,
      "code": "1 Bedroom Plus Corner",
      "name": "1 спальня плюс угловая",
      "units": 29,
-     "price_to_thb": 11217874,
-     "price_from_thb": 8233489,
-     "from": 8233489
+     "beds_src": "из названия типа 30.11",
+     "price_to_thb": 10577234,
+     "price_from_thb": 8638676,
+     "from": 8638676
     },
     {
+     "beds": 2,
      "code": "2 Bedrooms Corner",
      "name": "2 спальни угловая",
      "units": 11,
-     "price_to_thb": 12906880,
-     "price_from_thb": 10697129,
-     "from": 10697129
+     "beds_src": "из названия типа 30.11",
+     "price_to_thb": 12659805,
+     "price_from_thb": 11384409,
+     "from": 11384409
     },
     {
-     "code": "2 Bedrooms Penthouse",
-     "name": "пентхаус 2 спальни",
-     "units": 3,
-     "price_from_thb": 13984978,
-     "from": 13984978
-    },
-    {
-     "code": "2 Bedrooms Plus Penthouse",
-     "name": "пентхаус 2 спальни плюс",
-     "units": 1,
-     "price_from_thb": 19184618,
-     "from": 19184618
-    },
-    {
+     "beds": 2,
      "code": "2 Bedrooms Plus Corner Penthouse",
      "name": "пентхаус 2 спальни плюс угловой",
      "units": 3,
+     "beds_src": "из названия типа 30.11",
      "price_to_thb": 21184053,
-     "price_from_thb": 17948663,
-     "from": 17948663
+     "price_from_thb": 21184053,
+     "from": 21184053
     }
    ]
   },
@@ -3433,7 +3498,9 @@
    "units": [
     {
      "area": "234,47 м²",
+     "beds": 3,
      "name": "3 спальни, 4 санузла (стандартная вилла, участок 200 м²)",
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 16970000,
      "from": 16970000
     }
@@ -3447,6 +3514,16 @@
    "district": "Банг Тао",
    "type": "Вилла",
    "price_from": 13048000,
+   "units": []
+  },
+  {
+   "id": "PLP-MOUANA-MAIKHAO",
+   "pub": "PLP-MOUANA-MAIKHAO",
+   "url": "https://property-library.com/object/mouana-maikhao",
+   "name": "Mouana Petite Mai Khao",
+   "district": "Май Кхао",
+   "type": "Вилла",
+   "price_from": 10200000,
    "units": []
   },
   {
@@ -3734,8 +3811,10 @@
    "price_from": 6350000,
    "units": [
     {
+     "beds": 0,
      "name": "Студия",
      "area_sqm": 37.67,
+     "beds_src": "из названия типа 30.11",
      "price_from_thb": 6350000,
      "area": 37.67,
      "from": 6350000
