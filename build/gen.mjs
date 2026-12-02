@@ -509,7 +509,7 @@ function buildCatalog(objects, benchmarks, preserve) {
       // (минимальная цена на каждый тип спальни) — Эльнур 05.09: «продаётся
       // проект, а что там можно купить». Цены и площади — из price_tiers,
       // ничего не досочиняем.
-      units: unitsOf(o),
+      units: безНомеровКвартир(unitsOf(o)),
       // Витрина «горячие предложения»: порядок задаём вручную в базе (hot_rank).
       hot: (o.hot_rank === 0 || o.hot_rank) ? Number(o.hot_rank) : null,
       // Ход стройки и разделы снимков — показываем, если застройщик их дал.
@@ -588,6 +588,19 @@ function thumbUrl(u, w, q) {
    Снятый с витрины лот (on_site=false) не должен жить в окне, на странице родителя и в offer-catalog.json.
    Набор заполняется в main() кодами всех объектов on_site=true (продажа и аренда); код вида PLP-… вне набора отбрасываем. */
 const КОДЫ_НА_ВИТРИНЕ = new Set();
+/* 02.12.2026 НЕ_ДЕЛАТЬ №6 («номер юнита на витрине запрещён железно»), ВЕРДИКТ #1201: у части проектов
+   застройщик в прайсе подписывает тип номером квартиры (одни цифры или «PH» с номером пентхауса) вместо кода
+   планировки. Внутри сборки код нужен: по нему planFor ставит чертёж.
+   Наружу (вшитый каталог страниц и offer-catalog.json) такой код не выводим: окно сайта поле code не читает.
+   Код планировки (1BM, 2BLC, «1 Bedroom») и публичный код дочерней карточки (PLP-…) остаются. */
+const КОД_НОМЕР_КВАРТИРЫ = /^(?:\d+|PH\d.*)$/i;
+function безНомеровКвартир(list) {
+  if (!Array.isArray(list)) return list;
+  return list.map(u => {
+    if (!u || !КОД_НОМЕР_КВАРТИРЫ.test(String(u.code == null ? '' : u.code).trim())) return u;
+    const n = Object.assign({}, u); delete n.code; delete n.type_code; return n;
+  });
+}
 function unitsOf(o) {
   /* Типы приходят из разных источников и называют поля по-разному
      (area/area_sqm, beds/bedrooms). Приводим к одному виду, а ставки аренды
@@ -1121,7 +1134,7 @@ function buildRentals(objects, preserve, ratesBy) {
         ? o.photo_groups.map(g => Object.assign({}, g, {
             urls: Array.isArray(g.urls) ? g.urls.map(u => thumbUrl(u, 1280, 78)) : g.urls }))
         : null,
-      units: unitsOf(o),
+      units: безНомеровКвартир(unitsOf(o)),
       // ставки: что реально известно; чего нет — остаётся null, не выдумываем
       ...rentRates(o, ratesBy),
     };
@@ -2485,7 +2498,7 @@ async function main() {
     district: DISTRICT_RU[o.district || ''] || o.district || '',
     type: typeLabel(o.type).ru,
     price_from: o.price_from_thb || null,
-    units: unitsOf(o) || [],
+    units: безНомеровКвартир(unitsOf(o) || []),
   })).filter(x => x.id && x.name);
   fs.writeFileSync(path.join(ROOT, 'offer-catalog.json'),
     JSON.stringify({ updated: new Date().toISOString().slice(0, 10), items: offerCat }, null, 1));
