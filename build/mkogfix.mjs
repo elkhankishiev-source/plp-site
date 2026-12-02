@@ -70,7 +70,11 @@ for (const [f, имя] of Object.entries(ГЛАВНЫЕ)) {
   const карточка = 'img/og/page-' + имя + '.jpg';
   задания.push([f, fs.existsSync(path.join(ROOT, карточка)) ? карточка : ФИРМЕННАЯ]);
 }
-for (const f of fs.readdirSync(path.join(ROOT, 'guide'))) if (f.endsWith('.html')) задания.push(['guide/' + f, ФИРМЕННАЯ]);
+/* 02.12.2026 (дело 6719): у материала справочника своя обложка img/og/guide-<slug>.jpg (первая страница его PDF), у статей — фирменная. */
+for (const f of fs.readdirSync(path.join(ROOT, 'guide'))) if (f.endsWith('.html')) {
+  const своя = 'img/og/guide-' + f.replace(/\.html$/, '') + '.jpg';
+  задания.push(['guide/' + f, fs.existsSync(path.join(ROOT, своя)) ? своя : ФИРМЕННАЯ]);
+}
 for (const f of fs.readdirSync(path.join(ROOT, 'districts'))) if (f.endsWith('.html')) {
   const код = РАЙОНЫ[f.replace(/\.html$/, '')];
   задания.push(['districts/' + f, код && fs.existsSync(path.join(ROOT, 'img', код + '.jpg')) ? 'img/' + код + '.jpg' : ФИРМЕННАЯ]);

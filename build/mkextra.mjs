@@ -51,7 +51,7 @@ function rentCatalogOnly(){
 }
 const wrapSection = inner => inner ? `<section style="padding-top:26px"><div class="container">${inner}</div></section>` : '';
 
-function page({file,depth,title,desc,body,jsonld}){
+function page({file,depth,title,desc,body,jsonld,ogTop}){
   let html=head+'\n'+body+'\n'+ПОДВАЛ+'\n'+tail;
   const url=SITE+'/'+file.replace(/(^|\/)index\.html$/,'$1'); // 16.10: /guide/ вместо /guide/index
   html=html.replace(/<title>[\s\S]*?<\/title>/,'<title>'+esc(title)+'</title>');
@@ -65,6 +65,15 @@ function page({file,depth,title,desc,body,jsonld}){
   html=html.replace(/href="#(why|sale|rent|map|quiz|about|faq|do|steps|contacts)"/g,'href="'+up+'index.html#$1"');
   if(depth) html=html.replace(/(href|src)="(img\/|favicon|buy\.html|rent\.html|owner\.html|management\.html|add-property\.html|about\.html|districts\/|guide\/|offer\.html|privacy\.html|rules\.html|terms\.html|index\.html)/g,'$1="../$2');
   if(jsonld) html=html.replace('</head>','<script type="application/ld+json">'+JSON.stringify(jsonld)+'</script>\n</head>');
+  /* 02.12.2026 (дело 6719): шапка главной ставит og-метки после 5 КБ, мессенджер может не дочитать до картинки превью.
+     ogTop переносит блок Open Graph сразу за viewport. Включён только у материалов ниже, у остальных страниц всё как было. */
+  if(ogTop){
+    const a=html.indexOf('<!-- Open Graph -->'), b=html.indexOf('<!-- Twitter -->');
+    const v=html.match(/<meta name="viewport"[^>]*>\n?/);
+    if(a<0||b<a||!v) throw new Error('ogTop: в шапке главной нет блока Open Graph или viewport — '+file);
+    const og=html.slice(a,b); html=html.slice(0,a)+html.slice(b);
+    const at=html.indexOf(v[0])+v[0].length; html=html.slice(0,at)+og+html.slice(at);
+  }
   fs.writeFileSync(path.join(ROOT,file),html);
   return file;
 }
@@ -278,6 +287,52 @@ for(const f of faq){
     body,
     jsonld:{'@context':'https://schema.org','@type':'FAQPage','mainEntity':faq.map(f=>({'@type':'Question',
       'name':f.q,'acceptedAnswer':{'@type':'Answer','text':f.a}}))}}));
+}
+/* Материалы лиду на сайте (дело 6719 «OSTRO 4/4»; «го» Эльнура 02.12 кнопкой «Падение на сайт ссылкой (Рекомендую)»).
+   Текст один с PDF: build/guide_materials.json выгружает сборщик PDF (~/plp-ops/черновики/ostro_6719/сборка.py),
+   PDF лежат рядом в guide/<slug>.pdf. Руками страницу не править: правка в сборщике, затем json, PDF и эта сборка.
+   Ссылки на эти страницы даёт матрица сомнений (канон 156); в оглавление справочника не входят. */
+{
+  const mats=JSON.parse(fs.readFileSync(path.join(ROOT,'build/guide_materials.json'),'utf8'));
+  const rowsHTML=rows=>rows.length?`<dl style="margin:14px 0 0">${rows.map(([k,v])=>
+    `<div style="display:grid;grid-template-columns:minmax(90px,130px) 1fr;gap:4px 16px;padding:10px 0;border-top:1px solid var(--line,rgba(128,128,120,.3))">`+
+    `<dt style="font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;opacity:.75;padding-top:2px">${esc(k)}</dt>`+
+    `<dd style="margin:0;font-size:17px;line-height:1.6">${esc(v)}</dd></div>`).join('')}</dl>`:'';
+  const riskHTML=r=>r?`<p style="margin:18px 0 0;padding:12px 16px;border-left:4px solid #B4533A;font-size:16px;line-height:1.55">${esc(r)}</p>`:'';
+  for(const [slug,m] of Object.entries(mats)){
+    const [eyebrow,h1,lead,intro]=m.hero;
+    const pdf=`<div class="hero-cta" style="margin:0 0 8px"><a class="btn btn-primary" href="${esc(m.pdf)}" download>Скачать PDF</a></div>`;
+    const map=m.map?`<h2 style="font-size:24px;margin:30px 0 4px"><span class="kicker" style="display:block;margin:0 0 4px">${esc(m.map.eyebrow)}</span>${esc(m.map.h)}</h2>
+    <figure style="margin:14px 0 0"><img src="../${esc(m.map.img)}" alt="${esc(m.map.h)}" width="1000" height="1250" loading="lazy" decoding="async"
+      style="width:100%;max-width:520px;height:auto;border-radius:18px;display:block"><figcaption style="font-size:13px;line-height:1.45;margin-top:8px;opacity:.7">${esc(m.map.cap)}</figcaption></figure>`:'';
+    const secs=m.sections.map(s=>`<h2 style="font-size:24px;margin:34px 0 4px"><span class="kicker" style="display:block;margin:0 0 4px">0${s.n} · ${esc(s.eyebrow)}</span>${esc(s.h)}</h2>
+    ${s.crit?`<p style="font-size:17px;line-height:1.6;margin:10px 0 0">${esc(s.crit)}</p>`:''}${rowsHTML(s.rows)}
+    ${s.projs.map(p=>`<h3 style="font-size:20px;margin:22px 0 0"><span style="display:block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:2px">${esc(p.where)}</span>${esc(p.name)}</h3>${rowsHTML(p.rows)}`).join('')}
+    ${riskHTML(s.risk)}`).join('\n');
+    const body=`<section style="padding-bottom:0"><div class="container" style="max-width:760px">
+    <p class="kicker">${esc(eyebrow)}</p>
+    <h1 style="font-size:clamp(26px,3.8vw,38px);margin:0 0 16px">${esc(h1)}</h1>
+    <p style="font-size:19px;line-height:1.6;margin:0 0 10px;font-weight:600">${esc(lead)}</p>
+    <p style="font-size:17px;line-height:1.65;margin:0 0 18px">${esc(intro)}</p>
+    ${pdf}
+    ${map}
+    ${secs}
+    <p style="font-size:19px;line-height:1.6;margin:32px 0 0;font-weight:600">${esc(m.final)}</p>
+    <div style="background:var(--green-soft);border-radius:18px;padding:18px 20px;margin:24px 0">
+      <p style="margin:0 0 12px;font-size:15px">Разберём вашу задачу и пришлём расчёт по конкретным объектам.</p>
+      <div class="hero-cta" style="margin:0">
+        <a class="btn btn-primary" href="https://t.me/elnurphuket_bot?start=faq" target="_blank" rel="noopener">Получить расчёт</a>
+        <a class="btn btn-ghost" href="${esc(m.pdf)}" download>Скачать PDF</a>
+      </div>
+    </div>
+    <p style="font-size:13px;line-height:1.5;opacity:.7;margin:0">${esc(m.copy)}</p>
+  </div></section>`;
+    const t=(h1+' | Property Library').length<=65 ? h1+' | Property Library' : h1;
+    let d=lead+' '+intro; if(d.length>158){ d=d.slice(0,157); const p=d.lastIndexOf(' '); if(p>100) d=d.slice(0,p); d=d.replace(/[\s,;:—-]+$/,'')+'…'; }
+    made.push(page({file:'guide/'+slug+'.html',depth:1,title:t,desc:d,body,ogTop:true,
+      jsonld:{'@context':'https://schema.org','@type':'Article','headline':h1,'description':lead,'inLanguage':'ru',
+        'image':SITE+'/img/og/guide-'+slug+'.jpg','author':{'@type':'Organization','name':'Property Library Phuket'}}}));
+  }
 }
 console.log('создано страниц:',made.length);
 console.log(made.join('\n'));
