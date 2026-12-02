@@ -601,28 +601,61 @@ function безНомеровКвартир(list) {
     const n = Object.assign({}, u); delete n.code; delete n.type_code; return n;
   });
 }
-/* 02.12.2026 Эльнур (кнопка «Убрать чертежи с сайта»): номера квартир только в личке с лидом, публично не
-   выкладываем, и для вторички тоже. Чертёж застройщика, в имени файла которого стоит номер квартиры этого же
-   объекта (код типа из его прайса, одни цифры или «PH» с номером), на витрину не идёт: ни в группы фото
-   вшитого каталога, ни в блок планировок страницы, ни в галерею. В базе и R2 файлы остаются для лички.
-   Одна точка: зовётся сразу после загрузки каждой строки objects. Пустая после чистки группа уходит целиком. */
-function чертежиБезНомеров(o) {
+/* 03.12.2026 решение Эльнура №531 (уточняет 02.12 «Убрать чертежи с сайта» и НЕ_ДЕЛАТЬ №6): номер квартиры
+   публично нельзя только в карточке одного объекта вторички (перепродажа не от застройщика) и аренды.
+   Поэтажные чертежи, мастер-план и генплан застройщика с номерами показываем, не замазываем.
+   Порядок фото проекта: рендеры проекта и инфраструктуры → планировки квартир → схемы, поэтажки, мастер-план внизу.
+   Одна точка фотоВитрины(o), зовётся сразу после загрузки каждой строки objects (продажа, аренда, полная аренда):
+   1) лист застройщика с его контактами (фото_витрина.вид = «контакты») на витрину не идёт (правило «PDF застройщика
+      без контактов», 24.11); 2) один и тот же кадр под двумя именами (одинаковый хэш в имени файла) остаётся один раз,
+      с более полным именем: по метражу в имени planFor ставит чертёж к цене; 3) чертёж, в имени которого номер квартиры
+      этого объекта (код типа из прайса, одни цифры или «PH» с номером): у вторички и аренды уходит совсем, у проекта
+      застройщика переезжает в группу «Поэтажные планы» внизу страницы, мимо карточек цен; 4) группы по порядку №531.
+   В базе и R2 файлы не меняются. Пустая после чистки группа уходит целиком. */
+const ФОТО_С_КОНТАКТАМИ = new Set();
+const ГРУППА_СХЕМЫ = /master|мастер|siteplan|генплан|floorplans|поэтаж|схем/i;
+function рангГруппы(g) {
+  const k = String((g && g.key) || '') + ' ' + String((g && g.name) || '');
+  if (ГРУППА_СХЕМЫ.test(k)) return 2;
+  if (/plan|план|unit|тип/i.test(k)) return 1;
+  return 0;
+}
+function фотоВитрины(o) {
   if (!o) return o;
+  const имя = u => { try { return decodeURIComponent(String(u).split('/').pop() || ''); } catch (e) { return String(u); } };
+  const скрыть = u => ФОТО_С_КОНТАКТАМИ.has(ключФото(u));
+  const хэш = u => { const m = /-([0-9a-f]{8})(?:-(?:760|1600))?\.[a-z0-9]+$/i.exec(String(u)); return m ? m[1].toLowerCase() : ключФото(u); };
+  const безПовторов = urls => {
+    const лучш = new Map();
+    for (const u of urls) { const h = хэш(u); if (!лучш.has(h) || имя(u).length > имя(лучш.get(h)).length) лучш.set(h, u); }
+    const out = [], было = new Set();
+    for (const u of urls) { const h = хэш(u); if (было.has(h)) continue; было.add(h); out.push(лучш.get(h)); }
+    return out;
+  };
   const коды = new Set();
   for (const f of ['unit_types', 'price_tiers']) for (const t of (Array.isArray(o[f]) ? o[f] : [])) {
     const к = String(t && t.code != null ? t.code : '').trim();
     if (к && КОД_НОМЕР_КВАРТИРЫ.test(к)) коды.add(к.toUpperCase());
   }
-  if (!коды.size) return o;
-  const имя = u => { try { return decodeURIComponent(String(u).split('/').pop() || ''); } catch (e) { return String(u); } };
-  const сНомером = u => имя(u).toUpperCase().split(/[^0-9A-Z]+/).some(т => коды.has(т));
+  const сНомером = u => коды.size > 0 && имя(u).toUpperCase().split(/[^0-9A-Z]+/).some(т => коды.has(т));
+  const частный = o.is_resale === true || /^(аренда|rent)$/i.test(String(o.purpose || ''));
   const n = Object.assign({}, o);
-  if (Array.isArray(o.gallery_urls)) n.gallery_urls = o.gallery_urls.filter(u => !сНомером(u));
-  if (Array.isArray(o.photo_groups)) n.photo_groups = o.photo_groups
-    .map(g => (g && Array.isArray(g.urls)) ? Object.assign({}, g, { urls: g.urls.filter(u => !сНомером(u)) }) : g)
-    .filter(g => !(g && Array.isArray(g.urls) && !g.urls.length));
-  if (n.main_image_url && сНомером(n.main_image_url)) n.main_image_url = null;
-  if (n.floorplan_url && сНомером(n.floorplan_url)) n.floorplan_url = null;
+  if (Array.isArray(o.gallery_urls)) n.gallery_urls = безПовторов(o.gallery_urls.filter(u => !скрыть(u) && !(частный && сНомером(u))));
+  if (Array.isArray(o.photo_groups)) {
+    const вниз = [];
+    let gs = o.photo_groups.map(g => {
+      if (!(g && Array.isArray(g.urls))) return g;
+      let urls = безПовторов(g.urls.filter(u => !скрыть(u)));
+      if (частный) urls = urls.filter(u => !сНомером(u));
+      else if (рангГруппы(g) === 1) { вниз.push(...urls.filter(сНомером)); urls = urls.filter(u => !сНомером(u)); }
+      return Object.assign({}, g, { urls });
+    });
+    if (вниз.length) gs.push({ key: 'floorplans', name: 'Поэтажные планы', urls: вниз });
+    gs = gs.filter(g => !(g && Array.isArray(g.urls) && !g.urls.length));
+    n.photo_groups = gs.map((g, i) => [g, i]).sort((x, y) => рангГруппы(x[0]) - рангГруппы(y[0]) || x[1] - y[1]).map(x => x[0]);
+  }
+  if (n.main_image_url && (скрыть(n.main_image_url) || (частный && сНомером(n.main_image_url)))) n.main_image_url = null;
+  if (n.floorplan_url && (скрыть(n.floorplan_url) || (частный && сНомером(n.floorplan_url)))) n.floorplan_url = null;
   return n;
 }
 function unitsOf(o) {
@@ -1644,7 +1677,7 @@ function objectPage(o, benchmarks, ratesBy, allObjects) {
   const planShots = (Array.isArray(o.photo_groups) ? o.photo_groups : [])
     .filter(g => g && Array.isArray(g.urls) &&
       /plan|план|unit|тип/i.test(String(g.key || '') + ' ' + String(g.name || '')) &&
-      !/master|мастер|siteplan|генплан/i.test(String(g.key || '') + ' ' + String(g.name || '')))
+      !ГРУППА_СХЕМЫ.test(String(g.key || '') + ' ' + String(g.name || '')))   /* 03.12 №531: поэтажки и мастер-план внизу, не у цен */
     .flatMap(g => g.urls.filter(u => typeof u === 'string'));
   /* 16.09 Эльнур: «сохраняй имена чертежей и свяжи их с типами». Имена теперь не
      обезличиваются при заливке (tools/photos.py), а в прайсе у каждого типа есть код
@@ -1886,10 +1919,13 @@ function objectPage(o, benchmarks, ratesBy, allObjects) {
       '<img src="' + htmlEsc(thumbUrl(u, w || 620, 74)) + '" alt="" loading="lazy" decoding="async"></a>').join('') + '</div>';
   }
 
-  /* мастер-план — про весь проект, чертежи квартир — рядом с ценой на них */
-  const masterGroups = groupBy(/master|мастер|siteplan|генплан/i);
+  /* мастер-план — про весь проект, чертежи квартир — рядом с ценой на них.
+     03.12 №531: поэтажные планы и мастер-план одним блоком внизу, после всех рендеров (инфраструктура, шоу-рум). */
+  const masterGroups = groupBy(ГРУППА_СХЕМЫ);
+  const естьПоэтажки = masterGroups.some(g => /floorplans|поэтаж/i.test(String(g.key || '') + ' ' + String(g.name || '')));
+  const естьМастер = masterGroups.some(g => !/floorplans|поэтаж/i.test(String(g.key || '') + ' ' + String(g.name || '')));
   const plansBlock = masterGroups.length
-    ? '<section class="desc"><h2>Мастер-план</h2>' +
+    ? '<section class="desc"><h2>' + (естьПоэтажки ? (естьМастер ? 'Поэтажные планы и мастер-план' : 'Поэтажные планы') : 'Мастер-план') + '</h2>' +
       masterGroups.map(g => shotGrid(g.urls)).join('') +
       '<p class="fine">Нажмите на изображение, чтобы открыть крупно.</p></section>'
     : '';
@@ -2184,12 +2220,12 @@ if(dark) i.src='../img/brand/plp-mark-white.png';})();</script>
      (uspEn ? '<details class="desc-en"><summary>In English</summary><p lang="en">' + htmlEsc(uspEn) + '</p></details>' : '') +
      '</section>' : (uspEn ? '<section class="desc" lang="en"><h2>About</h2><p>' + htmlEsc(uspEn) + '</p></section>' : '')}
   ${unitsBlock}
-  ${plansBlock}
   ${isRent ? '' : promoBlock}  <!-- 08.10.2026 Эльнур: «интересно на сайте нет этого графика?» — блок акции был написан, но не вставлен -->
   ${isRent ? '' : payBlock}
   ${isRent ? '' : ownBlock}
   ${facBlock}
   ${showBlock}
+  ${plansBlock /* 03.12 №531 (новее канона 17.09): схемы, поэтажки и мастер-план внизу, после рендеров */}
   ${isRent ? '' : progressBlock}
   ${isRent ? '' : `<div class="yield">
     <div class="num">${yr.low}${DASH}${yr.high}%</div>
@@ -2307,6 +2343,9 @@ async function main() {
     for (const x of (await sbGet(env, encodeURIComponent('фото_витрина') + '?select=url&' + encodeURIComponent('вид') + '=neq.' + encodeURIComponent('парадный') + '&limit=20000')) || [])
       НЕ_ПАРАДНЫЕ.add(x.url);
     console.log('[витрина] не парадных фото: ' + НЕ_ПАРАДНЫЕ.size);
+    for (const x of (await sbGet(env, encodeURIComponent('фото_витрина') + '?select=url&' + encodeURIComponent('вид') + '=eq.' + encodeURIComponent('контакты') + '&limit=20000')) || [])
+      ФОТО_С_КОНТАКТАМИ.add(ключФото(x.url));
+    console.log('[витрина] листов с контактами застройщика: ' + ФОТО_С_КОНТАКТАМИ.size);
   } catch (e) { console.log('[витрина] разметка фото не прочиталась: ' + String(e.message || e).slice(0, 80)); }
   const objects = await sbGet(env,
     'objects?on_site=eq.true&purpose=not.in.(' + encodeURIComponent('аренда') + ',rent)' +
@@ -2319,7 +2358,7 @@ async function main() {
     'season_rates,occupancy_est_pct,maintenance_fee_thb_sqm,lat,lng,coord_source,last_synced_at,availability,' +
     'first_payment,payment_plan,payment_schedule,main_image_url,gallery_urls,unit_types,price_tiers,build_progress,photo_groups,hot_rank,public_code,' +
     'plot_area_sqm,built_area_sqm,ownership,amenities,nearby,distance_airport_km,source')
-    .then(a => (a || []).map(чертежиБезНомеров));
+    .then(a => (a || []).map(фотоВитрины));
   const benchmarks = await sbGet(env,
     'rental_benchmarks?select=district,unit_type,disp_yield_low_pct,disp_yield_high_pct,net_yield_low_pct,net_yield_high_pct');
 
@@ -2333,7 +2372,7 @@ async function main() {
     'plot_area_sqm,built_area_sqm,developer,stage,is_resale,stage_note,sale_started_on,handover_date,parent_object_id' +
     '&and=(or(purpose.eq.' + encodeURIComponent('аренда') + ',purpose.eq.rent),' +
     'on_site.eq.true)&order=plp_property_id')
-    .then(a => (a || []).map(чертежиБезНомеров));
+    .then(a => (a || []).map(фотоВитрины));
 
   // Ставки посуточной аренды: истина — uk_rates (договор/реальные брони),
   // ниже по иерархии — objects.season_rates собственника. Ниже не переписываем.
@@ -2486,7 +2525,7 @@ async function main() {
   if (rentIds.length) {
     rentFull = await sbGet(env, 'objects?plp_property_id=in.(' +
       rentIds.map(encodeURIComponent).join(',') + ')&select=*')
-      .then(a => (a || []).map(чертежиБезНомеров));
+      .then(a => (a || []).map(фотоВитрины));
   }
   const seenPage = new Set();
   const pageList = [];
