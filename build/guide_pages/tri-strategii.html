@@ -1,0 +1,365 @@
+<style>
+:root{
+  --ink:#0b0b0b;
+  --paper:#f5f3ed;
+  --white:#fff;
+  --acid:#d5d9b2;
+  --olive:#3f4528;
+  --line:rgba(11,11,11,.18);
+  --max:790px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Manrope,system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:4px}
+img{display:block;width:100%;height:100%;object-fit:cover;background:#222}
+.wrap{width:min(var(--max),calc(100% - 36px));margin:auto}
+.mono{font-family:"JetBrains Mono",monospace}
+.eyebrow{font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.15em;font-weight:700;font-size:.69rem}
+.hero{min-height:94svh;background:var(--ink);color:var(--white);display:flex;align-items:flex-end;padding:70px 0 48px;position:relative;overflow:hidden}
+.hero:before{content:"BKK";position:absolute;right:-.12em;top:-.17em;font-size:min(55vw,28rem);line-height:1;font-weight:800;letter-spacing:-.09em;color:rgba(213,217,178,.09)}
+.hero h1{font-size:clamp(3rem,14vw,7rem);line-height:.92;letter-spacing:-.065em;max-width:7.5em;margin:22px 0 30px}
+.hero .lead{font-size:clamp(1.12rem,4.4vw,1.5rem);font-weight:700;max-width:31rem;color:var(--acid)}
+.hero .intro{font-size:1rem;max-width:38rem;margin-top:20px;color:rgba(255,255,255,.83)}
+.hero .stamp{display:inline-flex;gap:10px;align-items:center;margin-top:34px;padding:10px 13px;border:1px solid rgba(255,255,255,.35);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.nav{position:sticky;top:0;z-index:30;background:rgba(213,217,178,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--ink)}
+.nav-track{display:flex;overflow:auto;scrollbar-width:none;max-width:var(--max);margin:auto}
+.nav-track::-webkit-scrollbar{display:none}
+.nav a{white-space:nowrap;text-decoration:none;padding:12px 14px;border-right:1px solid rgba(11,11,11,.2);font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700}
+.section{padding:76px 0}
+.dark{background:var(--ink);color:var(--white)}
+.acid{background:var(--acid)}
+.paper{background:var(--paper)}
+.title{font-size:clamp(2.05rem,8vw,4rem);line-height:.98;letter-spacing:-.05em;margin:15px 0 24px}
+.big-copy{font-size:clamp(1.15rem,4.6vw,1.55rem);line-height:1.42;font-weight:700;max-width:38rem}
+.copy{font-size:1.02rem;max-width:42rem}
+.copy p+p{margin-top:16px}
+.route-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:32px}
+.day{border:1px solid var(--ink);padding:24px;background:rgba(255,255,255,.26)}
+.day h3{font-size:1.45rem;line-height:1.1;margin:10px 0 16px}
+.day ol{list-style:none;counter-reset:step}
+.day li{counter-increment:step;padding:12px 0 12px 38px;border-top:1px solid rgba(11,11,11,.22);position:relative;font-weight:700}
+.day li:before{content:counter(step,decimal-leading-zero);position:absolute;left:0;font-family:"JetBrains Mono",monospace;font-size:.72rem}
+.hotel{display:grid;gap:26px}
+.hotel-card{border:1px solid rgba(255,255,255,.35);padding:24px;background:linear-gradient(140deg,rgba(213,217,178,.16),rgba(255,255,255,.02))}
+.hotel-card .metric{font-size:clamp(3.6rem,18vw,7.8rem);line-height:.8;font-weight:800;color:var(--acid);letter-spacing:-.08em}
+.hotel-card .label{margin-top:18px;font-weight:700}
+.chapter{padding:82px 0;border-bottom:1px solid var(--line)}
+.chapter.dark{border-color:rgba(255,255,255,.18)}
+.chapter-head{display:grid;grid-template-columns:70px 1fr;gap:18px;align-items:start}
+.number{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:clamp(2.6rem,12vw,5rem);line-height:.85;color:var(--olive)}
+.dark .number{color:var(--acid)}
+.chapter h2{font-size:clamp(2.2rem,9vw,4.4rem);line-height:.94;letter-spacing:-.055em}
+.thesis{font-size:clamp(1.18rem,4.5vw,1.5rem);font-weight:700;line-height:1.35;margin:28px 0 18px;max-width:37rem}
+.visual{height:clamp(220px,54vw,430px);margin:30px 0 8px;overflow:hidden;position:relative;border:1px solid currentColor;background:#222}
+.visual:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 48%,rgba(0,0,0,.55))}
+.visual-label{position:absolute;left:18px;bottom:15px;color:#fff;z-index:2;font-family:"JetBrains Mono",monospace;font-size:.67rem;text-transform:uppercase;letter-spacing:.12em}.official-shot img{object-position:top center}
+.abstract{display:grid;place-items:center;background:radial-gradient(circle at 75% 20%,#d5d9b2 0 8%,transparent 8.5%),linear-gradient(135deg,#181818 0 48%,#d5d9b2 48% 60%,#484d2e 60% 100%)}
+.abstract span{font-size:clamp(2.3rem,11vw,6rem);font-weight:800;letter-spacing:-.06em;color:#fff;mix-blend-mode:difference;z-index:1}
+.details{margin-top:28px;border-top:1px solid currentColor}
+.detail{display:grid;grid-template-columns:105px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.detail b{font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em;font-size:.67rem;padding-top:3px}
+.verdict{margin-top:26px;padding:18px;border-left:6px solid var(--ink);background:var(--acid);color:var(--ink)}
+.verdict .eyebrow{margin-bottom:8px;display:block}
+.verdict strong{font-size:1.12rem}
+.score-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.score{padding:13px;border:1px solid currentColor;font-weight:700;font-size:.87rem}
+.score span{display:block;font-family:"JetBrains Mono",monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px}
+.transition{padding:86px 0;background:var(--olive);color:var(--white)}
+.transition blockquote{font-size:clamp(1.8rem,7vw,3.6rem);line-height:1.08;font-weight:800;letter-spacing:-.045em}
+.transition p{margin-top:24px;color:var(--acid);font-weight:700;max-width:38rem}
+.invest{background:var(--acid);padding:84px 0}
+.invest h2{font-size:clamp(2.3rem,9vw,4.8rem);line-height:.94;letter-spacing:-.055em;margin:16px 0 26px}
+.invest .logic{display:grid;gap:1px;background:var(--ink);border:1px solid var(--ink);margin:30px 0}
+.logic div{background:var(--acid);padding:18px}
+.logic b{display:block;font-size:1.05rem;margin-bottom:5px}
+.cta{background:var(--ink);color:var(--white);padding:28px;margin-top:30px}
+.cta p{font-size:1.15rem;font-weight:700;color:var(--acid)}
+.cta-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.cta a{display:inline-block;padding:12px 16px;background:var(--acid);color:var(--ink);font-weight:800;text-decoration:none}
+.footer{padding:55px 0;background:var(--paper)}
+.footer .final{font-size:clamp(1.55rem,6vw,2.5rem);font-weight:800;line-height:1.12;letter-spacing:-.035em}
+.footer .note{margin-top:20px;font-size:.83rem;color:#555}
+.footer-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.footer-links a{display:inline-block;padding:11px 15px;border:1px solid var(--ink);color:var(--ink);font-weight:800;text-decoration:none}
+.footer-links a:hover{background:var(--ink);color:var(--paper)}
+@media(min-width:700px){.route-grid{grid-template-columns:1fr 1fr}.hotel{grid-template-columns:1.35fr .65fr;align-items:end}.score-grid{grid-template-columns:repeat(4,1fr)}.invest .logic{grid-template-columns:repeat(3,1fr)}.chapter-head{grid-template-columns:100px 1fr}.detail{grid-template-columns:135px 1fr}}
+@media print{.nav{display:none}.hero{min-height:auto}.section,.chapter,.transition,.invest{padding:36px 0}.visual{height:260px}.chapter,.hotel-card,.verdict,.cta{break-inside:avoid}}
+
+.photo-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:30px 0 12px}.gallery-item{position:relative;overflow:hidden;min-height:220px;background:#222;border:1px solid currentColor}.gallery-item.hero-shot{grid-column:1/-1;min-height:clamp(330px,75vw,620px)}.gallery-item img{width:100%;height:100%;object-fit:cover}.gallery-item figcaption{position:absolute;left:10px;right:10px;bottom:9px;color:#fff;font-family:"JetBrains Mono",monospace;font-size:.58rem;letter-spacing:.07em;text-transform:uppercase;text-shadow:0 1px 8px #000;background:rgba(0,0,0,.38);padding:5px 7px;width:max-content;max-width:calc(100% - 20px)}@media(max-width:520px){.photo-gallery{grid-template-columns:1fr}.gallery-item,.gallery-item.hero-shot{grid-column:auto;min-height:62vw}.gallery-item.hero-shot{min-height:105vw}}
+
+
+/* --- EDITORIAL COLLAGE V2 --- */
+.photo-gallery{
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  grid-auto-rows:72px;
+  gap:8px;
+  margin:24px 0 26px;
+}
+.gallery-item,
+.gallery-item.hero-shot{
+  grid-column:auto;
+  min-height:0;
+  height:auto;
+  border:0;
+  background:#171717;
+}
+.gallery-item img{transition:transform .6s ease}
+.gallery-item:hover img{transform:scale(1.025)}
+.gallery-item figcaption{font-size:.54rem;opacity:.9}
+
+/* default magazine rhythm */
+.photo-gallery .gallery-item:nth-child(1){grid-column:1/9;grid-row:span 6}
+.photo-gallery .gallery-item:nth-child(2){grid-column:9/13;grid-row:span 3}
+.photo-gallery .gallery-item:nth-child(3){grid-column:9/13;grid-row:span 3}
+.photo-gallery .gallery-item:nth-child(4){grid-column:1/5;grid-row:span 3}
+.photo-gallery .gallery-item:nth-child(5){grid-column:5/13;grid-row:span 3}
+.photo-gallery .gallery-item:nth-child(6){grid-column:1/7;grid-row:span 4}
+.photo-gallery .gallery-item:nth-child(7){grid-column:7/13;grid-row:span 4}
+.photo-gallery .gallery-item:nth-child(8){grid-column:1/13;grid-row:span 5}
+
+/* each chapter gets its own visual signature */
+#standard .photo-gallery .gallery-item:nth-child(1){grid-column:1/8;grid-row:span 6}
+#standard .photo-gallery .gallery-item:nth-child(2){grid-column:8/13;grid-row:span 4}
+#standard .photo-gallery .gallery-item:nth-child(3){grid-column:8/13;grid-row:span 2}
+#standard .photo-gallery .gallery-item:nth-child(4){grid-column:1/5;grid-row:span 3}
+#standard .photo-gallery .gallery-item:nth-child(5){grid-column:5/9;grid-row:span 3}
+#standard .photo-gallery .gallery-item:nth-child(6){grid-column:9/13;grid-row:span 3}
+#standard .photo-gallery .gallery-item:nth-child(7){grid-column:1/13;grid-row:span 4}
+
+#dib .photo-gallery .gallery-item:nth-child(1){grid-column:1/13;grid-row:span 5}
+#dib .photo-gallery .gallery-item:nth-child(2){grid-column:1/5;grid-row:span 3}
+#dib .photo-gallery .gallery-item:nth-child(3){grid-column:5/9;grid-row:span 3}
+#dib .photo-gallery .gallery-item:nth-child(4){grid-column:9/13;grid-row:span 3}
+#dib .photo-gallery .gallery-item:nth-child(5){grid-column:1/8;grid-row:span 4}
+#dib .photo-gallery .gallery-item:nth-child(6){grid-column:8/13;grid-row:span 4}
+
+#songwat .photo-gallery .gallery-item:nth-child(1){grid-column:1/9;grid-row:span 5}
+#songwat .photo-gallery .gallery-item:nth-child(2){grid-column:9/13;grid-row:span 5}
+#songwat .photo-gallery .gallery-item:nth-child(3){grid-column:1/5;grid-row:span 3}
+#songwat .photo-gallery .gallery-item:nth-child(4){grid-column:5/9;grid-row:span 3}
+#songwat .photo-gallery .gallery-item:nth-child(5){grid-column:9/13;grid-row:span 3}
+#songwat .photo-gallery .gallery-item:nth-child(6){grid-column:1/7;grid-row:span 4}
+#songwat .photo-gallery .gallery-item:nth-child(7){grid-column:7/13;grid-row:span 4}
+
+#kunsthalle .photo-gallery .gallery-item:nth-child(1){grid-column:1/13;grid-row:span 5}
+#kunsthalle .photo-gallery .gallery-item:nth-child(2){grid-column:1/7;grid-row:span 4}
+#kunsthalle .photo-gallery .gallery-item:nth-child(3){grid-column:7/13;grid-row:span 4}
+#kunsthalle .photo-gallery .gallery-item:nth-child(4){grid-column:1/5;grid-row:span 3}
+#kunsthalle .photo-gallery .gallery-item:nth-child(5){grid-column:5/9;grid-row:span 3}
+#kunsthalle .photo-gallery .gallery-item:nth-child(6){grid-column:9/13;grid-row:span 3}
+#kunsthalle .photo-gallery .gallery-item:nth-child(7){grid-column:1/8;grid-row:span 4}
+#kunsthalle .photo-gallery .gallery-item:nth-child(8){grid-column:8/13;grid-row:span 4}
+
+#siwilai .photo-gallery .gallery-item:nth-child(1){grid-column:1/9;grid-row:span 5}
+#siwilai .photo-gallery .gallery-item:nth-child(2){grid-column:9/13;grid-row:span 5}
+#siwilai .photo-gallery .gallery-item:nth-child(3){grid-column:1/7;grid-row:span 4}
+#siwilai .photo-gallery .gallery-item:nth-child(4){grid-column:7/13;grid-row:span 4}
+
+#mott .photo-gallery .gallery-item:nth-child(1){grid-column:1/13;grid-row:span 5}
+#mott .photo-gallery .gallery-item:nth-child(2){grid-column:1/5;grid-row:span 4}
+#mott .photo-gallery .gallery-item:nth-child(3){grid-column:5/9;grid-row:span 4}
+#mott .photo-gallery .gallery-item:nth-child(4){grid-column:9/13;grid-row:span 4}
+
+.copy-before-gallery{margin-top:24px}
+.copy-after-gallery{margin-top:0}
+.editorial-pullquote{
+  margin:26px 0;
+  padding:0 0 0 20px;
+  border-left:6px solid currentColor;
+  font-size:clamp(1.35rem,5vw,2.05rem);
+  line-height:1.18;
+  font-weight:800;
+  letter-spacing:-.035em;
+  max-width:34rem;
+}
+
+@media(max-width:620px){
+  .photo-gallery{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:52px;gap:6px;margin:20px -6px 24px}
+  .photo-gallery .gallery-item,
+  .photo-gallery .gallery-item.hero-shot{min-height:0!important;grid-column:auto}
+  .photo-gallery .gallery-item:nth-child(1){grid-column:1/7!important;grid-row:span 6!important}
+  .photo-gallery .gallery-item:nth-child(2){grid-column:1/4!important;grid-row:span 4!important}
+  .photo-gallery .gallery-item:nth-child(3){grid-column:4/7!important;grid-row:span 4!important}
+  .photo-gallery .gallery-item:nth-child(4){grid-column:1/5!important;grid-row:span 4!important}
+  .photo-gallery .gallery-item:nth-child(5){grid-column:5/7!important;grid-row:span 4!important}
+  .photo-gallery .gallery-item:nth-child(6){grid-column:1/3!important;grid-row:span 4!important}
+  .photo-gallery .gallery-item:nth-child(7){grid-column:3/7!important;grid-row:span 4!important}
+  .photo-gallery .gallery-item:nth-child(8){grid-column:1/7!important;grid-row:span 5!important}
+  .gallery-item figcaption{display:none}
+}
+
+/* --- VERIFIED SYMMETRIC COLLAGES --- */
+.photo-gallery{grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:76px;gap:8px}
+.photo-gallery .gallery-item{grid-column:auto!important;grid-row:auto!important}
+#standard .photo-gallery .gallery-item:nth-child(1),
+#dib .photo-gallery .gallery-item:nth-child(1),
+#songwat .photo-gallery .gallery-item:nth-child(1),
+#kunsthalle .photo-gallery .gallery-item:nth-child(1),
+#siwilai .photo-gallery .gallery-item:nth-child(1),
+#mott .photo-gallery .gallery-item:nth-child(1),
+#sky .photo-gallery .gallery-item:nth-child(1){grid-column:1/13!important;grid-row:span 6!important}
+
+/* 5-image chapters: one hero + a balanced 2x2 grid */
+#standard .photo-gallery .gallery-item:nth-child(n+2),
+#dib .photo-gallery .gallery-item:nth-child(n+2),
+#kunsthalle .photo-gallery .gallery-item:nth-child(n+2){grid-column:span 6!important;grid-row:span 4!important}
+
+/* Song Wat: hero + symmetric pair + symmetric row of three */
+#songwat .photo-gallery .gallery-item:nth-child(2),
+#songwat .photo-gallery .gallery-item:nth-child(3){grid-column:span 6!important;grid-row:span 4!important}
+#songwat .photo-gallery .gallery-item:nth-child(n+4){grid-column:span 4!important;grid-row:span 4!important}
+
+/* 4-image chapters: hero + equal three-column strip */
+#siwilai .photo-gallery .gallery-item:nth-child(n+2),
+#mott .photo-gallery .gallery-item:nth-child(n+2){grid-column:span 4!important;grid-row:span 4!important}
+
+#sky .photo-gallery{display:block;margin-top:28px}
+#sky .photo-gallery .single-view{height:clamp(430px,72vw,720px)!important}
+#sky .photo-gallery .single-view img{object-position:center 48%}
+.location-details{margin-top:26px}
+.detail a{font-weight:700}
+
+@media(max-width:620px){
+  .photo-gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:44vw;gap:6px;margin-left:0;margin-right:0}
+  .photo-gallery .gallery-item{grid-column:span 1!important;grid-row:span 1!important}
+  #standard .photo-gallery .gallery-item:nth-child(1),
+  #dib .photo-gallery .gallery-item:nth-child(1),
+  #songwat .photo-gallery .gallery-item:nth-child(1),
+  #kunsthalle .photo-gallery .gallery-item:nth-child(1),
+  #siwilai .photo-gallery .gallery-item:nth-child(1),
+  #mott .photo-gallery .gallery-item:nth-child(1){grid-column:1/3!important;grid-row:span 2!important}
+  #songwat .photo-gallery .gallery-item:nth-child(6){grid-column:1/3!important}
+  #sky .photo-gallery .single-view{height:112vw!important;max-height:680px}
+}
+</style><style id="final-harmonic-collage">/* --- FINAL HARMONIC COLLAGE: preserve original photo order and proportions --- */
+.photo-gallery{
+  display:grid!important;
+  grid-template-columns:repeat(12,minmax(0,1fr))!important;
+  grid-auto-rows:52px!important;
+  grid-auto-flow:row!important;
+  gap:8px!important;
+  margin:24px 0 28px!important;
+}
+.photo-gallery .gallery-item,
+.photo-gallery .gallery-item.hero-shot{
+  grid-column:auto!important;
+  grid-row:auto!important;
+  min-height:0!important;
+  height:auto!important;
+  overflow:hidden!important;
+}
+.photo-gallery .gallery-item img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+}
+
+/* Vertical sets: one portrait lead, four supporting portraits — no empty cells. */
+#standard .photo-gallery .gallery-item:nth-child(1),
+#dib .photo-gallery .gallery-item:nth-child(1){grid-column:1/5!important;grid-row:1/span 10!important}
+#standard .photo-gallery .gallery-item:nth-child(2),
+#dib .photo-gallery .gallery-item:nth-child(2){grid-column:5/9!important;grid-row:1/span 5!important}
+#standard .photo-gallery .gallery-item:nth-child(3),
+#dib .photo-gallery .gallery-item:nth-child(3){grid-column:9/13!important;grid-row:1/span 5!important}
+#standard .photo-gallery .gallery-item:nth-child(4),
+#dib .photo-gallery .gallery-item:nth-child(4){grid-column:5/9!important;grid-row:6/span 5!important}
+#standard .photo-gallery .gallery-item:nth-child(5),
+#dib .photo-gallery .gallery-item:nth-child(5){grid-column:9/13!important;grid-row:6/span 5!important}
+
+/* Song Wat: two tall lead frames, then a clean four-frame street strip. */
+#songwat .photo-gallery .gallery-item:nth-child(1){grid-column:1/7!important;grid-row:1/span 9!important}
+#songwat .photo-gallery .gallery-item:nth-child(2){grid-column:7/13!important;grid-row:1/span 9!important}
+#songwat .photo-gallery .gallery-item:nth-child(3){grid-column:1/4!important;grid-row:10/span 6!important}
+#songwat .photo-gallery .gallery-item:nth-child(4){grid-column:4/7!important;grid-row:10/span 6!important}
+#songwat .photo-gallery .gallery-item:nth-child(5){grid-column:7/10!important;grid-row:10/span 6!important}
+#songwat .photo-gallery .gallery-item:nth-child(6){grid-column:10/13!important;grid-row:10/span 6!important}
+
+/* Kunsthalle photos are landscape: keep their original wide relationship. */
+#kunsthalle .photo-gallery .gallery-item:nth-child(1){grid-column:1/13!important;grid-row:1/span 7!important}
+#kunsthalle .photo-gallery .gallery-item:nth-child(2){grid-column:1/7!important;grid-row:8/span 5!important}
+#kunsthalle .photo-gallery .gallery-item:nth-child(3){grid-column:7/13!important;grid-row:8/span 5!important}
+#kunsthalle .photo-gallery .gallery-item:nth-child(4){grid-column:1/7!important;grid-row:13/span 5!important}
+#kunsthalle .photo-gallery .gallery-item:nth-child(5){grid-column:7/13!important;grid-row:13/span 5!important}
+
+/* Four portrait frames: balanced 2×2, without forced panoramic cropping. */
+#siwilai .photo-gallery .gallery-item:nth-child(1){grid-column:1/7!important;grid-row:1/span 9!important}
+#siwilai .photo-gallery .gallery-item:nth-child(2){grid-column:7/13!important;grid-row:1/span 9!important}
+#siwilai .photo-gallery .gallery-item:nth-child(3){grid-column:1/7!important;grid-row:10/span 9!important}
+#siwilai .photo-gallery .gallery-item:nth-child(4){grid-column:7/13!important;grid-row:10/span 9!important}
+
+/* Mott 32: duck remains the lead; supporting frames fill the right side exactly. */
+#mott .photo-gallery .gallery-item:nth-child(1){grid-column:1/7!important;grid-row:1/span 12!important}
+#mott .photo-gallery .gallery-item:nth-child(2){grid-column:7/10!important;grid-row:1/span 6!important}
+#mott .photo-gallery .gallery-item:nth-child(3){grid-column:10/13!important;grid-row:1/span 6!important}
+#mott .photo-gallery .gallery-item:nth-child(4){grid-column:7/13!important;grid-row:7/span 6!important}
+
+/* Sky Beach: one uncluttered view. */
+#sky .photo-gallery{display:block!important;margin:26px 0 28px!important}
+#sky .photo-gallery .gallery-item.single-view{
+  width:100%!important;
+  height:clamp(480px,76vw,760px)!important;
+}
+#sky .photo-gallery .gallery-item.single-view img{object-position:center 45%!important}
+
+@media(max-width:620px){
+  .photo-gallery{
+    grid-template-columns:repeat(6,minmax(0,1fr))!important;
+    grid-auto-rows:13vw!important;
+    gap:6px!important;
+    margin:20px -6px 24px!important;
+  }
+  /* 5-photo portrait chapters */
+  #standard .photo-gallery .gallery-item:nth-child(1),
+  #dib .photo-gallery .gallery-item:nth-child(1){grid-column:1/7!important;grid-row:1/span 8!important}
+  #standard .photo-gallery .gallery-item:nth-child(2),
+  #dib .photo-gallery .gallery-item:nth-child(2){grid-column:1/4!important;grid-row:9/span 5!important}
+  #standard .photo-gallery .gallery-item:nth-child(3),
+  #dib .photo-gallery .gallery-item:nth-child(3){grid-column:4/7!important;grid-row:9/span 5!important}
+  #standard .photo-gallery .gallery-item:nth-child(4),
+  #dib .photo-gallery .gallery-item:nth-child(4){grid-column:1/4!important;grid-row:14/span 5!important}
+  #standard .photo-gallery .gallery-item:nth-child(5),
+  #dib .photo-gallery .gallery-item:nth-child(5){grid-column:4/7!important;grid-row:14/span 5!important}
+
+  /* Song Wat keeps the same story order. */
+  #songwat .photo-gallery .gallery-item:nth-child(1){grid-column:1/4!important;grid-row:1/span 8!important}
+  #songwat .photo-gallery .gallery-item:nth-child(2){grid-column:4/7!important;grid-row:1/span 8!important}
+  #songwat .photo-gallery .gallery-item:nth-child(3){grid-column:1/4!important;grid-row:9/span 5!important}
+  #songwat .photo-gallery .gallery-item:nth-child(4){grid-column:4/7!important;grid-row:9/span 5!important}
+  #songwat .photo-gallery .gallery-item:nth-child(5){grid-column:1/4!important;grid-row:14/span 5!important}
+  #songwat .photo-gallery .gallery-item:nth-child(6){grid-column:4/7!important;grid-row:14/span 5!important}
+
+  /* Landscape Kunsthalle remains landscape. */
+  #kunsthalle .photo-gallery .gallery-item:nth-child(1){grid-column:1/7!important;grid-row:1/span 5!important}
+  #kunsthalle .photo-gallery .gallery-item:nth-child(2){grid-column:1/4!important;grid-row:6/span 4!important}
+  #kunsthalle .photo-gallery .gallery-item:nth-child(3){grid-column:4/7!important;grid-row:6/span 4!important}
+  #kunsthalle .photo-gallery .gallery-item:nth-child(4){grid-column:1/4!important;grid-row:10/span 4!important}
+  #kunsthalle .photo-gallery .gallery-item:nth-child(5){grid-column:4/7!important;grid-row:10/span 4!important}
+
+  /* SIWILAI 2×2. */
+  #siwilai .photo-gallery .gallery-item:nth-child(1){grid-column:1/4!important;grid-row:1/span 7!important}
+  #siwilai .photo-gallery .gallery-item:nth-child(2){grid-column:4/7!important;grid-row:1/span 7!important}
+  #siwilai .photo-gallery .gallery-item:nth-child(3){grid-column:1/4!important;grid-row:8/span 7!important}
+  #siwilai .photo-gallery .gallery-item:nth-child(4){grid-column:4/7!important;grid-row:8/span 7!important}
+
+  /* Mott: lead duck, then balanced supporting row and finish. */
+  #mott .photo-gallery .gallery-item:nth-child(1){grid-column:1/7!important;grid-row:1/span 9!important}
+  #mott .photo-gallery .gallery-item:nth-child(2){grid-column:1/4!important;grid-row:10/span 5!important}
+  #mott .photo-gallery .gallery-item:nth-child(3){grid-column:4/7!important;grid-row:10/span 5!important}
+  #mott .photo-gallery .gallery-item:nth-child(4){grid-column:1/7!important;grid-row:15/span 6!important}
+
+  #sky .photo-gallery{margin-left:-6px!important;margin-right:-6px!important}
+  #sky .photo-gallery .gallery-item.single-view{height:118vw!important;max-height:690px!important}
+}
+</style>
+<style>@page{size:Letter;margin:0}html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.hero{position:relative}.detail b{font-family:"JetBrains Mono",monospace}.chapter{padding-bottom:34px}.chapter .details{margin-top:30px}.footer{break-inside:avoid}@media print{.hero{min-height:11in;box-sizing:border-box;align-items:flex-start;padding-top:110px}.hero .wrap{width:calc(100% - 120px)}}.lockup{position:absolute;top:44px;right:46px;z-index:3;display:flex;align-items:center;gap:12px}.lockup img{height:30px;width:auto;display:block;background:none;object-fit:contain}.lockup span{font:700 11px "JetBrains Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:#d4d9b0;line-height:1.35}.lockup.ink{position:static;margin-top:30px}.lockup.ink span{color:#0b0b0b}.mapfig{margin:26px 0 0;break-inside:avoid}.mapfig img{width:100%;height:auto;max-width:none;border-radius:14px;display:block;background:none;object-fit:contain}@media print{.mapfig img{max-height:8.2in;width:auto;max-width:100%}.mapfig.south{break-before:page}}.mapfig figcaption{font:500 12.5px Manrope,sans-serif;line-height:1.4;margin-top:10px;opacity:.72;max-width:760px}.proj{break-inside:avoid;margin-top:26px;border-top:1px solid rgba(128,128,120,.35);padding-top:18px}.proj h3{margin:0 0 6px;font-size:24px}.proj .where{font:700 12px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.7}.crit{font-size:18px;line-height:1.45;max-width:780px;margin:14px 0 0}.risk{font-size:16px;line-height:1.45;max-width:780px;margin:22px 0 0;padding:14px 16px;border-left:4px solid #B4533A}.risk,.detail,.proj,.mapfig{break-inside:avoid}.section.acid,.strat{break-before:page}.proj .detail{padding-top:6px!important;padding-bottom:6px!important}.proj{margin-top:18px;padding-top:12px}.chapter.paper.lim{break-before:page}.final{max-width:820px}.copy{font-size:13px;line-height:1.5;color:#5b5b55;max-width:760px;margin-top:26px}</style><style>.hero:before{content:"PHUKET";font-size:min(20vw,10rem)}</style>
+<style>.web{display:flex}.btn-pdf,.btn-bot{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;font:800 1rem Manrope,sans-serif;text-decoration:none;border:2px solid currentColor}.hero .web{gap:10px;flex-wrap:wrap;margin-top:28px}.hero .btn-pdf{background:var(--acid);color:var(--ink);border-color:var(--acid)}.footer .web{gap:10px;flex-wrap:wrap;margin-top:26px}.footer .btn-bot{background:var(--ink);color:var(--paper);border-color:var(--ink)}.footer .btn-pdf{color:var(--ink)}.home{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;font:700 .9rem Manrope,sans-serif}a.lockup{text-decoration:none}@media screen{.hero{min-height:auto;padding:104px 0 56px}.hero h1{font-size:clamp(2.5rem,9.6vw,5.4rem);line-height:.96;max-width:11em;margin:18px 0 22px}.hero .lead{font-size:clamp(1.15rem,4.6vw,1.5rem)}.hero .intro{font-size:1.06rem}.section,.chapter{padding:56px 0}.chapter h2{font-size:clamp(2rem,8.4vw,4rem)}.title{font-size:clamp(2rem,8vw,3.6rem)}.detail div{font-size:1.06rem;line-height:1.55}.crit{font-size:1.12rem}.risk{font-size:1.04rem}.proj h3{font-size:1.5rem}.mapfig img{max-width:none}.footer .final{font-size:clamp(1.45rem,5.6vw,2.3rem)}}@media screen and (max-width:560px){.detail{grid-template-columns:1fr;gap:4px;padding:14px 0}.detail b{padding-top:0}.chapter-head{grid-template-columns:1fr;gap:6px}.lockup{top:26px;right:auto;left:18px}.lockup img{height:26px}}@media print{.web,.home{display:none!important}}</style>
+<!-- PLP:MAT:BODY -->
+<header class="hero"><a class="lockup" href="/" aria-label="Property Library Phuket, на главную"><img alt="" src="data:image/png;base64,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"/><span>Property Library<br/>Phuket</span></a><div class="wrap">
+<div class="eyebrow">Подборка по стратегиям</div><h1>Три стратегии покупки на Пхукете</h1><p class="lead">Сначала решите, зачем покупаете. Проекты внутри стратегии отобраны по одному признаку, он написан сверху.</p><p class="intro">Доходность по рынку Пхукета: ориентир 6–12% годовых, это прогноз, не гарантия. Расчёт по конкретной квартире готовит наш эксперт.</p><div class="web"><a class="btn-pdf" href="/guide/tri-strategii.pdf" download>Скачать PDF</a></div>
+</div></header>
+<section class="chapter strat paper"><div class="wrap"><div class="chapter-head"><div class="number">01</div><div><div class="eyebrow">Стратегия 1</div><h2>Доход</h2></div></div><p class="crit">Отбирали по сроку: ключи раньше, значит и аренда начинается раньше. Сдача в 2027–2028.</p><div class="proj"><div class="where">Най Янг</div><h3>The ZERO Nai Yang</h3><div class="details"><div class="detail"><b>Цена</b><div>от 4,71 млн бат</div></div><div class="detail"><b>Место</b><div>350 м до пляжа, рядом нацпарк Сиринат и аэропорт</div></div><div class="detail"><b>Проект</b><div>5 этажей, 150 квартир, управление арендой со стороны проекта</div></div><div class="detail"><b>Сдача</b><div>III квартал 2028</div></div><div class="detail"><b>Оплата</b><div>бронь 100 000 бат, первый взнос 25%, дальше по этапам стройки, 10% при ключах</div></div><div class="detail"><b>Доход</b><div>при лизхолде застройщик гарантирует 10% годовых на 3 года, условия по договору застройщика. Гарантия не суммируется с другими акциями проекта</div></div></div></div><div class="proj"><div class="where">Ката</div><h3>The Title Katabello</h3><div class="details"><div class="detail"><b>Цена</b><div>от 4,85 млн бат</div></div><div class="detail"><b>Место</b><div>700 м до пляжа</div></div><div class="detail"><b>Проект</b><div>7 этажей, 760 квартир</div></div><div class="detail"><b>Сдача</b><div>ориентировочно IV квартал 2027</div></div><div class="detail"><b>Оплата</b><div>бронь 100 000 бат, четыре платежа по 25%, рассрочка застройщика 0% на время стройки</div></div></div></div><p class="risk">Риск: доход зависит от управления и сезонных ставок. Одна и та же квартира у двух владельцев даёт разный результат.</p></div></section>
+<section class="chapter strat dark"><div class="wrap"><div class="chapter-head"><div class="number">02</div><div><div class="eyebrow">Стратегия 2</div><h2>Жить и сдавать</h2></div></div><p class="crit">Здесь главное место: недалеко от пляжа, фрихолд по квоте или лизхолд на выбор. Живёте в сезон сами, остальное время квартира сдаётся.</p><div class="proj"><div class="where">Карон</div><h3>KUARTZ</h3><div class="details"><div class="detail"><b>Цена</b><div>от 5,91 млн бат</div></div><div class="detail"><b>Место</b><div>400 м до пляжа Карон</div></div><div class="detail"><b>Проект</b><div>2 корпуса по 7 этажей, 189 квартир</div></div><div class="detail"><b>Сдача</b><div>I квартал 2029</div></div><div class="detail"><b>Оплата</b><div>бронь 100 000 бат, первый взнос 25%, остальное в рассрочку на время стройки</div></div></div></div><div class="proj"><div class="where">Карон</div><h3>Ever Prime</h3><div class="details"><div class="detail"><b>Цена</b><div>от 4,79 млн бат</div></div><div class="detail"><b>Место</b><div>900 м до пляжа</div></div><div class="detail"><b>Проект</b><div>4 корпуса по 8 этажей, 492 квартиры</div></div><div class="detail"><b>Сдача</b><div>декабрь 2028</div></div><div class="detail"><b>Оплата</b><div>бронь 200 000 бат, 35% при договоре, дальше по этапам стройки или 40% равными платежами без процентов 30 месяцев</div></div></div></div><p class="risk">Минус: готового жилья в Кароне у нас сейчас нет. Оба проекта строятся, срок сдачи зависит от застройщика.</p></div></section>
+<section class="chapter strat paper"><div class="wrap"><div class="chapter-head"><div class="number">03</div><div><div class="eyebrow">Стратегия 3</div><h2>Рост</h2></div></div><p class="crit">В основе стадия: старт продаж и рассрочка на весь срок стройки. За период строительства цена в среднем растёт на 20–50%, это прогноз.</p><div class="proj"><div class="where">Банг Тао</div><h3>Millennium</h3><div class="details"><div class="detail"><b>Цена</b><div>от 3,42 млн бат</div></div><div class="detail"><b>Место</b><div>750 м до пляжа</div></div><div class="detail"><b>Проект</b><div>7 этажей, 253 квартиры; разрешение на строительство получено, участок в собственности застройщика</div></div><div class="detail"><b>Сдача</b><div>I квартал 2029</div></div><div class="detail"><b>Оплата</b><div>бронь 200 000 бат, 35% при договоре, дальше по этапам стройки, 10% при ключах</div></div></div></div><div class="proj"><div class="where">Ката</div><h3>FIZZ</h3><div class="details"><div class="detail"><b>Цена</b><div>от 5,15 млн бат</div></div><div class="detail"><b>Место</b><div>700 м до пляжа Ката</div></div><div class="detail"><b>Проект</b><div>1 корпус 7 этажей, 135 квартир</div></div><div class="detail"><b>Сдача</b><div>I квартал 2029</div></div><div class="detail"><b>Оплата</b><div>бронь 100 000 бат, первый взнос 25%, остальное в рассрочку на время стройки</div></div></div></div><p class="risk">Учтите: ждать ключей больше двух лет. В Банг Тао одновременно строится много корпусов, часть квартир выйдет в аренду примерно в одно время.</p></div></section>
+
+<footer class="footer"><div class="wrap"><p class="final">Какая стратегия ближе вам? Назовите её или проект, пришлю планировки, а расчёт по квартире подготовит наш эксперт. Готовое покажу рядом для сравнения.</p><div class="web"><a class="btn-bot" href="https://t.me/elnurphuket_bot?start=faq" target="_blank" rel="noopener">Получить расчёт</a><a class="btn-pdf" href="/guide/tri-strategii.pdf" download>Скачать PDF</a></div><nav class="home"><a href="/">Property Library: главная</a><a href="/guide/">Справочник покупателя</a></nav><div class="lockup ink"><img alt="" src="data:image/png;base64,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"/><span>Property Library<br/>Phuket</span></div><p class="copy">Цены «от» по прайсам застройщиков октября и ноября 2026, сверено 02.12.2026, могут измениться. Материал для личного ознакомления.</p></div></footer>

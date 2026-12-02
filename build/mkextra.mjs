@@ -292,46 +292,55 @@ for(const f of faq){
    Текст один с PDF: build/guide_materials.json выгружает сборщик PDF (~/plp-ops/черновики/ostro_6719/сборка.py),
    PDF лежат рядом в guide/<slug>.pdf. Руками страницу не править: правка в сборщике, затем json, PDF и эта сборка.
    Ссылки на эти страницы даёт матрица сомнений (канон 156); в оглавление справочника не входят. */
+/* 02.12.2026 v2 (Эльнур ~16:00: «на сайте стрёмно, нечитаемо, все слитно, фон глючит, мигает… карта маленькая… не стрёмные плашки левые»).
+   Страница материала автономная: своя голова и вёрстка PDF (фрагмент build/guide_pages/<slug>.html из сборщика),
+   без шапки главной, живого фона #liquid, проявления .reveal, чата «Дарья», плашки «Разберём вашу задачу», подвала и карт leaflet/maplibre.
+   Из главной берём только служебное одной копией: блок Open Graph и Twitter, тег PLP:GA + PLP:PIXEL, счётчик PLP:COUNTER. */
 {
   const mats=JSON.parse(fs.readFileSync(path.join(ROOT,'build/guide_materials.json'),'utf8'));
-  const rowsHTML=rows=>rows.length?`<dl style="margin:14px 0 0">${rows.map(([k,v])=>
-    `<div style="display:grid;grid-template-columns:minmax(90px,130px) 1fr;gap:4px 16px;padding:10px 0;border-top:1px solid var(--line,rgba(128,128,120,.3))">`+
-    `<dt style="font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;opacity:.75;padding-top:2px">${esc(k)}</dt>`+
-    `<dd style="margin:0;font-size:17px;line-height:1.6">${esc(v)}</dd></div>`).join('')}</dl>`:'';
-  const riskHTML=r=>r?`<p style="margin:18px 0 0;padding:12px 16px;border-left:4px solid #B4533A;font-size:16px;line-height:1.55">${esc(r)}</p>`:'';
+  const cut=(a,b,incl)=>{const i=idx.indexOf(a), j=idx.indexOf(b,i); if(i<0||j<i) throw new Error('материалы: на главной нет '+a); return idx.slice(i,incl?j+b.length:j);};
+  const OG=cut('<!-- Open Graph -->','<!-- Twitter -->'), TW=cut('<!-- Twitter -->','<!-- JSON-LD');
+  const GA=cut('<!-- PLP:GA -->','</head>'), COUNTER=cut('<!-- PLP:COUNTER:START','<!-- PLP:COUNTER:END -->',true);
   for(const [slug,m] of Object.entries(mats)){
-    const [eyebrow,h1,lead,intro]=m.hero;
-    const pdf=`<div class="hero-cta" style="margin:0 0 8px"><a class="btn btn-primary" href="${esc(m.pdf)}" download>Скачать PDF</a></div>`;
-    const map=m.map?`<h2 style="font-size:24px;margin:30px 0 4px"><span class="kicker" style="display:block;margin:0 0 4px">${esc(m.map.eyebrow)}</span>${esc(m.map.h)}</h2>
-    <figure style="margin:14px 0 0"><img src="../${esc(m.map.img)}" alt="${esc(m.map.h)}" width="1000" height="1250" loading="lazy" decoding="async"
-      style="width:100%;max-width:520px;height:auto;border-radius:18px;display:block"><figcaption style="font-size:13px;line-height:1.45;margin-top:8px;opacity:.7">${esc(m.map.cap)}</figcaption></figure>`:'';
-    const secs=m.sections.map(s=>`<h2 style="font-size:24px;margin:34px 0 4px"><span class="kicker" style="display:block;margin:0 0 4px">0${s.n} · ${esc(s.eyebrow)}</span>${esc(s.h)}</h2>
-    ${s.crit?`<p style="font-size:17px;line-height:1.6;margin:10px 0 0">${esc(s.crit)}</p>`:''}${rowsHTML(s.rows)}
-    ${s.projs.map(p=>`<h3 style="font-size:20px;margin:22px 0 0"><span style="display:block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:2px">${esc(p.where)}</span>${esc(p.name)}</h3>${rowsHTML(p.rows)}`).join('')}
-    ${riskHTML(s.risk)}`).join('\n');
-    const body=`<section style="padding-bottom:0"><div class="container" style="max-width:760px">
-    <p class="kicker">${esc(eyebrow)}</p>
-    <h1 style="font-size:clamp(26px,3.8vw,38px);margin:0 0 16px">${esc(h1)}</h1>
-    <p style="font-size:19px;line-height:1.6;margin:0 0 10px;font-weight:600">${esc(lead)}</p>
-    <p style="font-size:17px;line-height:1.65;margin:0 0 18px">${esc(intro)}</p>
-    ${pdf}
-    ${map}
-    ${secs}
-    <p style="font-size:19px;line-height:1.6;margin:32px 0 0;font-weight:600">${esc(m.final)}</p>
-    <div style="background:var(--green-soft);border-radius:18px;padding:18px 20px;margin:24px 0">
-      <p style="margin:0 0 12px;font-size:15px">Разберём вашу задачу и пришлём расчёт по конкретным объектам.</p>
-      <div class="hero-cta" style="margin:0">
-        <a class="btn btn-primary" href="https://t.me/elnurphuket_bot?start=faq" target="_blank" rel="noopener">Получить расчёт</a>
-        <a class="btn btn-ghost" href="${esc(m.pdf)}" download>Скачать PDF</a>
-      </div>
-    </div>
-    <p style="font-size:13px;line-height:1.5;opacity:.7;margin:0">${esc(m.copy)}</p>
-  </div></section>`;
+    const frag=fs.readFileSync(path.join(ROOT,'build/guide_pages/'+slug+'.html'),'utf8');
+    const [,h1,lead,intro]=m.hero, file='guide/'+slug+'.html', url=SITE+'/guide/'+slug;
     const t=(h1+' | Property Library').length<=65 ? h1+' | Property Library' : h1;
     let d=lead+' '+intro; if(d.length>158){ d=d.slice(0,157); const p=d.lastIndexOf(' '); if(p>100) d=d.slice(0,p); d=d.replace(/[\s,;:—-]+$/,'')+'…'; }
-    made.push(page({file:'guide/'+slug+'.html',depth:1,title:t,desc:d,body,ogTop:true,
-      jsonld:{'@context':'https://schema.org','@type':'Article','headline':h1,'description':lead,'inLanguage':'ru',
-        'image':SITE+'/img/og/guide-'+slug+'.jpg','author':{'@type':'Organization','name':'Property Library Phuket'}}}));
+    const meta=s=>s.replace(/(<meta property="og:url" content=")[^"]*(")/,'$1'+url+'$2')
+      .replace(/(<meta property="og:(?:title|image:alt)" content=")[^"]*(")/g,'$1'+esc(t)+'$2')
+      .replace(/(<meta property="og:description" content=")[^"]*(")/,'$1'+esc(d)+'$2')
+      .replace(/(<meta property="og:type" content=")[^"]*(")/,'$1article$2')
+      .replace(/(<meta name="twitter:(?:title|image:alt)" content=")[^"]*(")/g,'$1'+esc(t)+'$2')
+      .replace(/(<meta name="twitter:description" content=")[^"]*(")/,'$1'+esc(d)+'$2');
+    const ld={'@context':'https://schema.org','@type':'Article','headline':h1,'description':lead,'inLanguage':'ru',
+      'image':SITE+'/img/og/guide-'+slug+'.jpg','author':{'@type':'Organization','name':'Property Library Phuket'}};
+    const html=`<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+${meta(OG)}<!-- PLP:HEADTHEME:START -->
+<!-- PLP:HEADTHEME:END -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>${esc(t)}</title>
+<meta name="description" content="${esc(d)}">
+<link rel="canonical" href="${url}">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+${meta(TW)}<script type="application/ld+json">${JSON.stringify(ld)}</script>
+${GA}</head>
+<body>
+${frag}
+${COUNTER}
+</body>
+</html>
+`;
+    fs.writeFileSync(path.join(ROOT,file),html); made.push(file);
   }
 }
 console.log('создано страниц:',made.length);
