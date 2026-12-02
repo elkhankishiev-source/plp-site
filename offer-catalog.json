@@ -668,8 +668,64 @@
    "name": "The GENS by Botanica, у Blue Tree",
    "district": "Банг Тао",
    "type": "Кондо",
-   "price_from": 4270000,
-   "units": []
+   "price_from": 4238320,
+   "units": [
+    {
+     "beds": 1,
+     "free": 60,
+     "name": "1 спальня",
+     "area_max": 37.54,
+     "area_min": 33.87,
+     "area_sqm": 34.46,
+     "price_from_thb": 4238320,
+     "area": 34.46,
+     "from": 4238320
+    },
+    {
+     "beds": 1,
+     "free": 20,
+     "name": "1 спальня Extra",
+     "area_max": 55,
+     "area_min": 46.93,
+     "area_sqm": 47.35,
+     "price_from_thb": 5871400,
+     "area": 47.35,
+     "from": 5871400
+    },
+    {
+     "beds": 1,
+     "free": 1,
+     "name": "1 спальня Exclusive",
+     "area_max": 48.44,
+     "area_min": 48.44,
+     "area_sqm": 48.44,
+     "price_from_thb": 7314440,
+     "area": 48.44,
+     "from": 7314440
+    },
+    {
+     "beds": 2,
+     "free": 20,
+     "name": "2 спальни",
+     "area_max": 73.62,
+     "area_min": 53.35,
+     "area_sqm": 53.35,
+     "price_from_thb": 6615400,
+     "area": 53.35,
+     "from": 6615400
+    },
+    {
+     "beds": 2,
+     "free": 1,
+     "name": "2 спальни Exclusive Corner",
+     "area_max": 56.82,
+     "area_min": 56.82,
+     "area_sqm": 56.82,
+     "price_from_thb": 8579820,
+     "area": 56.82,
+     "from": 8579820
+    }
+   ]
   },
   {
    "id": "INTAKE-CHAMPACA",
