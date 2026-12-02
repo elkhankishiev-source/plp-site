@@ -4155,8 +4155,8 @@
      "beds": 1,
      "code": null,
      "area": null,
-     "areaMin": null,
-     "areaMax": null,
+     "areaMin": 52,
+     "areaMax": 78,
      "from": 12139628
     },
     {
@@ -4164,8 +4164,8 @@
      "beds": 2,
      "code": null,
      "area": null,
-     "areaMin": null,
-     "areaMax": null,
+     "areaMin": 80,
+     "areaMax": 144,
      "from": 18535440
     },
     {
@@ -4173,8 +4173,8 @@
      "beds": 3,
      "code": null,
      "area": null,
-     "areaMin": null,
-     "areaMax": null,
+     "areaMin": 110,
+     "areaMax": 124,
      "from": 24457125
     }
    ]

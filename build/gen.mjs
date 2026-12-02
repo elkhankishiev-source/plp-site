@@ -704,8 +704,9 @@ function unitsOf(o) {
     const b = t.bedrooms;
     if (b == null) continue;
     const key = (t.kind === 'penthouse' ? 'ph' : 'flat') + ':' + b;
-    const a = Number(t.area_sqm);
-    if (a > 0) {
+    /* 02.12: у части прайсов площадь вилкой (area_min_sqm, area_max_sqm, Sudara) — берём и её */
+    for (const a of [t.area_sqm, t.area_min_sqm, t.area_max_sqm].map(Number)) {
+      if (!(a > 0)) continue;
       const sp = spanByKey.get(key) || { min: a, max: a };
       sp.min = Math.min(sp.min, a); sp.max = Math.max(sp.max, a);
       spanByKey.set(key, sp);
@@ -1680,8 +1681,12 @@ function objectPage(o, benchmarks, ratesBy, allObjects) {
   };
   /* 17.09 Эльнур: «информация в соответствии планировки, на которую ткнул». Чертёж
      застройщика сам подписан: число спален и метраж вынесены в имя файла при заливке.
-     Если таких подписанных чертежей больше, чем строк прайса, список планировок строим
-     по ним: у каждой свой чертёж и своя площадь, а цена берётся по числу спален. */
+     Список планировок строим по чертежам, только если в базе нет ни одного типа с ценой:
+     тогда у каждой карточки свой чертёж и своя площадь, а цена по числу спален. */
+  /* 02.12.2026 Эльнур, кнопка «Да, из прайса»: есть в базе типы с ценой (unit_types, price_tiers),
+     значит блок «Планировки и цены» строится по ним: площадь, спальни и цена «от» из базы.
+     Чертежи при этом остаются картинками: у типа по коду или площади, остальные в «Другие планировки».
+     Иначе площадь из имени файла чертежа расходилась с прайсом застройщика (Angsana Topaz, Liberty). */
   const fromPlans = (function () {
     const out = [];
     for (const p of planShots) {
@@ -1710,7 +1715,10 @@ function objectPage(o, benchmarks, ratesBy, allObjects) {
     if (/акци|promo/i.test(String(t.code || '') + ' ' + String(t.kind || ''))) continue;   /* 28.10: акционный лот не задаёт «от» */
     if (!priceForBeds[b] || pr < priceForBeds[b]) priceForBeds[b] = pr;
   }
-  if (fromPlans.length > unitList.length) {
+  const типыСЦеной = unitList.some(u => Number(u.from) > 0);
+  /* чертежей с метражом больше, чем типов, а блок идёт по базе: все чертежи показываем в «Другие планировки» без обрезки на 8 */
+  const чертежиВсе = типыСЦеной && fromPlans.length > unitList.length;
+  if (!типыСЦеной && fromPlans.length > unitList.length) {
     unitList = fromPlans.map(x => ({
       name: (x.beds === 0 ? 'Студия' : x.beds ? (x.beds + (x.beds === 1 ? ' спальня' : x.beds < 5 ? ' спальни' : ' спален')) : 'Планировка')
             + (x.code ? ' · тип ' + x.code : ''),
@@ -1748,7 +1756,7 @@ function objectPage(o, benchmarks, ratesBy, allObjects) {
         const used = new Set(unitList.map(u => u.shot || planFor(u)).filter(Boolean));
         const rest = planShots.filter(p => !used.has(p));
         return rest.length ? '<h3 class="sub-h">Другие планировки</h3>' +
-          shotGrid(rest).replace('grid-shots', 'grid-shots plans') : '';
+          shotGrid(rest, 0, чертежиВсе ? rest.length : 8).replace('grid-shots', 'grid-shots plans') : '';
       })() +
       ((priceTHB && !ценаПоСловуЭльнура && !вторичка) ? '<p class="fine">Цены по прайсу застройщика на дату сверки, за свободные юниты.</p>' : '') +
       '</section>'
@@ -1870,8 +1878,10 @@ function objectPage(o, benchmarks, ratesBy, allObjects) {
   const groupBy = re => groupsAll.filter(g => re.test(String(g.key || '') + ' ' + String(g.name || '')));
   /* объявление функцией, а не стрелкой: сетку кадров зовёт блок планировок,
      который стоит выше по коду */
-  function shotGrid(urls, w) {
-    return '<div class="grid-shots">' + urls.slice(0, 8).map(u =>
+  /* 02.12: max — сколько кадров в сетке (по умолчанию 8). Когда блок перешёл на типы базы, чертежи
+     с карточек уходят в «Другие планировки», и обрезка на 8 их теряла: там показываем все (чертежиВсе). */
+  function shotGrid(urls, w, max) {
+    return '<div class="grid-shots">' + urls.slice(0, max || 8).map(u =>
       '<a href="' + htmlEsc(thumbUrl(u, 1600, 82)) + '" target="_blank" rel="noopener">' +
       '<img src="' + htmlEsc(thumbUrl(u, w || 620, 74)) + '" alt="" loading="lazy" decoding="async"></a>').join('') + '</div>';
   }
