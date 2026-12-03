@@ -4766,7 +4766,7 @@ function openProp(pid){
       /* у виллы две важные площади: дом и участок (Эльнур 06.09) */
       (p.plot?('<div class="sp"><b>'+escHTML(sqmTxt(p.plot))+'</b><span>'+t('u.plot')+'</span></div>'):'')+
       (p.beds?('<div class="sp"><b>'+p.beds+'</b><span>'+t('u.beds')+'</span></div>'):'')+
-      (loc(p.deadline)?('<div class="sp"><b>'+loc(p.deadline)+'</b><span>'+t('u.deadline')+'</span></div>'):'')+
+      (loc(p.deadline)?('<div class="sp"><b>'+loc(p.deadline)+'</b><span>'+(/^(Построен|Built)/.test(loc(p.deadline))?'':t('u.deadline'))+'</span></div>'):'')+
       (p.roi!=null?'<div class="sp"><b>'+roiRange(p)+'</b><span>ROI</span></div><div class="sp" style="grid-column:1/-1;border-top:0;padding-top:0"><span style="font-size:.72rem;color:var(--muted);line-height:1.5">'+t('u.roinote')+'</span></div>':'');
     document.getElementById('pmTool').innerHTML=unitsHTML(p)+payPlanHTML(p)+progressHTML(p)+calcHTML(p);
     wireCalc(p);
