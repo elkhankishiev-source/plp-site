@@ -451,7 +451,11 @@ function buildCatalog(objects, benchmarks, preserve) {
       budget: keep.budget || 'b1',
       beds: bedsLabel(o),
       area: areaLabel(o),
-      deadline: deadline(o.handover_date),
+      /* 03.12.2026 Эльнур (кнопка, хвост ВЕРДИКТ #1217): у перепродажи с прошедшей сдачей в карточке и в сравнении
+         «Построен в 2011», не «3Q 2011»; переуступка и проекты застройщика остаются кварталом сдачи. */
+      deadline: (isResaleObj(o) && (daysToHandoverQ(o.handover_date) ?? 0) < 0)
+        ? { ru: 'Построен в ' + String(o.handover_date).slice(0, 4), en: 'Built in ' + String(o.handover_date).slice(0, 4) }
+        : deadline(o.handover_date),
       /* 25.11.2026 ВЕРДИКТ #841: дата сдачи для счёта «сдача через N дн.» той же формулой, что на странице (daysToHandoverQ) */
       handover: o.handover_date ? String(o.handover_date).slice(0, 10) : null,
       status: statusLabel(o.status),
