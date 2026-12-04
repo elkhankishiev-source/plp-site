@@ -3919,6 +3919,44 @@
    ]
   },
   {
+   "id": "PLP-REDWOOD-LAKESIDE",
+   "pub": "PLP-REDWOOD-LAKESIDE",
+   "url": "https://property-library.com/object/redwood-lakeside",
+   "name": "Redwood Lakeside",
+   "district": "Банг Тао",
+   "type": "Вилла",
+   "price_from": 38000000,
+   "units": [
+    {
+     "name": "Тип B, 3 спальни",
+     "beds": 3,
+     "code": null,
+     "area": null,
+     "areaMin": null,
+     "areaMax": null,
+     "from": 38000000
+    },
+    {
+     "name": "Тип A, 4 спальни",
+     "beds": 4,
+     "code": null,
+     "area": null,
+     "areaMin": null,
+     "areaMax": null,
+     "from": 44000000
+    },
+    {
+     "name": "Тип D, 5 спален",
+     "beds": 5,
+     "code": null,
+     "area": null,
+     "areaMin": null,
+     "areaMax": null,
+     "from": 120000000
+    }
+   ]
+  },
+  {
    "id": "PLP-SANSIRI-BRISA",
    "pub": "PLP-SANSIRI-BRISA",
    "url": "https://property-library.com/object/sansiri-brisa",
