@@ -1802,6 +1802,44 @@
    "units": []
   },
   {
+   "id": "PLP-COHIBA",
+   "pub": "PLP-COHIBA",
+   "url": "https://property-library.com/object/cohiba",
+   "name": "Cohiba Villas Layan",
+   "district": "Лаян",
+   "type": "Вилла",
+   "price_from": 71000000,
+   "units": [
+    {
+     "name": "Вилла на 3–4 спальни, вид на долину",
+     "beds": 3,
+     "code": null,
+     "area": 855,
+     "areaMin": 855,
+     "areaMax": 855,
+     "from": 71000000
+    },
+    {
+     "name": "Вилла на 4–5 спален, вид на море",
+     "beds": 4,
+     "code": null,
+     "area": 680,
+     "areaMin": 680,
+     "areaMax": 1204,
+     "from": 78000000
+    },
+    {
+     "name": "Вилла на 6 спален, 1 274 м2, вид на море",
+     "beds": 6,
+     "code": null,
+     "area": 1274,
+     "areaMin": 1274,
+     "areaMax": 1274,
+     "from": 115000000
+    }
+   ]
+  },
+  {
    "id": "PLP-CORALINA",
    "pub": "PLP-CORALINA",
    "url": "https://property-library.com/object/coralina",
@@ -3183,6 +3221,26 @@
    ]
   },
   {
+   "id": "PLP-LAKELANDS-WV",
+   "pub": "PLP-LAKELANDS-WV",
+   "url": "https://property-library.com/object/lakelands-wv",
+   "name": "Lakelands Waterfront Villas",
+   "district": "Лагуна",
+   "type": "Вилла",
+   "price_from": 74200000,
+   "units": [
+    {
+     "name": "Вилла на 4 спальни, 556 м2",
+     "beds": 4,
+     "code": null,
+     "area": 556,
+     "areaMin": 556,
+     "areaMax": 556,
+     "from": 74200000
+    }
+   ]
+  },
+  {
    "id": "PLP-LEGENDARY",
    "pub": "PLP-LEGENDARY",
    "url": "https://property-library.com/object/legendary",
@@ -3608,6 +3666,44 @@
    ]
   },
   {
+   "id": "PLP-PAVARA-VHANA",
+   "pub": "PLP-PAVARA-VHANA",
+   "url": "https://property-library.com/object/pavara-vhana",
+   "name": "Pavara Vhana Collection",
+   "district": "Банг Тао",
+   "type": "Вилла",
+   "price_from": 98000000,
+   "units": [
+    {
+     "name": "Вилла 3+1 спальни, тип D, 813 м2",
+     "beds": 3,
+     "code": null,
+     "area": 812.79,
+     "areaMin": 812.79,
+     "areaMax": 1143.66,
+     "from": 98000000
+    },
+    {
+     "name": "Вилла 4+1 спальни, тип B, 1 013 м2",
+     "beds": 4,
+     "code": null,
+     "area": 1013.27,
+     "areaMin": 1013.27,
+     "areaMax": 1529.95,
+     "from": 162000000
+    },
+    {
+     "name": "Вилла 5+1 спален, тип A, 1 718 м2",
+     "beds": 5,
+     "code": null,
+     "area": 1717.55,
+     "areaMin": 1717.55,
+     "areaMax": 1717.55,
+     "from": 273000000
+    }
+   ]
+  },
+  {
    "id": "PLP-PEYLAA",
    "pub": "PLP-PEYLAA",
    "url": "https://property-library.com/object/peylaa",
@@ -3631,6 +3727,75 @@
      "price_from_thb": 14325000,
      "area": 83.56,
      "from": 14325000
+    }
+   ]
+  },
+  {
+   "id": "PLP-PUNYISA-BANGJO",
+   "pub": "PLP-PUNYISA-BANGJO",
+   "url": "https://property-library.com/object/punyisa-bangjo",
+   "name": "Punyisa Casua Bang Jo",
+   "district": "Таланг",
+   "type": "Вилла",
+   "price_from": 79095770,
+   "units": [
+    {
+     "name": "Вилла на 4 спальни, тип C, 665 м2",
+     "beds": 4,
+     "code": null,
+     "area": 665,
+     "areaMin": 665,
+     "areaMax": 665,
+     "from": 79095770
+    }
+   ]
+  },
+  {
+   "id": "PLP-PUNYISA-LAYAN",
+   "pub": "PLP-PUNYISA-LAYAN",
+   "url": "https://property-library.com/object/punyisa-layan",
+   "name": "Punyisa Shan Suay Layan",
+   "district": "Лаян",
+   "type": "Вилла",
+   "price_from": 75328500,
+   "units": [
+    {
+     "name": "Вилла на 4 спальни, тип A, 654–665 м2",
+     "beds": 4,
+     "code": null,
+     "area": 654.2,
+     "areaMin": 654.2,
+     "areaMax": 654.2,
+     "from": 75328500
+    }
+   ]
+  },
+  {
+   "id": "PLP-PUNYISA-MANIK",
+   "pub": "PLP-PUNYISA-MANIK",
+   "url": "https://property-library.com/object/punyisa-manik",
+   "name": "Punyisa Pachira Manik",
+   "district": "Таланг",
+   "type": "Вилла",
+   "price_from": 123026000,
+   "units": [
+    {
+     "name": "Вилла на 4 спальни, тип B, 920 м2",
+     "beds": 4,
+     "code": null,
+     "area": 920,
+     "areaMin": 920,
+     "areaMax": 920,
+     "from": 123026000
+    },
+    {
+     "name": "Вилла на 5 спален и кабинет, тип A, 1 053 м2",
+     "beds": 5,
+     "code": null,
+     "area": 1053,
+     "areaMin": 1053,
+     "areaMax": 1290,
+     "from": 144331500
     }
    ]
   },
