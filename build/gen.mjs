@@ -82,7 +82,7 @@ const DISTRICT_RU = {
   'Kata': 'Ката', 'Layan': 'Лаян', 'Patong': 'Патонг',
   'Cherng Talay': 'Чернг Талай', 'Nai Harn': 'Най Харн', 'Laguna': 'Лагуна',
   'Kamala Beach': 'Камала', 'Nai Thon': 'Най Тон',
-  'Ao Por': 'Ао По', 'Thalang': 'Таланг', 'Mai Khao': 'Май Кхао', 'Karon': 'Карон', 'Naiharn': 'Найхарн',
+  'Ao Por': 'Ао По', 'Panwa': 'Панва', 'Thalang': 'Таланг', 'Mai Khao': 'Май Кхао', 'Karon': 'Карон', 'Naiharn': 'Найхарн',
 };
 
 // -------------------------------------------------------------- env / supabase

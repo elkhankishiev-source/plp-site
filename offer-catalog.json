@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-04",
  "items": [
   {
    "id": "ATT-KYE",
@@ -1421,7 +1421,7 @@
    "name": "The Title Biancana Surin",
    "district": "Сурин",
    "type": "Кондо",
-   "price_from": 6130950,
+   "price_from": 6115200,
    "units": [
     {
      "beds": 1,
@@ -1429,9 +1429,9 @@
      "free": 2,
      "name": "1 спальня",
      "area_sqm": 31,
-     "price_from_thb": 6130950,
+     "price_from_thb": 6115200,
      "area": 31,
-     "from": 6130950
+     "from": 6115200
     },
     {
      "beds": 1,
@@ -2528,6 +2528,26 @@
    ]
   },
   {
+   "id": "PLP-GARDEN-ATLAS",
+   "pub": "PLP-GARDEN-ATLAS",
+   "url": "https://property-library.com/object/garden-atlas",
+   "name": "Garden Atlas Bayview",
+   "district": "Панва",
+   "type": "Вилла",
+   "price_from": 157500000,
+   "units": [
+    {
+     "name": "Вилла, планировка 5+1",
+     "beds": 5,
+     "code": null,
+     "area": 1609,
+     "areaMin": 1609,
+     "areaMax": 1609,
+     "from": 157500000
+    }
+   ]
+  },
+  {
    "id": "PLP-GARRYA",
    "pub": "PLP-GARRYA",
    "url": "https://property-library.com/object/garrya",
@@ -3487,6 +3507,26 @@
      "price_from_thb": 24568000,
      "area": 148,
      "from": 24568000
+    }
+   ]
+  },
+  {
+   "id": "PLP-MONA",
+   "pub": "PLP-MONA",
+   "url": "https://property-library.com/object/mona",
+   "name": "MONA Estate",
+   "district": "Банг Тао",
+   "type": "Вилла",
+   "price_from": 89500000,
+   "units": [
+    {
+     "name": "Вилла на 5 спален и 6 ванных",
+     "beds": 5,
+     "code": null,
+     "area": 840.92,
+     "areaMin": 840.92,
+     "areaMax": 840.92,
+     "from": 89500000
     }
    ]
   },
@@ -4617,16 +4657,16 @@
    "name": "The ZERO Bang Tao",
    "district": "Банг Тао",
    "type": "Кондо",
-   "price_from": 6061010,
+   "price_from": 5069036,
    "units": [
     {
      "beds": 1,
      "name": "1 спальня",
      "area_max": 51.04,
-     "area_sqm": 46.93,
-     "price_from_thb": 6061010,
-     "area": 46.93,
-     "from": 6061010
+     "area_sqm": 35.69,
+     "price_from_thb": 5069036,
+     "area": 35.69,
+     "from": 5069036
     },
     {
      "beds": 2,
