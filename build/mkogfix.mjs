@@ -46,7 +46,9 @@ const ПРЕВЬЮ = { vibe2: 'offers/vibe2/img/preview-v13.jpg', 'zero-naiyang'
 const НОМЕРА = JSON.parse(fs.readFileSync(path.join(ROOT, 'build/nomera.json'), 'utf8'));
 const ОФФЕРЫ = {};
 const корневые = fs.readdirSync(ROOT).filter(f => f.endsWith('.html'))
-  .concat(fs.readdirSync(ROOT, { withFileTypes: true }).filter(e => e.isDirectory() && fs.existsSync(path.join(ROOT, e.name, 'index.html'))).map(e => e.name + '/index.html'));
+  .concat(fs.readdirSync(ROOT, { withFileTypes: true }).filter(e => e.isDirectory() && fs.existsSync(path.join(ROOT, e.name, 'index.html'))).map(e => e.name + '/index.html'))
+  /* 05.12.2026 Эльнур «Смотри как коряво выглядит»: директ слал /offers/eden — переадресация в offers/, её не обходили, превью осталось v10 «от 11,9 млн» при цене 9,8. */
+  .concat(fs.existsSync(path.join(ROOT, 'offers')) ? fs.readdirSync(path.join(ROOT, 'offers'), { withFileTypes: true }).filter(e => e.isDirectory() && fs.existsSync(path.join(ROOT, 'offers', e.name, 'index.html'))).map(e => 'offers/' + e.name + '/index.html') : []);
 for (const [slug, img] of Object.entries(ПРЕВЬЮ)) {
   if (!НОМЕРА[slug]) continue;
   const адрес = SITE + '/' + slug + '/' + НОМЕРА[slug] + '/';
