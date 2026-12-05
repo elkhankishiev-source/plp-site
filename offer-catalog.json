@@ -1964,7 +1964,7 @@
    "name": "DARAYANA",
    "district": "Камала",
    "type": "Кондо",
-   "price_from": 5459681,
+   "price_from": 5593881,
    "units": [
     {
      "beds": 1,
@@ -1974,9 +1974,9 @@
      "areaMax": 34.7,
      "areaMin": 30.1,
      "area_sqm": 30.5,
-     "price_from_thb": 5459681,
+     "price_from_thb": 5593881,
      "area": 30.5,
-     "from": 5459681
+     "from": 5593881
     },
     {
      "beds": 1,
@@ -1986,9 +1986,9 @@
      "areaMax": 39.8,
      "areaMin": 33.3,
      "area_sqm": 33.3,
-     "price_from_thb": 5855946,
+     "price_from_thb": 5855947,
      "area": 33.3,
-     "from": 5855946
+     "from": 5855947
     },
     {
      "beds": 1,
@@ -1998,9 +1998,9 @@
      "areaMax": 64,
      "areaMin": 40.5,
      "area_sqm": 41.1,
-     "price_from_thb": 7211258,
+     "price_from_thb": 7211259,
      "area": 41.1,
-     "from": 7211258
+     "from": 7211259
     },
     {
      "beds": 1,
@@ -2022,9 +2022,9 @@
      "areaMax": 76,
      "areaMin": 63.9,
      "area_sqm": 68.9,
-     "price_from_thb": 15224089,
+     "price_from_thb": 13670394,
      "area": 68.9,
-     "from": 15224089
+     "from": 13670394
     },
     {
      "beds": 2,
@@ -2034,9 +2034,9 @@
      "areaMax": 105.6,
      "areaMin": 91.1,
      "area_sqm": 104.8,
-     "price_from_thb": 19698124,
+     "price_from_thb": 18075079,
      "area": 104.8,
-     "from": 19698124
+     "from": 18075079
     },
     {
      "beds": 3,
@@ -2058,9 +2058,9 @@
      "areaMax": 139.5,
      "areaMin": 138.2,
      "area_sqm": 139.5,
-     "price_from_thb": 24130308,
+     "price_from_thb": 24130309,
      "area": 139.5,
-     "from": 24130308
+     "from": 24130309
     },
     {
      "code": "PH",
@@ -2069,9 +2069,9 @@
      "areaMax": 139.1,
      "areaMin": 81.8,
      "area_sqm": 104.8,
-     "price_from_thb": 23525904,
+     "price_from_thb": 23525905,
      "area": 104.8,
-     "from": 23525904
+     "from": 23525905
     }
    ]
   },
