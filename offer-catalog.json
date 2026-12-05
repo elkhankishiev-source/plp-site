@@ -3451,7 +3451,7 @@
     {
      "area": "24,4–30,0 м²",
      "beds": 0,
-     "free": 138,
+     "free": 137,
      "name": "Студия",
      "area_sqm": 24.43,
      "price_from_thb": 3420200,
@@ -3460,20 +3460,20 @@
     {
      "area": "35,0–46,2 м²",
      "beds": 1,
-     "free": 22,
+     "free": 17,
      "name": "1 спальня",
      "area_sqm": 35,
-     "price_from_thb": 4993000,
-     "from": 4993000
+     "price_from_thb": 5093000,
+     "from": 5093000
     },
     {
      "area": "60,0–74,2 м²",
      "beds": 2,
-     "free": 24,
+     "free": 23,
      "name": "2 спальни",
      "area_sqm": 60,
-     "price_from_thb": 8393000,
-     "from": 8393000
+     "price_from_thb": 8493000,
+     "from": 8493000
     }
    ]
   },
