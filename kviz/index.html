@@ -365,16 +365,20 @@ const P = {
   },
   eden: {
     id:'PLP-EDEN-LAKE', name:'Eden Lake', place:'Банг Тао', hero:'lake-cover',
-    ad:{img:'ad-eden', sub:'Курорт без машин на Банг Тао', big:'взнос 35%', note:'остальное в рассрочку на 5 лет', chip:'70% территории: парки и озёра'},
+    /* 06.12.2026 го Эльнура (№552, реклама Eden): цифры как в рекламе, по КП застройщика на корпус Mango 05.11.2026 (objects PLP-EDEN-LAKE.payment_plan,
+       price_tiers): 1 спальня 49 м² от 9,8 млн, бронь 200 000, второй график 25% при договоре, 15/10/10% по этапам, 40% после сдачи 30.06.2029
+       частями до 3 лет. Было «взнос 35%, рассрочка 5 лет», «специально для клиентов Property Library» (условие застройщика для всех, №324), «52 м²».
+       Площади типов: Mango 49 и 77 м² (рассылка застройщика 10.11), Lake 52–118,7 и 123,7 м² (каталог 24.11.2025). botBtn: главная кнопка в бота после заявки. */
+    ad:{img:'ad-eden', sub:'Курорт без машин на Банг Тао', big:'от 9,8 млн бат', note:'1 спальня 49 м² · бронь 200 000 бат', chip:'Оплата частями до 2032 года'},
     h1:'Eden Lake на Банг Тао: 500 м до пляжа*',
-    sub:'Третья фаза Gardens of Eden. Специально для клиентов Property Library опция дополнительного финансирования: первый взнос 35%, остальное в рассрочку на 5 лет.',
-    foot:'*Каталог застройщика',
-    gifts:['Цены и планировки Eden Lake','Опция финансирования: взнос 35%, рассрочка 5 лет','Резиденции по виду и этажу'],
-    facts:[['от 9,8 млн ฿','1-спальная, 52 м²'],['500 м','до пляжа Банг Тао'],['35%','первый взнос, рассрочка 5 лет'],['70%','территории: парки, озёра, сады']],
-    gal:['lake-pool','lake-club','lake-int1'], sheet:'https://property-library.com/eden', bot:'kviz_eden',
+    sub:'Третья очередь Gardens of Eden у озера, сдача 30 июня 2029. При договоре 25%, дальше по этапам стройки, остаток после сдачи частями до 3 лет. Ответьте на 4 вопроса, пришлём цены, планировки и графики оплаты.',
+    foot:'*Сайт и коммерческое предложение застройщика',
+    gifts:['Цены и планировки Eden Lake','Графики оплаты: остаток частями до 2032 года','Резиденции по виду и этажу'],
+    facts:[['от 9,8 млн ฿','1 спальня 49 м²'],['500 м','до пляжа Банг Тао через парк'],['25%','при договоре, остаток частями до 2032 года'],['70%','территории: парки, озёра, сады']],
+    gal:['lake-pool','lake-club','lake-int1'], sheet:'https://property-library.com/eden', bot:'kviz_eden', botBtn:'Получить цены и планировки Eden', botMot:'Нажмите, и бот пришлёт в Telegram цены и планировки Eden Lake с двумя графиками оплаты.',
     Q:[
       {k:'plan', q:'Сколько спален?',
-        o:[['1-спальная, 52 м²','lake-int1'],['2-спальная, 80,5 м²','lake-int2'],['3-спальная, 123,7 м²','lake-club'],['Помогите выбрать','lake-pool']]},
+        o:[['1-спальная, 49–77,6 м²','lake-int1'],['2-спальная, 77–118,7 м²','lake-int2'],['3-спальная, 123,7 м²','lake-club'],['Помогите выбрать','lake-pool']]},
       ...STD()]
   },
   purita: {
@@ -559,11 +563,12 @@ const EN_P = {
   /* 02.11 Eden Lake EN (Эльнур 02.11 «эден пурита рус и англ трафик»): перевод P.eden, ничего нового. Картинка lake-cover:
      на ad-eden русские плашки «Банг Тао, Пхукет», «500 м до пляжа Банг Тао» (02.11: было 400 м до Лаяна без источника; сайт застройщика «500 meters from Bang Tao beach») */
   eden: { place:'Bang Tao', h1:'Eden Lake in Bang Tao: 500 m to the beach*',
-    ad:{ img:'lake-cover', sub:'Car-free resort in Bang Tao', big:'35% down payment', note:'the rest in instalments over 5 years', chip:'70% of the land: parks and lakes' },
-    foot:'*Developer catalogue',
-    gifts:['Eden Lake prices and floor plans','Financing option: 35% down payment, 5-year instalments','Residences by view and floor'],
-    facts:[['from 9.8M ฿','1 bedroom, 52 m²'],['500 m','to Bang Tao beach'],['35%','first payment, 5-year instalments'],['70%','of the land: parks, lakes, gardens']],
-    mot:'Message me now and I will send Eden Lake prices, floor plans and a 5-year instalment plan with a 35% first payment.' },
+    /* 06.12.2026: цифры как в русском P.eden (КП застройщика 05.11.2026); кнопку в русский бот в EN не ставим */
+    ad:{ img:'lake-cover', sub:'Car-free resort in Bang Tao', big:'from 9.8M THB', note:'1 bedroom, 49 m² · booking 200,000 THB', chip:'Pay in instalments until 2032' },
+    foot:'*Developer website and sales offer',
+    gifts:['Eden Lake prices and floor plans','Payment plans: the balance in instalments until 2032','Residences by view and floor'],
+    facts:[['from 9.8M ฿','1 bedroom, 49 m²'],['500 m','to Bang Tao beach through the park'],['25%','on contract, the balance in instalments until 2032'],['70%','of the land: parks, lakes, gardens']],
+    mot:'Message me now and I will send Eden Lake prices, floor plans and payment plans.' },
   /* 15.11 BRISA Patong EN: перевод P.brisa, ничего нового. Шапка — фото без русских плашек (EN объявление = EN картинка, 02.11) */
   brisa: { place:'Patong', h1:'BRISA Patong by Sansiri: 900 m to Patong beach*',
     ad:{ img:'brisa-hero', title:'BRISA Patong', sub:'By Sansiri, in central Patong', big:'from 3.99M THB', note:'freehold, full ownership under the foreign quota', chip:'1-year visa included' },
@@ -1083,7 +1088,7 @@ function finish(r){
     vibe2:'Напишите сейчас, и закрепим за вами цену закрытого списка, квартиру с лучшим видом и мебель с техникой в подарок.',
     kuartz:'Напишите сейчас, и пришлём цены и планировки KUARTZ и подберём лот под ваш бюджет.',
     fizz:'Напишите сейчас, и пришлём цены и планировки FIZZ и подберём лот под ваш бюджет.',
-    eden:'Напишите сейчас, и пришлём цены, планировки и расчёт рассрочки на 5 лет с первым взносом 35%.',
+    eden:'Напишите сейчас, и пришлём цены и планировки Eden Lake, посчитаем график оплаты под вашу квартиру.',
     purita:'Напишите сейчас, и пришлём цены и планировки Purita и закрепим квартиру с лучшим этажом и видом на сад.',
     millennium:'Напишите сейчас, и пришлём цены и планировки Millennium по иностранной квоте и подберём лучший этаж и вид.',
     darayana:'Напишите сейчас, и пришлём прайс первого запуска, планировки и подберём квартиру с видом на море.',
@@ -1115,7 +1120,15 @@ function finish(r){
      человеку бот отвечает по его квизу. Кода нет (приёмник не ответил) — как раньше, в рабочий Telegram с набранным текстом. */
   const botMain = tgFirst && r.tg_start;
   const bBOT = '<a class="tg" data-ev="click_tg_bot" href="' + r.tg_start + '" target="_blank" rel="noopener">' + icTG + U('bBOT') + '</a>';
-  const write = '<p class="mot">' + ((LANG === 'en' && EN_P[wkey] && EN_P[wkey].mot) || MOT[wkey] || U('motDef')) + (VISA ? (VISA_T[LANG] || VISA_T.ru).mot : '') + '</p>' +
+  /* 06.12.2026 го Эльнура (реклама Eden №552: «кнопку в бота… получить цены, планировки… как обычно в рекламах пишут»): у проекта с botBtn
+     (сейчас Eden, русская версия, не реклама визы) главная кнопка ведёт в @elnurphuket_bot, по коду заявки (r.tg_start, связка Telegram с номером),
+     без кода по метке проекта. Выбрал WhatsApp: кнопка WhatsApp остаётся видимой второй (отход от одной кнопки 19.10/25.10 только здесь);
+     выбрал Telegram: «Написать в Telegram» в «Других способах», чтобы не стояли две синие кнопки. */
+  const botBig = !!C.botBtn && LANG !== 'en' && !VISA;
+  const bBIG = '<a class="tg" data-ev="click_tg_bot" href="' + (r.tg_start || ('https://t.me/elnurphuket_bot?start=' + C.bot)) + '" target="_blank" rel="noopener">' + icTG + C.botBtn + '</a>';
+  const write = botBig
+    ? '<p class="mot">' + (C.botMot || MOT[wkey] || U('motDef')) + '</p>' + '<div class="wr">' + bBIG + (tgFirst ? '' : bWA) + '</div>' + '<p class="wrh">' + U('wrhBot') + '</p>'
+    : '<p class="mot">' + ((LANG === 'en' && EN_P[wkey] && EN_P[wkey].mot) || MOT[wkey] || U('motDef')) + (VISA ? (VISA_T[LANG] || VISA_T.ru).mot : '') + '</p>' +
     '<div class="wr">' + (botMain ? bBOT : tgFirst ? bTG : bWA) + '</div>' +
     (botMain ? '<p class="wrh">' + U('wrhBot') + '</p>' : '<p class="wrh">' + U('wrh') + '</p>');
   $('quiz').hidden = true; $('s0').hidden = true; $('foot0').hidden = true;
@@ -1132,8 +1145,8 @@ function finish(r){
     /* 13.10.2026: ссылка в бот несёт метку заявки (r.tg_start), бот по ней узнаёт Telegram человека.
        19.10.2026: бот, второй мессенджер и канал — мелкими ссылками под «Другие способы»; обложка презентации убрана с экрана
        (клики 0 с 14.10), презентацию по-прежнему отдаёт бот. */
-    '<details class="alt"><summary>' + U('alt') + '</summary><div class="lnks">' + (tgFirst ? lWA : lTG) + (botMain ? lTG : '') +
-      (botMain ? '' : '<a class="lnk" href="' + (r.tg_start || ('https://t.me/elnurphuket_bot?start=' + C.bot)) + '" target="_blank" rel="noopener">' + U('bot') + '</a>') +
+    '<details class="alt"><summary>' + U('alt') + '</summary><div class="lnks">' + (tgFirst ? lWA : lTG) + (botMain || (botBig && tgFirst) ? lTG : '') +
+      (botMain || botBig ? '' : '<a class="lnk" href="' + (r.tg_start || ('https://t.me/elnurphuket_bot?start=' + C.bot)) + '" target="_blank" rel="noopener">' + U('bot') + '</a>') +
       (U('post') ? '<a class="lnk" href="' + POST[key] + '" target="_blank" rel="noopener">' + U('post')(C.name) + '</a>' : '') + '</div></details>';   /* EN: русский канал не показываем */
   $('done').hidden = false; scrollTo(0, 0);
   $('done').onclick = e => { const a = e.target.closest && e.target.closest('a'); if (!a) return; const h = a.getAttribute('href') || '';
