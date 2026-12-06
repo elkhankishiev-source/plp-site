@@ -379,7 +379,16 @@ const P = {
     Q:[
       {k:'plan', q:'Сколько спален?',
         o:[['1-спальная, 49–77,6 м²','lake-int1'],['2-спальная, 77–118,7 м²','lake-int2'],['3-спальная, 123,7 м²','lake-club'],['Помогите выбрать','lake-pool']]},
-      ...STD()]
+      /* 06.12.2026 го Эльнура кнопкой «Варианты под цены Eden» (вход от 9,8 млн, а общая вилка начиналась с «До 5 млн»): своя вилка Eden по price_tiers
+         (1 спальня от 9,8 млн, 2 спальни от ~14,6, 3 спальни от ~26 млн). Доллары по курс_бат_за_доллар() = 34,06 на 06.12, округление до 5 тыс. $.
+         «Подберите дешевле»: значение со словом «подобрать» (мозг по нему не спрашивает «только этот проект», а подбирает варианты) и полосой «до 9,8 млн бат»
+         (sitelead _батПолоса2610, brain _qual241 проверены стендом 06.12). Реклама с визой (?offer=visa) остаётся на общей вилке с порогом 17,5 млн (02.11). */
+      ...(new URLSearchParams(location.search).get('offer') === 'visa' ? STD() : [GOAL,
+        {k:'budget', q:'Какой бюджет рассматриваете?', o:[['10–15 млн бат (295–440 тыс. $)',null,null,null,'от 10 до 15 млн бат (от 295 до 440 тыс. $)'],
+          ['15–25 млн бат (440–735 тыс. $)',null,null,null,'от 15 до 25 млн бат (от 440 до 735 тыс. $)'],
+          ['Больше 25 млн бат (больше 735 тыс. $)',null,null,null,'больше 25 млн бат (больше 735 тыс. $)'],
+          ['Подберите дешевле',null,null,null,'до 9,8 млн бат (до 290 тыс. $), подобрать проект дешевле Eden']]},
+        WHEN])]
   },
   purita: {
     id:'PLP-PURITA', name:'Purita', place:'Банг Тао', hero:'pu-hero',
@@ -602,6 +611,7 @@ const EN = {
   'Какой бюджет рассматриваете?':'What is your budget?',
   'До 5 млн бат (до 145 тыс. $)':'Up to 5M THB (up to $145K)', '5–10 млн бат (145–285 тыс. $)':'5–10M THB ($145K–285K)',
   '10–20 млн бат (285–570 тыс. $)':'10–20M THB ($285K–570K)', 'Больше 20 млн бат (больше 570 тыс. $)':'Over 20M THB (over $570K)', '10–17,5 млн бат (285–500 тыс. $)':'10–17.5M THB ($285K–500K)', 'Больше 17,5 млн бат (от 500 тыс. $)':'Over 17.5M THB (from $500K)',
+  '10–15 млн бат (295–440 тыс. $)':'10–15M THB ($295K–440K)', '15–25 млн бат (440–735 тыс. $)':'15–25M THB ($440K–735K)', 'Больше 25 млн бат (больше 735 тыс. $)':'Over 25M THB (over $735K)', 'Подберите дешевле':'Show me cheaper options',
   'Когда планируете покупку?':'When are you planning to buy?',
   'В течение месяца':'Within a month', '1–3 месяца':'In 1–3 months', '3–6 месяцев':'In 3–6 months', 'Пока присматриваюсь':'Just looking for now',
   /* 02.11 виза LTR */
@@ -620,7 +630,7 @@ const UI = {
     nm:'Ваше имя', cc:'Код страны', pn:'Номер телефона', phh:'Код страны подставлен сам, его можно поменять. Номер без кода, например 900 123 45 67',
     tg:'Ник в Telegram, если есть', tgh:'Необязательно. После заявки нажмите «Продолжить в Telegram», и мы сразу увидим вас там.',
     submit:'Получить подборку', sending:'Отправляем…',
-    note:'Отправляя заявку, вы соглашаетесь на обработку данных и их передачу рекламным партнёрам для подбора предложений. Сообщения от Property Library Phuket придут в WhatsApp или Telegram только по этому запросу. <a href="/privacy" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Политика конфиденциальности</a>',
+    note:'Номер нужен только чтобы прислать вам цены и планировки. Без спама. <a href="/privacy" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Политика конфиденциальности</a>',
     nameErr:'Как к вам обращаться? Укажите имя.', phoneErr:'Проверьте номер: код страны и все цифры.',
     msg:(name, ref) => 'Здравствуйте! Хочу забрать бонус по ' + name + '.' + (ref ? ' Заявка ' + ref : ''),
     bWA:'Получить бонус в WhatsApp', bTG:'Получить бонус в Telegram', lWA:'Написать в WhatsApp', lTG:'Написать в Telegram', bBOT:'Продолжить в Telegram',
@@ -636,7 +646,7 @@ const UI = {
     nm:'Your name', cc:'Country code', pn:'Phone number', phh:'Country code is filled in automatically, you can change it. Number without the code, e.g. 81 234 5678',
     tg:'Telegram username, if you have one', tgh:'Optional. After sending, tap “Continue in Telegram” and we will see you there right away.',
     submit:'Get my selection', sending:'Sending…',
-    note:'By sending this request, you agree to the processing of your data and its transfer to advertising partners to match offers. Property Library Phuket will message you on WhatsApp or Telegram only about this request. <a href="/privacy" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Privacy policy</a>',
+    note:'We need your number only to send you prices and floor plans. No spam. <a href="/privacy" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Privacy policy</a>',
     nameErr:'What should we call you? Please enter your name.', phoneErr:'Check the number: country code and all digits, e.g. +66 81 234 5678.',
     msg:(name, ref) => 'Hello! I would like to get the selection for ' + name + '.' + (ref ? ' Request ' + ref : ''),
     bWA:'Get my selection on WhatsApp', bTG:'Get my selection on Telegram', lWA:'Message on WhatsApp', lTG:'Message on Telegram', bBOT:'Continue in Telegram',
