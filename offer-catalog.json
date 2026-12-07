@@ -1031,6 +1031,16 @@
    ]
   },
   {
+   "id": "PLP-ARK-KARON-HILL-R1",
+   "pub": "PLP-ARK-KARON-HILL-R1",
+   "url": "https://property-library.com/object/ark-karon-hill-r1",
+   "name": "The Ark at Karon Hill · студия 56 метров, балкон 11,65 метра, вторичка",
+   "district": "Карон",
+   "type": "Кондо",
+   "price_from": 5200000,
+   "units": []
+  },
+  {
    "id": "PLP-AYANA",
    "pub": "PLP-AYANA",
    "url": "https://property-library.com/object/ayana",
@@ -1737,6 +1747,26 @@
    "district": "Лагуна",
    "type": "Кондо",
    "price_from": 9990000,
+   "units": []
+  },
+  {
+   "id": "PLP-CHIC-KARON-R1",
+   "pub": "PLP-CHIC-KARON-R1",
+   "url": "https://property-library.com/object/chic-karon-r1",
+   "name": "Chic Condominium Karon · студия 48 метров, балкон, вид на море и горы, вторичка",
+   "district": "Карон",
+   "type": "Кондо",
+   "price_from": 4650000,
+   "units": []
+  },
+  {
+   "id": "PLP-CHIC-KARON-R2",
+   "pub": "PLP-CHIC-KARON-R2",
+   "url": "https://property-library.com/object/chic-karon-r2",
+   "name": "Chic Condominium Karon · 1 спальня с большим балконом, вторичка",
+   "district": "Карон",
+   "type": "Кондо",
+   "price_from": 4000000,
    "units": []
   },
   {
@@ -3084,6 +3114,56 @@
    "units": []
   },
   {
+   "id": "PLP-KARON-BUTTERFLY-R1",
+   "pub": "PLP-KARON-BUTTERFLY-R1",
+   "url": "https://property-library.com/object/karon-butterfly-r1",
+   "name": "Karon Butterfly · 61 метр, балкон с джакузи и видом на море, вторичка",
+   "district": "Карон",
+   "type": "Кондо",
+   "price_from": 6700000,
+   "units": []
+  },
+  {
+   "id": "PLP-KATA-OCEAN-VIEW-R1",
+   "pub": "PLP-KATA-OCEAN-VIEW-R1",
+   "url": "https://property-library.com/object/kata-ocean-view-r1",
+   "name": "Kata Ocean View · 1 спальня с балконом, вторичка",
+   "district": "Карон",
+   "type": "Кондо",
+   "price_from": 4500000,
+   "units": []
+  },
+  {
+   "id": "PLP-KATA-OCEAN-VIEW-R2",
+   "pub": "PLP-KATA-OCEAN-VIEW-R2",
+   "url": "https://property-library.com/object/kata-ocean-view-r2",
+   "name": "Kata Ocean View · 1 спальня с балконом на холмы, вторичка",
+   "district": "Карон",
+   "type": "Кондо",
+   "price_from": 3000000,
+   "units": []
+  },
+  {
+   "id": "PLP-KATA-OCEAN-VIEW-R3",
+   "pub": "PLP-KATA-OCEAN-VIEW-R3",
+   "url": "https://property-library.com/object/kata-ocean-view-r3",
+   "name": "Kata Ocean View · 72 метра, угловая, вид на море, джакузи на террасе, вторичка",
+   "district": "Карон",
+   "type": "Кондо",
+   "price_from": 5200000,
+   "units": []
+  },
+  {
+   "id": "PLP-KATA-OCEAN-VIEW-R4",
+   "pub": "PLP-KATA-OCEAN-VIEW-R4",
+   "url": "https://property-library.com/object/kata-ocean-view-r4",
+   "name": "Kata Ocean View · 2 спальни, балкон 8,5 метра, вторичка",
+   "district": "Карон",
+   "type": "Кондо",
+   "price_from": 6500000,
+   "units": []
+  },
+  {
    "id": "PLP-KATABELLO",
    "pub": "PLP-KATABELLO",
    "url": "https://property-library.com/object/katabello",
@@ -4376,6 +4456,16 @@
      "from": 23990000
     }
    ]
+  },
+  {
+   "id": "PLP-SEA-AND-SKY-KARON-R1",
+   "pub": "PLP-SEA-AND-SKY-KARON-R1",
+   "url": "https://property-library.com/object/sea-and-sky-karon-r1",
+   "name": "Sea & Sky Karon · студия с балконом и видом на море, вторичка",
+   "district": "Карон",
+   "type": "Кондо",
+   "price_from": 3490000,
+   "units": []
   },
   {
    "id": "PLP-SEAHEAVEN-22",
