@@ -1412,7 +1412,9 @@ function objectPage(o, benchmarks, ratesBy, allObjects) {
      нет карточки — голый кадр объекта, нет кадра — общая обложка, как раньше. */
   const hasCard = fs.existsSync(path.join(ROOT, 'img', 'og', pub + '.jpg'));
   const hasOwnImg = fs.existsSync(path.join(ROOT, 'img', pub + '.jpg'));
-  const imgRel = hasCard ? '/img/og/' + pub + '.jpg' : (hasOwnImg ? '/img/' + pub + '.jpg' : '/img/og-default.jpg');
+  /* 07.12.2026 (вердикт #1402): у графики PLP превью <код>-v2.jpg вписано целиком, новый адрес мимо кэша мессенджеров */
+  const hasCard2 = fs.existsSync(path.join(ROOT, 'img', 'og', pub + '-v2.jpg'));
+  const imgRel = hasCard2 ? '/img/og/' + pub + '-v2.jpg' : hasCard ? '/img/og/' + pub + '.jpg' : (hasOwnImg ? '/img/' + pub + '.jpg' : '/img/og-default.jpg');
   const img = SITE_BASE + imgRel;
   // Реальные размеры картинки: WhatsApp без og:image:width/height часто вообще
   // не рисует превью, а соврать нельзя — высота у карточек разная (674…1167).
@@ -1586,7 +1588,7 @@ function objectPage(o, benchmarks, ratesBy, allObjects) {
      и в тексте заявки. Стиль внутри блока, чтобы сборка не трогала остальные страницы. */
   const заявка558 = (o.is_resale === true && !isRent) ? (() => {
     const д = JSON.stringify({ ep: ЗАЯВКА558, id: pub, name: String(o.name || '') }).replace(/</g, '\\u003c');
-    return `<section class="desc lr-box" id="zayavka"><style>.lr{display:grid;gap:10px;max-width:520px}.lr input,.lr select{padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:#14150F}.lr .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.lr-ok{display:flex;gap:8px;align-items:flex-start;font-size:13px}.lr-msg{font-size:14px;color:#B4533A;min-height:1em}</style>
+    return `<section class="desc lr-box" id="zayavka"><style>.lr{display:grid;gap:10px;max-width:520px}.lr input,.lr select{padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:#14150F}.lr .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.lr-ok{display:flex;gap:8px;align-items:flex-start;font-size:13px}.lr-msg{font-size:14px;color:#B4533A;min-height:1em}.lr{color-scheme:light}.lr .lr-c{accent-color:#5E6B35;width:18px;height:18px;flex:none;margin-top:1px}:root[data-theme="dark"] .lr{color-scheme:dark}:root[data-theme="dark"] .lr .lr-c{accent-color:#C3C79A}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .lr{color-scheme:dark}:root:not([data-theme="light"]) .lr .lr-c{accent-color:#C3C79A}}</style>
     <h2>Заявка по этому объекту</h2>
     <p>Оставьте номер, и мы напишем вам по этому объекту в WhatsApp или Telegram.</p>
     <form class="lr" onsubmit="return false">
