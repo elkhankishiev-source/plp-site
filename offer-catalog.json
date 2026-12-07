@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-07",
  "items": [
   {
    "id": "ATT-KYE",
@@ -1130,6 +1130,16 @@
    ]
   },
   {
+   "id": "PLP-BANGTAO-BEACH-GARDENS-R1",
+   "pub": "PLP-BANGTAO-BEACH-GARDENS-R1",
+   "url": "https://property-library.com/object/bangtao-beach-gardens-r1",
+   "name": "Bangtao Beach Gardens · 2 спальни, вторичка",
+   "district": "Банг Тао",
+   "type": "Кондо",
+   "price_from": 10900000,
+   "units": []
+  },
+  {
    "id": "PLP-BAYSIDE",
    "pub": "PLP-BAYSIDE",
    "url": "https://property-library.com/object/bayside",
@@ -1577,6 +1587,16 @@
    "district": "Лагуна",
    "type": "Кондо",
    "price_from": 13000000,
+   "units": []
+  },
+  {
+   "id": "PLP-CASUARINA-SHORES-R1",
+   "pub": "PLP-CASUARINA-SHORES-R1",
+   "url": "https://property-library.com/object/casuarina-shores-r1",
+   "name": "Casuarina Shores · пентхаус с бассейном, 2 спальни, вторичка",
+   "district": "Банг Тао",
+   "type": "Кондо",
+   "price_from": 15200000,
    "units": []
   },
   {
@@ -3221,6 +3241,16 @@
    ]
   },
   {
+   "id": "PLP-LAGUNA-BEACHSIDE-R1",
+   "pub": "PLP-LAGUNA-BEACHSIDE-R1",
+   "url": "https://property-library.com/object/laguna-beachside-r1",
+   "name": "Laguna Beachside · 3 спальни с террасой, вторичка",
+   "district": "Лагуна",
+   "type": "Кондо",
+   "price_from": 26490000,
+   "units": []
+  },
+  {
    "id": "PLP-LAKELANDS-WV",
    "pub": "PLP-LAKELANDS-WV",
    "url": "https://property-library.com/object/lakelands-wv",
@@ -3957,6 +3987,16 @@
    ]
   },
   {
+   "id": "PLP-REGENT-BANGTAO-R1",
+   "pub": "PLP-REGENT-BANGTAO-R1",
+   "url": "https://property-library.com/object/regent-bangtao-r1",
+   "name": "The Regent Bangtao · 1 спальня, вторичка",
+   "district": "Банг Тао",
+   "type": "Кондо",
+   "price_from": 3400000,
+   "units": []
+  },
+  {
    "id": "PLP-SANSIRI-BRISA",
    "pub": "PLP-SANSIRI-BRISA",
    "url": "https://property-library.com/object/sansiri-brisa",
@@ -4474,6 +4514,66 @@
      "from": 11334400
     }
    ]
+  },
+  {
+   "id": "PLP-SURIN-GATE-R1",
+   "pub": "PLP-SURIN-GATE-R1",
+   "url": "https://property-library.com/object/surin-gate-r1",
+   "name": "Surin Gate · 1 спальня, вторичка",
+   "district": "Сурин",
+   "type": "Кондо",
+   "price_from": 3600000,
+   "units": []
+  },
+  {
+   "id": "PLP-SURIN-SABAI-R1",
+   "pub": "PLP-SURIN-SABAI-R1",
+   "url": "https://property-library.com/object/surin-sabai-r1",
+   "name": "Surin Sabai · 2 спальни с террасой, вторичка",
+   "district": "Сурин",
+   "type": "Кондо",
+   "price_from": 8400000,
+   "units": []
+  },
+  {
+   "id": "PLP-SURIN-SABAI-R2",
+   "pub": "PLP-SURIN-SABAI-R2",
+   "url": "https://property-library.com/object/surin-sabai-r2",
+   "name": "Surin Sabai · пентхаус, 3 спальни, вторичка",
+   "district": "Сурин",
+   "type": "Кондо",
+   "price_from": 19500000,
+   "units": []
+  },
+  {
+   "id": "PLP-SURIN-SABAI-R3",
+   "pub": "PLP-SURIN-SABAI-R3",
+   "url": "https://property-library.com/object/surin-sabai-r3",
+   "name": "Surin Sabai · 1 спальня, вторичка",
+   "district": "Сурин",
+   "type": "Кондо",
+   "price_from": 3280000,
+   "units": []
+  },
+  {
+   "id": "PLP-THE-CHAVA-R1",
+   "pub": "PLP-THE-CHAVA-R1",
+   "url": "https://property-library.com/object/the-chava-r1",
+   "name": "The Chava · 2 спальни с собственным бассейном, вторичка",
+   "district": "Сурин",
+   "type": "Кондо",
+   "price_from": 14900000,
+   "units": []
+  },
+  {
+   "id": "PLP-THE-OZONE-CONDO-R1",
+   "pub": "PLP-THE-OZONE-CONDO-R1",
+   "url": "https://property-library.com/object/the-ozone-condo-r1",
+   "name": "The Ozone Condominium · 1 спальня, вторичка",
+   "district": "Банг Тао",
+   "type": "Кондо",
+   "price_from": 3800000,
+   "units": []
   },
   {
    "id": "PLP-TONINO-OV",
