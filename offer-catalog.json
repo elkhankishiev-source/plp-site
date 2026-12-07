@@ -846,6 +846,46 @@
    "units": []
   },
   {
+   "id": "PLP-ALLAMANDA-R1",
+   "pub": "PLP-ALLAMANDA-R1",
+   "url": "https://property-library.com/object/allamanda-r1",
+   "name": "Allamanda Laguna · трёхэтажный дуплекс у озера, 2 спальни, вторичка",
+   "district": "Лагуна",
+   "type": "Кондо",
+   "price_from": 26000000,
+   "units": []
+  },
+  {
+   "id": "PLP-ALLAMANDA-R2",
+   "pub": "PLP-ALLAMANDA-R2",
+   "url": "https://property-library.com/object/allamanda-r2",
+   "name": "Allamanda 3 · угловая 2 спальни с видом на гольф, вторичка",
+   "district": "Лагуна",
+   "type": "Кондо",
+   "price_from": 20000000,
+   "units": []
+  },
+  {
+   "id": "PLP-ALLAMANDA-R3",
+   "pub": "PLP-ALLAMANDA-R3",
+   "url": "https://property-library.com/object/allamanda-r3",
+   "name": "Allamanda 2 и 3 · 2 спальни с панорамным видом, вторичка",
+   "district": "Лагуна",
+   "type": "Кондо",
+   "price_from": 17000000,
+   "units": []
+  },
+  {
+   "id": "PLP-ANDAMAYA-SURIN-BAY-R1",
+   "pub": "PLP-ANDAMAYA-SURIN-BAY-R1",
+   "url": "https://property-library.com/object/andamaya-surin-bay-r1",
+   "name": "Andamaya Surin Bay · 2 спальни с бассейном, вторичка",
+   "district": "Сурин",
+   "type": "Кондо",
+   "price_from": 23500000,
+   "units": []
+  },
+  {
    "id": "PLP-ANGSANA-BEACH",
    "pub": "PLP-ANGSANA-BEACH",
    "url": "https://property-library.com/object/angsana-beach",
@@ -873,6 +913,26 @@
    "district": "Лагуна",
    "type": "Кондо",
    "price_from": 49000000,
+   "units": []
+  },
+  {
+   "id": "PLP-ANGSANA-OV-R2",
+   "pub": "PLP-ANGSANA-OV-R2",
+   "url": "https://property-library.com/object/angsana-ov-r2",
+   "name": "Angsana Oceanview · 2 спальни, вторичка",
+   "district": "Лагуна",
+   "type": "Кондо",
+   "price_from": 57200000,
+   "units": []
+  },
+  {
+   "id": "PLP-ANGSANA-OV-R3",
+   "pub": "PLP-ANGSANA-OV-R3",
+   "url": "https://property-library.com/object/angsana-ov-r3",
+   "name": "Angsana Oceanview · 2 спальни с бассейном-инфинити, вторичка",
+   "district": "Лагуна",
+   "type": "Кондо",
+   "price_from": 44000000,
    "units": []
   },
   {
@@ -1140,6 +1200,16 @@
    "units": []
   },
   {
+   "id": "PLP-BANGTAO-TROPICAL-R1",
+   "pub": "PLP-BANGTAO-TROPICAL-R1",
+   "url": "https://property-library.com/object/bangtao-tropical-r1",
+   "name": "Bangtao Tropical Residence · 2 спальни со своим бассейном, вторичка",
+   "district": "Банг Тао",
+   "type": "Кондо",
+   "price_from": 13500000,
+   "units": []
+  },
+  {
    "id": "PLP-BAYSIDE",
    "pub": "PLP-BAYSIDE",
    "url": "https://property-library.com/object/bayside",
@@ -1203,6 +1273,16 @@
      "from": 89660000
     }
    ]
+  },
+  {
+   "id": "PLP-BEACHFRONT-PHUKET-R1",
+   "pub": "PLP-BEACHFRONT-PHUKET-R1",
+   "url": "https://property-library.com/object/beachfront-phuket-r1",
+   "name": "Beachfront Phuket · пентхаус с бассейном и джакузи, вторичка",
+   "district": "Сурин",
+   "type": "Кондо",
+   "price_from": 55000000,
+   "units": []
   },
   {
    "id": "PLP-BELLAGUNA",
@@ -3251,6 +3331,16 @@
    "units": []
   },
   {
+   "id": "PLP-LAGUNA-BEACHSIDE-R2",
+   "pub": "PLP-LAGUNA-BEACHSIDE-R2",
+   "url": "https://property-library.com/object/laguna-beachside-r2",
+   "name": "Laguna Beachside · пентхаус, 3 спальни, вторичка",
+   "district": "Лагуна",
+   "type": "Кондо",
+   "price_from": 38500000,
+   "units": []
+  },
+  {
    "id": "PLP-LAKELANDS-WV",
    "pub": "PLP-LAKELANDS-WV",
    "url": "https://property-library.com/object/lakelands-wv",
@@ -3269,6 +3359,16 @@
      "from": 74200000
     }
    ]
+  },
+  {
+   "id": "PLP-LAYAN-GARDENS-R1",
+   "pub": "PLP-LAYAN-GARDENS-R1",
+   "url": "https://property-library.com/object/layan-gardens-r1",
+   "name": "Layan Gardens · пентхаус, 3 спальни, вторичка",
+   "district": "Лаян",
+   "type": "Кондо",
+   "price_from": 23000000,
+   "units": []
   },
   {
    "id": "PLP-LEGENDARY",
@@ -3460,6 +3560,36 @@
    ]
   },
   {
+   "id": "PLP-LOTUS-GARDENS-R1",
+   "pub": "PLP-LOTUS-GARDENS-R1",
+   "url": "https://property-library.com/object/lotus-gardens-r1",
+   "name": "Lotus Gardens · 3 спальни на двух уровнях, вторичка",
+   "district": "Лаян",
+   "type": "Кондо",
+   "price_from": 21100000,
+   "units": []
+  },
+  {
+   "id": "PLP-MALAIWANA-R1",
+   "pub": "PLP-MALAIWANA-R1",
+   "url": "https://property-library.com/object/malaiwana-r1",
+   "name": "Malaiwana Residences · пентхаус, 4 спальни, вторичка",
+   "district": "Най Тон",
+   "type": "Кондо",
+   "price_from": 125000000,
+   "units": []
+  },
+  {
+   "id": "PLP-MANDALA-R1",
+   "pub": "PLP-MANDALA-R1",
+   "url": "https://property-library.com/object/mandala-r1",
+   "name": "Mandala Condominium · 2 спальни со своим бассейном и террасой на крыше, вторичка",
+   "district": "Банг Тао",
+   "type": "Кондо",
+   "price_from": 33000000,
+   "units": []
+  },
+  {
    "id": "PLP-MANOR",
    "pub": "PLP-MANOR",
    "url": "https://property-library.com/object/manor",
@@ -3467,6 +3597,16 @@
    "district": "Банг Тао",
    "type": "Вилла",
    "price_from": 28500000,
+   "units": []
+  },
+  {
+   "id": "PLP-MIDA-GRANDE-R1",
+   "pub": "PLP-MIDA-GRANDE-R1",
+   "url": "https://property-library.com/object/mida-grande-r1",
+   "name": "Mida Grande · 3 спальни с террасой и джакузи, вторичка",
+   "district": "Сурин",
+   "type": "Кондо",
+   "price_from": 21000000,
    "units": []
   },
   {
@@ -3734,6 +3874,26 @@
    ]
   },
   {
+   "id": "PLP-PEARL-OF-NAITHON-R1",
+   "pub": "PLP-PEARL-OF-NAITHON-R1",
+   "url": "https://property-library.com/object/pearl-of-naithon-r1",
+   "name": "Pearl of Naithon · пентхаус, 3 спальни, вторичка",
+   "district": "Най Тон",
+   "type": "Кондо",
+   "price_from": 26000000,
+   "units": []
+  },
+  {
+   "id": "PLP-PEARL-OF-NAITHON-R2",
+   "pub": "PLP-PEARL-OF-NAITHON-R2",
+   "url": "https://property-library.com/object/pearl-of-naithon-r2",
+   "name": "Pearl of Naithon · 4 спальни, вторичка",
+   "district": "Най Тон",
+   "type": "Кондо",
+   "price_from": 19500000,
+   "units": []
+  },
+  {
    "id": "PLP-PEYLAA",
    "pub": "PLP-PEYLAA",
    "url": "https://property-library.com/object/peylaa",
@@ -3994,6 +4154,16 @@
    "district": "Банг Тао",
    "type": "Кондо",
    "price_from": 3400000,
+   "units": []
+  },
+  {
+   "id": "PLP-RESIDENCE-OVERLOOKING-LAYAN-R1",
+   "pub": "PLP-RESIDENCE-OVERLOOKING-LAYAN-R1",
+   "url": "https://property-library.com/object/residence-overlooking-layan-r1",
+   "name": "The Residence Overlooking Layan · 3 спальни (2+1) со своим бассейном, вторичка",
+   "district": "Лаян",
+   "type": "Кондо",
+   "price_from": 24000000,
    "units": []
   },
   {
