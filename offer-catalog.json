@@ -886,6 +886,16 @@
    "units": []
   },
   {
+   "id": "PLP-ANDARA-KAMALA-R1",
+   "pub": "PLP-ANDARA-KAMALA-R1",
+   "url": "https://property-library.com/object/andara-kamala-r1",
+   "name": "Andara Resort and Villas · 3 спальни с видом на море, вторичка",
+   "district": "Камала",
+   "type": "Кондо",
+   "price_from": 49200000,
+   "units": []
+  },
+  {
    "id": "PLP-ANGSANA-BEACH",
    "pub": "PLP-ANGSANA-BEACH",
    "url": "https://property-library.com/object/angsana-beach",
@@ -904,6 +914,16 @@
      "from": 84000000
     }
    ]
+  },
+  {
+   "id": "PLP-ANGSANA-BEACH-R1",
+   "pub": "PLP-ANGSANA-BEACH-R1",
+   "url": "https://property-library.com/object/angsana-beach-r1",
+   "name": "Angsana Beachfront · 3 спальни со своим бассейном у пляжа, вторичка",
+   "district": "Лагуна",
+   "type": "Кондо",
+   "price_from": 95000000,
+   "units": []
   },
   {
    "id": "PLP-ANGSANA-OV-R1",
@@ -933,6 +953,16 @@
    "district": "Лагуна",
    "type": "Кондо",
    "price_from": 44000000,
+   "units": []
+  },
+  {
+   "id": "PLP-ANGSANA-OV-R4",
+   "pub": "PLP-ANGSANA-OV-R4",
+   "url": "https://property-library.com/object/angsana-ov-r4",
+   "name": "Angsana Oceanview · 2 спальни, 173 м2, вторичка",
+   "district": "Лагуна",
+   "type": "Кондо",
+   "price_from": 46910000,
    "units": []
   },
   {
@@ -1207,6 +1237,16 @@
    "district": "Банг Тао",
    "type": "Кондо",
    "price_from": 13500000,
+   "units": []
+  },
+  {
+   "id": "PLP-BANYAN-SIRENA-R1",
+   "pub": "PLP-BANYAN-SIRENA-R1",
+   "url": "https://property-library.com/object/banyan-sirena-r1",
+   "name": "Banyan Tree Beach Residences Sirena · 3 спальни, 498 м2, вторичка",
+   "district": "Лагуна",
+   "type": "Кондо",
+   "price_from": 82200000,
    "units": []
   },
   {
@@ -2778,6 +2818,16 @@
    ]
   },
   {
+   "id": "PLP-GRAND-KAMALA-FALLS-R1",
+   "pub": "PLP-GRAND-KAMALA-FALLS-R1",
+   "url": "https://property-library.com/object/grand-kamala-falls-r1",
+   "name": "Grand Kamala Falls · 2 спальни, 235 м2, вторичка",
+   "district": "Камала",
+   "type": "Кондо",
+   "price_from": 10500000,
+   "units": []
+  },
+  {
    "id": "PLP-HALO1",
    "pub": "PLP-HALO1",
    "url": "https://property-library.com/object/halo1",
@@ -3240,6 +3290,16 @@
    ]
   },
   {
+   "id": "PLP-KORA-BEACH-R1",
+   "pub": "PLP-KORA-BEACH-R1",
+   "url": "https://property-library.com/object/kora-beach-r1",
+   "name": "Kora Beach Resort · 2 спальни у пляжа, 115 м2, вторичка",
+   "district": "Банг Тао",
+   "type": "Кондо",
+   "price_from": 16800000,
+   "units": []
+  },
+  {
    "id": "PLP-KUARTZ",
    "pub": "PLP-KUARTZ",
    "url": "https://property-library.com/object/kuartz",
@@ -3338,6 +3398,36 @@
    "district": "Лагуна",
    "type": "Кондо",
    "price_from": 38500000,
+   "units": []
+  },
+  {
+   "id": "PLP-LAGUNA-PARK-R1",
+   "pub": "PLP-LAGUNA-PARK-R1",
+   "url": "https://property-library.com/object/laguna-park-r1",
+   "name": "Laguna Park · вилла с бассейном на крыше, вторичка",
+   "district": "Лагуна",
+   "type": "Вилла",
+   "price_from": 20490000,
+   "units": []
+  },
+  {
+   "id": "PLP-LAGUNA-VILLAGE-R1",
+   "pub": "PLP-LAGUNA-VILLAGE-R1",
+   "url": "https://property-library.com/object/laguna-village-r1",
+   "name": "Laguna Village Residence · вилла 656 м2, вторичка",
+   "district": "Лагуна",
+   "type": "Вилла",
+   "price_from": 55000000,
+   "units": []
+  },
+  {
+   "id": "PLP-LAGUNA-VILLAGE-TH-R1",
+   "pub": "PLP-LAGUNA-VILLAGE-TH-R1",
+   "url": "https://property-library.com/object/laguna-village-th-r1",
+   "name": "Laguna Village Townhomes · таунхаус, 2 спальни, вторичка",
+   "district": "Лагуна",
+   "type": "Кондо",
+   "price_from": 16800000,
    "units": []
   },
   {
@@ -3567,6 +3657,16 @@
    "district": "Лаян",
    "type": "Кондо",
    "price_from": 21100000,
+   "units": []
+  },
+  {
+   "id": "PLP-LOTUS-GARDENS-R2",
+   "pub": "PLP-LOTUS-GARDENS-R2",
+   "url": "https://property-library.com/object/lotus-gardens-r2",
+   "name": "Lotus Gardens · одноэтажная вилла со своим бассейном, вторичка",
+   "district": "Лаян",
+   "type": "Вилла",
+   "price_from": 28000000,
    "units": []
   },
   {
@@ -3834,6 +3934,16 @@
      "from": 267100000
     }
    ]
+  },
+  {
+   "id": "PLP-OCEAN-HILLS-R1",
+   "pub": "PLP-OCEAN-HILLS-R1",
+   "url": "https://property-library.com/object/ocean-hills-r1",
+   "name": "Ocean Hills Phuket · вилла с бассейном-инфинити, 760 м2, вторичка",
+   "district": "Лаян",
+   "type": "Вилла",
+   "price_from": 48000000,
+   "units": []
   },
   {
    "id": "PLP-PAVARA-VHANA",
@@ -4164,6 +4274,16 @@
    "district": "Лаян",
    "type": "Кондо",
    "price_from": 24000000,
+   "units": []
+  },
+  {
+   "id": "PLP-ROYAL-KAMALA-R1",
+   "pub": "PLP-ROYAL-KAMALA-R1",
+   "url": "https://property-library.com/object/royal-kamala-r1",
+   "name": "Royal Kamala · дуплекс-пентхаус со своим бассейном, вторичка",
+   "district": "Камала",
+   "type": "Кондо",
+   "price_from": 8500000,
    "units": []
   },
   {
@@ -4746,6 +4866,26 @@
    "units": []
   },
   {
+   "id": "PLP-THE-PLANTATION-R1",
+   "pub": "PLP-THE-PLANTATION-R1",
+   "url": "https://property-library.com/object/the-plantation-r1",
+   "name": "The Plantation · 2 спальни с видом на море, вторичка",
+   "district": "Камала",
+   "type": "Кондо",
+   "price_from": 29000000,
+   "units": []
+  },
+  {
+   "id": "PLP-THE-TREES-R1",
+   "pub": "PLP-THE-TREES-R1",
+   "url": "https://property-library.com/object/the-trees-r1",
+   "name": "The Trees Residence · пентхаус с террасой на крыше, вторичка",
+   "district": "Камала",
+   "type": "Кондо",
+   "price_from": 17900000,
+   "units": []
+  },
+  {
    "id": "PLP-TONINO-OV",
    "pub": "PLP-TONINO-OV",
    "url": "https://property-library.com/object/tonino-ov",
@@ -4775,6 +4915,36 @@
      "plot": "1520–1818 м²"
     }
    ]
+  },
+  {
+   "id": "PLP-TRISARA-R1",
+   "pub": "PLP-TRISARA-R1",
+   "url": "https://property-library.com/object/trisara-r1",
+   "name": "Trisara · вилла с видом на море и своим бассейном после ремонта, вторичка",
+   "district": "Най Тон",
+   "type": "Вилла",
+   "price_from": 149000000,
+   "units": []
+  },
+  {
+   "id": "PLP-TRISARA-R2",
+   "pub": "PLP-TRISARA-R2",
+   "url": "https://property-library.com/object/trisara-r2",
+   "name": "Trisara · вилла с видом на море, участок 2 105 м2, вторичка",
+   "district": "Най Тон",
+   "type": "Вилла",
+   "price_from": 109500000,
+   "units": []
+  },
+  {
+   "id": "PLP-TWINPALMS-R1",
+   "pub": "PLP-TWINPALMS-R1",
+   "url": "https://property-library.com/object/twinpalms-r1",
+   "name": "Twinpalms Residences by Montazure · 2 спальни со своим бассейном у пляжа, вторичка",
+   "district": "Камала",
+   "type": "Кондо",
+   "price_from": 99000000,
+   "units": []
   },
   {
    "id": "PLP-VIBE-KARON",
@@ -4893,6 +5063,16 @@
      "area_min": 51
     }
    ]
+  },
+  {
+   "id": "PLP-VILLAS-OVERLOOKING-LAYAN-R1",
+   "pub": "PLP-VILLAS-OVERLOOKING-LAYAN-R1",
+   "url": "https://property-library.com/object/villas-overlooking-layan-r1",
+   "name": "The Villas Overlooking Layan · вилла с видом на море и бассейном-инфинити, вторичка",
+   "district": "Лаян",
+   "type": "Вилла",
+   "price_from": 35000000,
+   "units": []
   },
   {
    "id": "PLP-VIVANA",
