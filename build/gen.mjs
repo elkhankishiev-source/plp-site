@@ -60,6 +60,17 @@ const SITEMAP = path.join(ROOT, 'sitemap.xml');
 
 const SITE_BASE = 'https://property-library.com';
 const WA = '66955492587';
+/* 07.12.2026 №558 («чтобы люди могли оставлять заявки»): форма заявки на карточке вторички. Приёмник и тексты полей
+   одной копией берём из оболочки главной (index.html: LEAD_ENDPOINT и словарь lf.*), второй копии адреса здесь нет.
+   Не нашлись — сборка падает, а не выкладывает форму в никуда. */
+const _ИНДЕКС558 = fs.readFileSync(path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), 'index.html'), 'utf8');
+const ЗАЯВКА558 = (_ИНДЕКС558.match(/var LEAD_ENDPOINT='([^']+)'/) || [])[1];
+const ПОЛЯ558 = {};
+for (const k of ['lf.name', 'lf.phone', 'lf.tg', 'lf.send']) {
+  const m = _ИНДЕКС558.match(new RegExp('"' + k.replace('.', '\\.') + '":"([^"]+)"'));
+  ПОЛЯ558[k] = m ? m[1] : '';
+}
+if (!ЗАЯВКА558 || Object.values(ПОЛЯ558).some(v => !v)) throw new Error('gen.mjs №558: в index.html нет LEAD_ENDPOINT или текстов формы lf.*');
 const RATE = 35; // THB→USD для витринного priceUSD (как в текущем каталоге)
 
 /* Сегодняшняя дата по Пхукету, в виде «ГГГГ-ММ-ДД» — ровно в том формате, в
@@ -1463,7 +1474,10 @@ function objectPage(o, benchmarks, ratesBy, allObjects) {
   const вторичка = o.is_resale === true || /^resale$/i.test(String(o.stage || '').trim()) || /вторичк/i.test(String(o.name || ''));
   const ценаПоСловуЭльнура = (/^\s*слово Эльнура/i.test(String(o.source || '')) && ПОДПИСЬ_ЦЕНЫ_ЭЛЬНУРА[o.plp_property_id])
     || ПОДПИСЬ_ЦЕНЫ_ПО_РЕШЕНИЮ[o.plp_property_id];
-  const подписьЦены = ценаПоСловуЭльнура || (вторичка ? (/вторичк/i.test(String(o.name || '')) ? 'цена собственника на дату сверки' : 'цена на дату сверки') : 'цена по прайсу застройщика на дату сверки');
+  /* 07.12.2026 №558: цена из объявления вторичного рынка (source «…объявлен…» или «предложение на вторичном рынке…»)
+     подписывается как цена объявления; меняется только ветка «цена собственника», остальные подписи как были. */
+  const поОбъявлению = /объявлен/i.test(String(o.source || '')) || /^\s*предложение на вторичном рынке/i.test(String(o.source || ''));
+  const подписьЦены = ценаПоСловуЭльнура || (вторичка ? (/вторичк/i.test(String(o.name || '')) ? (поОбъявлению ? 'цена по объявлению, подтверждаем перед показом' : 'цена собственника на дату сверки') : 'цена на дату сверки') : 'цена по прайсу застройщика на дату сверки');
   /* Аренда: вместо стартовой цены застройщика — ставка (ночь или месяц),
      источник тот же, что на витрине: uk_rates → season_rates. */
   const isRent = /аренда|rent/i.test(String(o.purpose || ''));
@@ -1567,6 +1581,38 @@ function objectPage(o, benchmarks, ratesBy, allObjects) {
   const waText = encodeURIComponent(o.name + ' — интересует этот объект. ' + url);
   const waLink = 'https://wa.me/' + WA + '?text=' + waText;
   const backLink = '../#object=' + encodeURIComponent(pub);   /* в каталоге объект живёт под публичным кодом */
+  /* 07.12.2026 №558: форма заявки только на карточке вторички (is_resale). Поля и приёмник как у формы главной
+     (имя, номер обязателен, канал, ник Telegram по возможности; site-lead, source website); метка «вторичка» в utm.form
+     и в тексте заявки. Стиль внутри блока, чтобы сборка не трогала остальные страницы. */
+  const заявка558 = (o.is_resale === true && !isRent) ? (() => {
+    const д = JSON.stringify({ ep: ЗАЯВКА558, id: pub, name: String(o.name || '') }).replace(/</g, '\\u003c');
+    return `<section class="desc lr-box" id="zayavka"><style>.lr{display:grid;gap:10px;max-width:520px}.lr input,.lr select{padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:#14150F}.lr .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.lr-ok{display:flex;gap:8px;align-items:flex-start;font-size:13px}.lr-msg{font-size:14px;color:#B4533A;min-height:1em}</style>
+    <h2>Заявка по этому объекту</h2>
+    <p>Оставьте номер, и мы напишем вам по этому объекту в WhatsApp или Telegram.</p>
+    <form class="lr" onsubmit="return false">
+      <input class="lr-name" autocomplete="name" placeholder="${htmlEsc(ПОЛЯ558['lf.name'])}">
+      <input class="lr-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="${htmlEsc(ПОЛЯ558['lf.phone'])}">
+      <select class="lr-ch"><option value="whatsapp">WhatsApp</option><option value="telegram">Telegram</option></select>
+      <input class="lr-tg" placeholder="${htmlEsc(String(ПОЛЯ558['lf.tg'] || '').replace(/\s*[—–]\s*/g, ', '))}">
+      <input class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="lr-ok"><input type="checkbox" class="lr-c"><span>Согласен на обработку персональных данных, <a href="../privacy.html" target="_blank" rel="noopener">политика</a></span></label>
+      <button type="button" class="btn primary lr-send">${htmlEsc(ПОЛЯ558['lf.send'])}</button>
+      <div class="lr-msg" role="status"></div>
+    </form>
+  </section>
+  <script>(function(){var D=${д};var f=document.querySelector('.lr');if(!f)return;var t0=Date.now(),b=f.querySelector('.lr-send'),m=f.querySelector('.lr-msg');
+  b.onclick=function(){if(f.querySelector('.hp').value.trim())return;if(Date.now()-t0<1500){m.textContent='Секунду, проверьте данные.';return;}
+  var pe=f.querySelector('.lr-phone'),ph=pe.value.trim(),d=ph.replace(/[^\\d+]/g,'');
+  if(d.replace(/\\D/g,'').length<8){m.textContent='Укажите номер с кодом страны.';pe.focus();return;}
+  if(!f.querySelector('.lr-c').checked){m.textContent='Отметьте согласие.';return;}
+  var ch=f.querySelector('.lr-ch').value,tg=f.querySelector('.lr-tg').value.trim(),u={form:'vtorichka',landing:location.href};
+  try{var q=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid'].forEach(function(k){if(q.get(k))u[k]=q.get(k);});}catch(e){}
+  if(document.referrer)u.referrer=document.referrer;
+  b.disabled=true;m.textContent='Отправляем...';
+  fetch(D.ep,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:f.querySelector('.lr-name').value.trim(),phone:d,contact:ph,funnel:'sale',goal:'',budget:'',object_id:D.id,object_name:D.name,message:'Заявка с карточки вторички',source:'website',channel:ch,channel_pref:ch,tg_username:tg,consent:true,lang:'ru',utm:u,page:location.href})})
+  .then(function(r){if(!r.ok)throw new Error('http '+r.status);f.innerHTML='<p>Спасибо, заявка принята. Напишем вам в выбранный мессенджер.</p>';})
+  .catch(function(){b.disabled=false;m.textContent='Не отправилось. Напишите нам в WhatsApp, кнопка ниже.';});};})();</script>`;
+  })() : '';
 
   /* 🔴 10.09.2026. Search Console слал письма: «отсутствует поле aggregateRating»,
      «отсутствует поле review» — по два на каждый обход. Причина: карточки были
@@ -2241,7 +2287,7 @@ if(dark) i.src='../img/brand/plp-mark-white.png';})();</script>
       : 'Ориентир по Пхукету в целом — по этому району отдельной статистики у нас пока нет'}, при активном управлении. Точный расчёт по вашему объекту делает специалист.</div>
   </div>`}
   ${areaBlock}
-  ${materials}
+  ${materials}${заявка558 /* 07.12 №558: пусто у не-вторички, в той же строке, чтобы прочие страницы не менялись */}
   <div class="cta">
     <a class="btn primary" href="${htmlEsc(backLink)}&ask=1">Задать вопрос по объекту</a>
     ${isRent ? '' : '<a class="btn ghost" href="' + htmlEsc(backLink) + '&calc=1">Рассчитать доходность</a>'}

@@ -225,7 +225,32 @@ if(dark) i.src='../img/brand/plp-mark-white.png';})();</script>
     <div class="lbl">Ориентир по району (Банг Тао, вилла), при активном управлении. Точный расчёт по вашему объекту делает специалист.</div>
   </div>
   <section class="desc"><h2>Район: Банг Тао</h2><p><a class="lnk" href="../districts/bang-tao">Весь район: цены, пляжи, что рядом</a></p></section>
-  
+  <section class="desc lr-box" id="zayavka"><style>.lr{display:grid;gap:10px;max-width:520px}.lr input,.lr select{padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:#14150F}.lr .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.lr-ok{display:flex;gap:8px;align-items:flex-start;font-size:13px}.lr-msg{font-size:14px;color:#B4533A;min-height:1em}</style>
+    <h2>Заявка по этому объекту</h2>
+    <p>Оставьте номер, и мы напишем вам по этому объекту в WhatsApp или Telegram.</p>
+    <form class="lr" onsubmit="return false">
+      <input class="lr-name" autocomplete="name" placeholder="Имя">
+      <input class="lr-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Телефон с кодом страны">
+      <select class="lr-ch"><option value="whatsapp">WhatsApp</option><option value="telegram">Telegram</option></select>
+      <input class="lr-tg" placeholder="Ник в Telegram, по желанию">
+      <input class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="lr-ok"><input type="checkbox" class="lr-c"><span>Согласен на обработку персональных данных, <a href="/privacy" target="_blank" rel="noopener">политика</a></span></label>
+      <button type="button" class="btn primary lr-send">Отправить</button>
+      <div class="lr-msg" role="status"></div>
+    </form>
+  </section>
+  <script>(function(){var D={"ep":"https://hub.property-library.com/webhook/site-lead?key=ee8efec5c8c30f8a3f9d1c7b7c00739381a674b7","id":"PLP-WINGS-R1","name":"Wings Villas · вилла"};var f=document.querySelector('.lr');if(!f)return;var t0=Date.now(),b=f.querySelector('.lr-send'),m=f.querySelector('.lr-msg');
+  b.onclick=function(){if(f.querySelector('.hp').value.trim())return;if(Date.now()-t0<1500){m.textContent='Секунду, проверьте данные.';return;}
+  var pe=f.querySelector('.lr-phone'),ph=pe.value.trim(),d=ph.replace(/[^\d+]/g,'');
+  if(d.replace(/\D/g,'').length<8){m.textContent='Укажите номер с кодом страны.';pe.focus();return;}
+  if(!f.querySelector('.lr-c').checked){m.textContent='Отметьте согласие.';return;}
+  var ch=f.querySelector('.lr-ch').value,tg=f.querySelector('.lr-tg').value.trim(),u={form:'vtorichka',landing:location.href};
+  try{var q=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid'].forEach(function(k){if(q.get(k))u[k]=q.get(k);});}catch(e){}
+  if(document.referrer)u.referrer=document.referrer;
+  b.disabled=true;m.textContent='Отправляем...';
+  fetch(D.ep,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:f.querySelector('.lr-name').value.trim(),phone:d,contact:ph,funnel:'sale',goal:'',budget:'',object_id:D.id,object_name:D.name,message:'Заявка с карточки вторички',source:'website',channel:ch,channel_pref:ch,tg_username:tg,consent:true,lang:'ru',utm:u,page:location.href})})
+  .then(function(r){if(!r.ok)throw new Error('http '+r.status);f.innerHTML='<p>Спасибо, заявка принята. Напишем вам в выбранный мессенджер.</p>';})
+  .catch(function(){b.disabled=false;m.textContent='Не отправилось. Напишите нам в WhatsApp, кнопка ниже.';});};})();</script>
   <div class="cta">
     <a class="btn primary" href="../#object=PLP-WINGS-R1&ask=1">Задать вопрос по объекту</a>
     <a class="btn ghost" href="../#object=PLP-WINGS-R1&calc=1">Рассчитать доходность</a>
