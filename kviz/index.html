@@ -854,6 +854,17 @@ function phoneCheck(raw, cc){
 }
 /* 31.10.2026: причина отказа номера в событие (до 80 знаков, track.js режет): кто отказал, код страны, сколько цифр
    в поле номера и всего, причина и начало подсказки. Самих цифр номера нет. */
+/* 09.12.2026 (кнопка Эльнура «Просить перепроверить», дело №7539): phone.js отвечает «вид верный, но не мобильный» (mobile:false),
+   форма эту пометку не читала, и номер с недобором цифр уходил как годный. Теперь один раз просим перепроверить; второе нажатие
+   с тем же номером пропускает заявку с пометкой quality.phone_doubt. */
+function doubtText(digits){
+  const by = /^7375/.test(digits), shown = '+' + digits, tg = $('tgf') && $('tg');
+  if (tg) $('tgf').hidden = false;   /* второй способ связи: поле ника открываем при любом канале */
+  if (LANG === 'en') return 'This number may have a mistake: ' + shown + '. Please check the country code and the number of digits.'
+    + (by ? ' For Belarus the country code is +375.' : '') + (tg ? ' You can also add your Telegram username.' : '') + ' If the number is correct, press the button again.';
+  return 'Похоже, в номере ошибка: ' + shown + '. Проверьте код страны и число цифр.'
+    + (by ? ' Для Беларуси код страны +375.' : '') + (tg ? ' Можно ещё указать ник в Telegram.' : '') + ' Если номер верный, нажмите кнопку ещё раз.';
+}
 function phoneWhy(who, why, hint){
   const pn = $('pn') ? $('pn').value : '', ccv = $('cc') ? $('cc').value : '';
   const full = /^\s*(\+|00)/.test(pn), sp = ccSplit(ccv);
@@ -861,7 +872,7 @@ function phoneWhy(who, why, hint){
   return (who + ' ' + (full ? 'номер с +' : '+' + (sp.code || '?') + (sp.rest ? '(+' + sp.rest.length + ')' : '')) + ' н' + nat + ' в' + all + ' ' + (why || '') + ' · ' + (hint || '').replace(/\+?\d[\d\s()-]{3,}\d/g, '…')).slice(0, 80);   // 31.10 ВЕРДИКТ #147: подсказка приёмника несёт номер целиком — цифры в событие не пишем
 }
 const $ = id => document.getElementById(id);
-let C, A, i, T0, tStep, timing, pasted, LID, PH = '', AS = '', busy = false, started = false;
+let C, A, i, T0, tStep, timing, pasted, LID, PH = '', AS = '', busy = false, started = false, doubtRaw = '';
 /* 15.10.2026 Эльнур: лиды делим между двумя рабочими номерами, чтобы грелись оба.
    16.10.2026 Эльнур («по чётности — бред, если все чётные? Живая очередь: по очереди мне и Дарье»): кому лид, решает приёмник заявок
    по очереди по кругу (функция базы очередь_ведущего: повторная заявка — тому, кто уже ведёт) и отдаёт в ответе assigned_to.
@@ -884,7 +895,7 @@ function boot(){
   document.documentElement.lang = LANG; document.title = U('title'); $('back').textContent = U('back');
   if (LANG === 'en') TR('lang', 'en');
   Object.keys(P).forEach(k => { const e = $('sw-' + k); if (e) e.classList.toggle('on', P[k] === C); });
-  A = {}; i = 0; timing = []; pasted = false; T0 = Date.now(); LID = newLid();
+  A = {}; i = 0; timing = []; pasted = false; doubtRaw = ''; T0 = Date.now(); LID = newLid();
   /* 14.10 трекинг: каждый шаг квиза — событие посетителя (отказы видно по последнему шагу) */
   TR('kviz_open', key);
   /* 22.10.2026 Эльнур «квиз: вопрос сразу»: экран-заставка с кнопкой повторял рекламу, 18–21.10 из 168 переходов
@@ -1006,7 +1017,7 @@ function send(){
      с лишней цифрой молча уходил как российский +7 911…). Догадку о коде страны молча не отправляем: ставим понятый код в поле кода,
      остальные цифры в поле номера и просим проверить. Второе нажатие идёт обычным путём (код совпадает с номером). */
   if (own && window.PLPPhone) {
-    const k = String((PLPPhone.check(raw) || {}).code || '');
+    const k0 = PLPPhone.check(raw) || {}, k = String(k0.code || '');
     if (k && raw.startsWith('+' + k)) {
       const nat = raw.slice(1 + k.length);
       $('cc').value = '+' + k; $('pn').value = nat; $('ph').value = raw;
@@ -1014,12 +1025,23 @@ function send(){
       const shown = '+' + k + ' ' + nat;
       $('err').textContent = LANG === 'en' ? 'Please check your number: ' + shown + '. If it is correct, press the button again.'
                                            : 'Проверьте номер: ' + shown + '. Если верно, нажмите кнопку ещё раз.';
+      /* 09.12: номер ещё и «не мобильный» — та же одна просьба, но с текстом сомнения; второе нажатие пройдёт с пометкой */
+      const dbt = k0.ok && k0.mobile === false;
+      if (dbt) { doubtRaw = raw; $('err').textContent = doubtText(raw.slice(1)); $('pn').setAttribute('aria-invalid', 'true'); }
       $('err').dataset.f = 'pn'; try { $('pn').focus(); } catch (e) {}
-      TR('phone_err', phoneWhy('форма', 'свой код: показали', own)); return;
+      TR('phone_err', phoneWhy('форма', dbt ? 'сомнение: показали' : 'свой код: показали', own)); return;
     }
   }
   const chk = phoneCheck(raw, ccUsed);
   if (!chk.ok) { const h = LANG === 'en' ? hintEn(chk, ccUsed) : (chk.hint || 'Проверьте номер: код страны и все цифры.'); $('err').textContent = h; $('err').dataset.f = 'pn'; $('pn').setAttribute('aria-invalid', 'true'); try { $('pn').focus(); } catch (e) {} TR('phone_err', phoneWhy('форма', chk.why, h)); return; }
+  /* 09.12 (№7539): «не мобильный» — один раз просим перепроверить; тот же номер вторым нажатием идёт дальше с пометкой */
+  const doubt = chk.mobile === false && !/^(66)?9009990|^669000000|^900999/.test(String(chk.digits || ''));
+  if (doubt && doubtRaw !== '+' + chk.digits) {
+    doubtRaw = '+' + chk.digits; const h = doubtText(String(chk.digits));
+    $('err').textContent = h; $('err').dataset.f = 'pn'; $('pn').setAttribute('aria-invalid', 'true'); try { $('pn').focus(); } catch (e) {}
+    TR('phone_err', phoneWhy('форма', 'сомнение: показали', h)); return;
+  }
+  if (doubt) TR('phone_doubt_sent', 'настоял');
   const d = chk.digits; PH = '+' + d; AS = '';
   const p = new URLSearchParams(location.search), utm = {};
   ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','utm_placement','fbclid','gclid'].forEach(k => { if (p.get(k)) utm[k] = p.get(k); });
@@ -1030,11 +1052,11 @@ function send(){
     contact_pref:A.channel, plan:A.plan, goal:VAL('goal'), budget:VAL('budget'), srok:VAL('when'), quiz_v:2,
     message:'Квиз ' + C.name + ': ' + C.Q.map(s => VAL(s.k)).filter(Boolean).join(' · '),
     page:location.href, utm, quiz:A,
-    quality:{ secs_total:Math.round((Date.now() - T0) / 1000), secs_per_step:timing, pasted_phone:pasted, phone_fixed:chk.fixed || own || '',
+    quality:{ secs_total:Math.round((Date.now() - T0) / 1000), secs_per_step:timing, pasted_phone:pasted, phone_fixed:chk.fixed || own || '', phone_doubt:doubt || undefined,
       all_first_answers:C.Q.every(s => A[s.k] === s.o[0][0]) } };
   lead.channel_pref = A.channel === 'telegram' ? 'telegram' : 'whatsapp';
   /* ник в Telegram (необязательно): приёмник sitelead.mjs читает tg_username и сам убирает @ и t.me/ */
-  const tgNick = A.channel === 'telegram' && $('tg') ? $('tg').value.trim().slice(0, 64) : '';
+  const tgNick = $('tg') && $('tgf') && !$('tgf').hidden ? $('tg').value.trim().slice(0, 64) : '';
   /* 20.10.2026 го Эльнура: номер обязателен, ник необязательный (отменяет 15.10 «ник и номер обязательно»).
      Telegram человека бот узнаёт сам по кнопке «Продолжить в Telegram» с кодом заявки (заявка 14139: в поле ника вписали номер). */
   if (tgNick) lead.tg_username = tgNick;
