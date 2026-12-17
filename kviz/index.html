@@ -473,6 +473,28 @@ const P = {
         o:[['Студия, 24,4–30 м²','mi-studio'],['1-спальная, 35–46,2 м²','mi-1br'],['2-спальная, 60–74,2 м²','mi-2br'],['Помогите выбрать','mi-hero']]},
       ...STD()]
   },
+  /* 18.12.2026 Эльнур «Го» на вопрос «А почему Millennium»: рилс рекламы (кейс, кампания 120252765181340004) показывает The Title Sierra,
+     значит клик ведёт сюда. Цифры: objects PLP-SIERRA (прайс застройщика Rhom Bho 16.10.2026: 1BS 28,4 м² от 3 145 400 ... 2BMA 62,9 м² от 7 560 100;
+     сдача Q3/2028 по презентации застройщика; 3 000 м до пляжа Банг Тао; бронь 100 000 слово Эльнура 28.10 на весь The Title).
+     Рассрочку в прайсе застройщик не дал: не пишем. Собственность по №562. Фото: R2 PLP-SIERRA (рендеры и шоурум застройщика).
+     Своего приветствия в боте нет: kviz_standard. Откат: убрать этот блок, sierra в MOT и POST, файлы img/*si-* и img/h/ad-sierra. */
+  sierra: {
+    id:'PLP-SIERRA', name:'The Title Sierra', place:'Банг Тао', hero:'si-hero', chanBig:true,
+    ad:{img:'ad-sierra', title:'The Title Sierra', sub:'Квартиры на Банг Тао', big:'от 3,15 млн бат', note:'1 спальня 28,4 м² · сдача в III квартале 2028', chip:'Бронь 100 000 бат'},
+    h1:'The Title Sierra на Банг Тао: квартиры от 3,15 млн ฿*',
+    sub:'Три корпуса по 8 этажей, 24 зоны отдыха, лэп-пул 25 м, трансфер до пляжа. Ответьте на 4 вопроса и получите прайс и планировки.',
+    foot:'*Прайс застройщика от 16.10.2026. Фрихолд по квоте 49% при наличии квоты, сверх квоты лизхолд. Рендеры и шоурум застройщика',
+    gifts:['Прайс и планировки Sierra','Свободные квартиры по этажу и виду','Для сравнения варианты ближе к морю под ваш бюджет'],
+    facts:[['от 3,15 млн ฿','1 спальня 28,4 м²'],['3 км','до пляжа Банг Тао, трансфер'],['III кв. 2028','сдача'],['100 000 ฿','бронь']],
+    gal:['si-aerial','si-living','si-bed'], sheet:'https://property-library.com/object/sierra', bot:'kviz_standard',
+    ui:{ ru:{ formQ:'Куда прислать прайс и планировки?', submit:'Получить прайс и планировки',
+               who:'<b>Эльнур Ханкишиев</b>, основатель Property Library. Пришлю лично прайс и планировки The Title Sierra.',
+               step:(n, t, left) => 'Вопрос ' + n + ' из ' + t + (left > 1 ? ' · ещё ' + (left - 1) + ', и пришлю прайс и планировки' : ' · последний вопрос, и прайс ваш') } },
+    Q:[
+      {k:'plan', q:'Сколько спален?',
+        o:[['1-спальная, 28,4–59,7 м²','si-1br'],['2-спальная, 55,7–62,9 м²','si-2br'],['Помогите выбрать','si-hero']]},
+      ...STD()]
+  },
   /* 15.11.2026 Эльнур про рекламу BRISA: «Да, давай такое запустим. Бронь 25 ноября 100 тыс бат, виза на год в подарок»; «в квизе тоже надо расписать эти детали…
      забери бонус»; «Полная собственность по иностранной квоте, фрихолд, тоже используй». Факты ~/plp-ops/черновики/brisa_1511/факты.md: брошюра и прайс Sansiri 13.11.2026
      (FQ = фрихолд по иностранной квоте, цены «от» — фрихолд), ответ застройщика 15.11 17:38 (годовая виза и год консьерж-сервиса для всех покупателей), голосовые 15.11 (25 ноября,
@@ -709,7 +731,7 @@ function hintEn(r, cc){
   if (/^не тот вид/.test(e)) return 'This does not look like a valid +' + (r.code || '') + ' number. Check the digits and the country code.';
   return UI.en.phoneErr;
 }
-const POST = { mori:'https://t.me/property_library_phuket', darayana:'https://t.me/property_library_phuket', brisa:'https://t.me/property_library_phuket', kuartz:'https://t.me/property_library_phuket', vibe2:'https://t.me/property_library_phuket', fizz:'https://t.me/property_library_phuket', eden:'https://t.me/property_library_phuket', purita:'https://t.me/property_library_phuket', millennium:'https://t.me/property_library_phuket', zero:'https://t.me/property_library_phuket', visa:'https://t.me/property_library_phuket' }; /* ссылки на посты-разборы: подставить, когда выйдут */
+const POST = { mori:'https://t.me/property_library_phuket', darayana:'https://t.me/property_library_phuket', brisa:'https://t.me/property_library_phuket', kuartz:'https://t.me/property_library_phuket', vibe2:'https://t.me/property_library_phuket', fizz:'https://t.me/property_library_phuket', eden:'https://t.me/property_library_phuket', purita:'https://t.me/property_library_phuket', millennium:'https://t.me/property_library_phuket', sierra:'https://t.me/property_library_phuket', zero:'https://t.me/property_library_phuket', visa:'https://t.me/property_library_phuket' }; /* ссылки на посты-разборы: подставить, когда выйдут */
 /* 16.10.2026 Эльнур: «поле код с флажками всё испортит, убери, организуй поле номер заново без ошибок».
    Одно поле, в нём уже стоит +, номер целиком с кодом страны. Проверяет тот же phone.js, что и приёмник.
    Набрал 00 вместо + или российское 8XXXXXXXXXX — поправляем сами. */
@@ -1126,6 +1148,7 @@ function finish(r){
     millennium:'Напишите сейчас, и пришлём цены и планировки Millennium по иностранной квоте и подберём лучший этаж и вид.',
     darayana:'Напишите сейчас, и пришлём прайс первого запуска, планировки и подберём квартиру с видом на море.',
     mori:'Напишите сейчас, и пришлём планировки MORI и свободные виллы с садом и с бассейном.',
+    sierra:'Напишите сейчас, и пришлём прайс и планировки The Title Sierra и свободные квартиры по этажу и виду.',
     brisa:'Напишите сейчас, и пришлём планировки и цены BRISA, поможем заранее выбрать три варианта.',
     zero:'Напишите, и пришлём расчёт дохода 10% годовых по программе застройщика.',
     visa:'Напишите сейчас, и пришлём результат теста, условия программы и подбор недвижимости от 500 000 $.' };
