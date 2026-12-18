@@ -914,7 +914,7 @@ function boot(){
      Вариант standard убран; ?p=standard и любой незнакомый проект открывают выбор из проектов фокуса (метки рекламы сохраняем). */
   if (!P[key]) { pick(key); return; }
   C = P[key]; KEY = key; LANG = langFor(key);
-  /* 18.12 вариант Б (го Эльнура 18.12, дело 7731): первым вопрос о цели; откат git revert */ { const g = C.Q.findIndex(x => x.k === 'goal'); if (g > 0) C = Object.assign({}, C, { Q: [C.Q[g]].concat(C.Q.filter((_, n) => n !== g)) }); }
+  /* 18.12 вариант Б (го Эльнура 18.12, дело 7731): первым вопрос о цели; откат git revert */ { const g = C.Q.findIndex(x => x.k === 'goal'); if (g > 0) C.Q = [C.Q[g]].concat(C.Q.filter((_, n) => n !== g)); /* на месте: finish() ищет P[k] === C, вердикт #1522 */ }
   document.documentElement.lang = LANG; document.title = U('title'); $('back').textContent = U('back');
   if (LANG === 'en') TR('lang', 'en');
   Object.keys(P).forEach(k => { const e = $('sw-' + k); if (e) e.classList.toggle('on', P[k] === C); });
