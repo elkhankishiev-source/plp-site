@@ -3547,7 +3547,7 @@
    "name": "The Title Legendary Bang-Tao",
    "district": "Банг Тао",
    "type": "Кондо",
-   "price_from": 6679500,
+   "price_from": 4700000,
    "units": [
     {
      "beds": 1,
@@ -3640,16 +3640,6 @@
      "from": 10524000
     }
    ]
-  },
-  {
-   "id": "PLP-LEGENDARY-R4",
-   "pub": "PLP-LEGENDARY-R4",
-   "url": "https://property-library.com/object/legendary-r4",
-   "name": "The Title Legendary · студия, вторичка",
-   "district": "Банг Тао",
-   "type": "Кондо",
-   "price_from": 3999999,
-   "units": []
   },
   {
    "id": "PLP-LEGENDARY-R5",
