@@ -668,7 +668,7 @@
    "name": "The GENS by Botanica, у Blue Tree",
    "district": "Банг Тао",
    "type": "Кондо",
-   "price_from": 4238320,
+   "price_from": 4248240,
    "units": [
     {
      "beds": 1,
@@ -677,9 +677,9 @@
      "area_max": 37.54,
      "area_min": 33.87,
      "area_sqm": 34.46,
-     "price_from_thb": 4238320,
+     "price_from_thb": 4248240,
      "area": 34.46,
-     "from": 4238320
+     "from": 4248240
     },
     {
      "beds": 1,
@@ -902,7 +902,7 @@
    "name": "Angsana Beachfront Residences",
    "district": "Лагуна",
    "type": "Кондо",
-   "price_from": 84000000,
+   "price_from": 63500000,
    "units": [
     {
      "beds": 2,
@@ -3077,7 +3077,7 @@
    "name": "HYTHE by Botanica",
    "district": "Лаян",
    "type": "Кондо",
-   "price_from": 10880000,
+   "price_from": 10307565,
    "units": [
     {
      "тип": "1 спальня",
@@ -4736,7 +4736,7 @@
    "name": "The Standard Residences Phuket Bang Tao",
    "district": "Банг Тао",
    "type": "Кондо",
-   "price_from": 21070000,
+   "price_from": 21030000,
    "units": [
     {
      "beds": 1,
@@ -4753,9 +4753,9 @@
      "free": 1,
      "name": "2 спальни, тип M",
      "area_sqm": 99.95,
-     "price_from_thb": 21070000,
+     "price_from_thb": 21030000,
      "area": 99.95,
-     "from": 21070000
+     "from": 21030000
     },
     {
      "beds": 2,
