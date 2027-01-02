@@ -257,6 +257,12 @@ function yieldRange(benchmarks, district, type) {
 }
 
 // сохраняемый из index.html движок калькулятора (fallback для новых объектов)
+// Площадь именно той квартиры, чья цена «от» стоит в расчёте (ZERO: «от» у 1-спальной 37,5,
+// а самая маленькая площадь 35,2 у студии дороже). Нет такой строки → самая маленькая площадь.
+function areaOfPriceFrom(o) {
+  const t = (Array.isArray(o.price_tiers) ? o.price_tiers : []).find(x => x && Number(x.price_from_thb) === Number(o.price_from_thb) && Number(x.area_sqm) > 0);
+  return t ? Number(t.area_sqm) : (o.area_min || 0);
+}
 function fallbackCalc(o) {
   const priceTHB = o.price_from_thb || 0;
   const sr = o.season_rates || {};
@@ -274,7 +280,7 @@ function fallbackCalc(o) {
   const downPct = Number(o.first_payment) > 0 ? Number(o.first_payment) : undefined;
 
   return {
-    priceTHB, handoverTHB: priceTHB, areaM2: o.area_min || 0, mgmtPct: 20,
+    priceTHB, handoverTHB: priceTHB, areaM2: areaOfPriceFrom(o), mgmtPct: 20,
     maintM2Month: o.maintenance_fee_thb_sqm || 80, capexM2: 800, metersTHB: 15000,
     // Рост цены ПОСЛЕ сдачи. До сдачи он уже заложен в handoverTHB.
     // Эльнур 04.09: на стройке проект даёт ~30–35% за 2–3 года, после сдачи 1–5% в год.

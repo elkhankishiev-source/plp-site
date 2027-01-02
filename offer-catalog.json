@@ -4497,9 +4497,11 @@
      "beds": 2,
      "code": "2 Bed-M",
      "name": "2 спальни, тип M",
-     "area_sqm": 99.95,
+     "areaMax": 99.95,
+     "areaMin": 98.9,
+     "area_sqm": 98.9,
      "price_from_thb": 21030000,
-     "area": 99.95,
+     "area": 98.9,
      "from": 21030000
     },
     {
@@ -4521,6 +4523,15 @@
      "price_from_thb": 28880000,
      "area": 167.05,
      "from": 28880000
+    },
+    {
+     "beds": 3,
+     "code": "3 Bed-M",
+     "name": "3 спальни, тип M",
+     "area_sqm": 169.1,
+     "price_from_thb": 35840000,
+     "area": 169.1,
+     "from": 35840000
     },
     {
      "beds": 3,
