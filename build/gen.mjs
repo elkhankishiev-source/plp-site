@@ -524,7 +524,7 @@ function buildCatalog(objects, benchmarks, preserve) {
       // (минимальная цена на каждый тип спальни) — Эльнур 05.09: «продаётся
       // проект, а что там можно купить». Цены и площади — из price_tiers,
       // ничего не досочиняем.
-      units: безНомеровКвартир(unitsOf(o)),
+      units: безИсточников(безНомеровКвартир(unitsOf(o))),
       // Витрина «горячие предложения»: порядок задаём вручную в базе (hot_rank).
       hot: (o.hot_rank === 0 || o.hot_rank) ? Number(o.hot_rank) : null,
       // Ход стройки и разделы снимков — показываем, если застройщик их дал.
@@ -621,11 +621,22 @@ function безНомеровКвартир(list) {
    Полезная часть пометки (фрихолд, состав площади) остаётся. Страницы сайта этот фильтр не меняет. */
 function безСлужебного(list) {
   if (!Array.isArray(list)) return list;
+  return безИсточников(list).map(u => {
+    if (!u || typeof u !== 'object') return u;
+    const n = Object.assign({}, u);
+    delete n.free; delete n.count;
+    if (typeof n.units === 'number' || /^\d+$/.test(String(n.units))) delete n.units;
+    return n;
+  });
+}
+/* Только пометки об источниках (beds_src, «прайс 22.11.2026», «закрытый список»). Идёт и в код страниц:
+   количество свободных квартир («свободно N») здесь остаётся. */
+function безИсточников(list) {
+  if (!Array.isArray(list)) return list;
   return list.map(u => {
     if (!u || typeof u !== 'object') return u;
     const n = Object.assign({}, u);
-    delete n.free; delete n.count; delete n.beds_src;
-    if (typeof n.units === 'number' || /^\d+$/.test(String(n.units))) delete n.units;
+    delete n.beds_src;
     for (const k of ['note', 'примечание']) {
       if (typeof n[k] !== 'string') continue;
       n[k] = n[k].replace(/[,;]?\s*прайс(?: застройщика)?(?: от)? [\d.]+\s*$/i, '').trim();
@@ -1225,7 +1236,7 @@ function buildRentals(objects, preserve, ratesBy) {
         ? o.photo_groups.map(g => Object.assign({}, g, {
             urls: Array.isArray(g.urls) ? g.urls.map(u => thumbUrl(u, 1280, 78)) : g.urls }))
         : null,
-      units: безНомеровКвартир(unitsOf(o)),
+      units: безИсточников(безНомеровКвартир(unitsOf(o))),
       // ставки: что реально известно; чего нет — остаётся null, не выдумываем
       ...rentRates(o, ratesBy),
     };
@@ -1744,7 +1755,7 @@ function objectPage(o, benchmarks, ratesBy, allObjects) {
         '<button type="button" class="' + (i ? '' : 'on') + '" data-src="' + htmlEsc(u) + '" aria-label="Фото ' + (i + 1) + '">' +
         '<img src="' + htmlEsc(u) + '" alt="" loading="lazy" decoding="async"></button>').join('') + '</div>'
     : '';
-  let unitList = unitsOf(o) || [];
+  let unitList = безИсточников(unitsOf(o)) || [];
   /* 16.09 Эльнур: «карточка должна нести максимум пользы: чтобы можно было прогреться
      и выбрать, какая именно планировка нужна и в какую она стоимость». Поэтому тип
      жилья, его площадь, число спален, цена «от» и сам чертёж стоят рядом, а не в
