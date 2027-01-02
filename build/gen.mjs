@@ -616,6 +616,24 @@ function безНомеровКвартир(list) {
     const n = Object.assign({}, u); delete n.code; delete n.type_code; return n;
   });
 }
+/* 02.01.2027 «Го по списку» Эльнура: в публичный offer-catalog.json не идут количества квартир (free, count,
+   числовое units) и служебные пометки об источниках (beds_src, «прайс 22.11.2026», «закрытый список»).
+   Полезная часть пометки (фрихолд, состав площади) остаётся. Страницы сайта этот фильтр не меняет. */
+function безСлужебного(list) {
+  if (!Array.isArray(list)) return list;
+  return list.map(u => {
+    if (!u || typeof u !== 'object') return u;
+    const n = Object.assign({}, u);
+    delete n.free; delete n.count; delete n.beds_src;
+    if (typeof n.units === 'number' || /^\d+$/.test(String(n.units))) delete n.units;
+    for (const k of ['note', 'примечание']) {
+      if (typeof n[k] !== 'string') continue;
+      n[k] = n[k].replace(/[,;]?\s*прайс(?: застройщика)?(?: от)? [\d.]+\s*$/i, '').trim();
+      if (!n[k] || /прайс|брошюр|закрыт\S* список|по планировке застройщика/i.test(n[k])) delete n[k];
+    }
+    return n;
+  });
+}
 /* 03.12.2026 решение Эльнура №531 (уточняет 02.12 «Убрать чертежи с сайта» и НЕ_ДЕЛАТЬ №6): номер квартиры
    публично нельзя только в карточке одного объекта вторички (перепродажа не от застройщика) и аренды.
    Поэтажные чертежи, мастер-план и генплан застройщика с номерами показываем, не замазываем.
@@ -2631,7 +2649,7 @@ async function main() {
     district: DISTRICT_RU[o.district || ''] || o.district || '',
     type: typeLabel(o.type).ru,
     price_from: o.price_from_thb || null,
-    units: безНомеровКвартир(unitsOf(o) || []),
+    units: безСлужебного(безНомеровКвартир(unitsOf(o) || [])),
   })).filter(x => x.id && x.name);
   fs.writeFileSync(path.join(ROOT, 'offer-catalog.json'),
     JSON.stringify({ updated: new Date().toISOString().slice(0, 10), items: offerCat }, null, 1));

@@ -672,7 +672,6 @@
    "units": [
     {
      "beds": 1,
-     "free": 60,
      "name": "1 спальня",
      "area_max": 37.54,
      "area_min": 33.87,
@@ -683,7 +682,6 @@
     },
     {
      "beds": 1,
-     "free": 20,
      "name": "1 спальня Extra",
      "area_max": 55,
      "area_min": 46.93,
@@ -694,7 +692,6 @@
     },
     {
      "beds": 1,
-     "free": 1,
      "name": "1 спальня Exclusive",
      "area_max": 48.44,
      "area_min": 48.44,
@@ -705,7 +702,6 @@
     },
     {
      "beds": 2,
-     "free": 20,
      "name": "2 спальни",
      "area_max": 73.62,
      "area_min": 53.35,
@@ -716,7 +712,6 @@
     },
     {
      "beds": 2,
-     "free": 1,
      "name": "2 спальни Exclusive Corner",
      "area_max": 56.82,
      "area_min": 56.82,
@@ -740,7 +735,6 @@
      "area": "140,50–175,00 м²",
      "beds": 3,
      "name": "3 спальни",
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 17900000,
      "from": 17900000
     },
@@ -748,7 +742,6 @@
      "area": "199,40–213,80 м²",
      "beds": 4,
      "name": "4 спальни",
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 28000000,
      "from": 28000000
     }
@@ -766,7 +759,6 @@
     {
      "beds": 1,
      "code": "1BM",
-     "free": 6,
      "name": "1 спальня",
      "area_sqm": 37,
      "price_from_thb": 5698000,
@@ -776,7 +768,6 @@
     {
      "beds": 1,
      "code": "1BLA",
-     "free": 4,
      "name": "1 спальня",
      "area_sqm": 48,
      "price_from_thb": 7920000,
@@ -786,7 +777,6 @@
     {
      "beds": 1,
      "code": "1BPM",
-     "free": 3,
      "name": "1 спальня",
      "area_sqm": 49,
      "price_from_thb": 7105000,
@@ -796,7 +786,6 @@
     {
      "beds": 1,
      "code": "1BPL",
-     "free": 18,
      "name": "1 спальня",
      "area_sqm": 57,
      "price_from_thb": 7239000,
@@ -806,7 +795,6 @@
     {
      "beds": 2,
      "code": "2BM",
-     "free": 1,
      "name": "2 спальни",
      "area_sqm": 67,
      "price_from_thb": 10586000,
@@ -816,7 +804,6 @@
     {
      "beds": 2,
      "code": "2BMA",
-     "free": 1,
      "name": "2 спальни",
      "area_sqm": 74,
      "price_from_thb": 13172000,
@@ -826,7 +813,6 @@
     {
      "beds": 2,
      "code": "2BL",
-     "free": 2,
      "name": "2 спальни",
      "area_sqm": 81,
      "price_from_thb": 11664000,
@@ -906,7 +892,6 @@
    "units": [
     {
      "beds": 2,
-     "free": 1,
      "name": "2 спальни",
      "area_sqm": 301,
      "price_from_thb": 84000000,
@@ -915,7 +900,6 @@
     },
     {
      "beds": 3,
-     "free": 1,
      "name": "3 спальни, дуплекс, лизхолд",
      "area_sqm": 235,
      "price_from_thb": 63500000,
@@ -985,7 +969,6 @@
    "units": [
     {
      "beds": 2,
-     "free": 2,
      "name": "2 спальни",
      "area_sqm": 128,
      "price_from_thb": 26760000,
@@ -994,7 +977,6 @@
     },
     {
      "beds": 2,
-     "free": 1,
      "name": "Пентхаус · 2 спальни",
      "area_sqm": 246,
      "price_from_thb": 65720000,
@@ -1003,7 +985,6 @@
     },
     {
      "beds": 3,
-     "free": 9,
      "name": "3 спальни",
      "area_sqm": 194,
      "price_from_thb": 44910000,
@@ -1012,7 +993,6 @@
     },
     {
      "beds": 3,
-     "free": 1,
      "name": "3 спальни",
      "area_sqm": 196,
      "price_from_thb": 56910000,
@@ -1021,7 +1001,6 @@
     },
     {
      "beds": 3,
-     "free": 1,
      "name": "Пентхаус · 3 спальни",
      "area_sqm": 371,
      "price_from_thb": 98220000,
@@ -1030,7 +1009,6 @@
     },
     {
      "beds": 3,
-     "free": 2,
      "name": "Пентхаус · 3 спальни",
      "area_sqm": 374,
      "price_from_thb": 62060000,
@@ -1061,7 +1039,6 @@
     {
      "beds": 1,
      "code": null,
-     "free": 6,
      "name": "1 спальня",
      "area_sqm": 43.42,
      "price_to_thb": 8444440,
@@ -1072,7 +1049,6 @@
     {
      "beds": 1,
      "code": null,
-     "free": 11,
      "name": "1 спальня",
      "area_sqm": 43.95,
      "price_to_thb": 8769313,
@@ -1083,7 +1059,6 @@
     {
      "beds": 1,
      "code": null,
-     "free": 1,
      "name": "1 спальня",
      "area_sqm": 45.54,
      "price_to_thb": 8832658,
@@ -1094,7 +1069,6 @@
     {
      "beds": 1,
      "code": null,
-     "free": 20,
      "name": "1 спальня",
      "area_sqm": 57.57,
      "price_to_thb": 11703977,
@@ -1105,7 +1079,6 @@
     {
      "beds": 2,
      "code": null,
-     "free": 15,
      "name": "2 спальни",
      "area_sqm": 57.57,
      "price_to_thb": 11728563,
@@ -1116,7 +1089,6 @@
     {
      "beds": 2,
      "code": null,
-     "free": 35,
      "name": "2 спальни",
      "area_sqm": 75.51,
      "price_to_thb": 20282684,
@@ -1127,7 +1099,6 @@
     {
      "beds": 3,
      "code": null,
-     "free": 11,
      "name": "3 спальни",
      "area_sqm": 112.89,
      "price_to_thb": 24355728,
@@ -1149,7 +1120,6 @@
     {
      "beds": 1,
      "code": null,
-     "free": 1,
      "name": "1 спальня",
      "area_sqm": 33,
      "price_from_thb": 6082545,
@@ -1159,7 +1129,6 @@
     {
      "beds": 1,
      "code": null,
-     "free": 8,
      "name": "1 спальня",
      "area_sqm": 37.5,
      "price_from_thb": 6490890,
@@ -1169,7 +1138,6 @@
     {
      "beds": 1,
      "code": null,
-     "free": 4,
      "name": "1 спальня",
      "area_sqm": 45,
      "price_from_thb": 7865550,
@@ -1179,7 +1147,6 @@
     {
      "beds": 1,
      "code": null,
-     "free": 4,
      "name": "1 спальня",
      "area_sqm": 50,
      "price_from_thb": 9690660,
@@ -1189,7 +1156,6 @@
     {
      "beds": 2,
      "code": null,
-     "free": 2,
      "name": "2 спальни",
      "area_sqm": 50,
      "price_from_thb": 9095625,
@@ -1199,7 +1165,6 @@
     {
      "beds": 2,
      "code": null,
-     "free": 3,
      "name": "2 спальни",
      "area_sqm": 50.5,
      "price_from_thb": 8916810,
@@ -1209,7 +1174,6 @@
     {
      "beds": 2,
      "code": null,
-     "free": 5,
      "name": "2 спальни",
      "area_sqm": 51,
      "price_from_thb": 8785665,
@@ -1219,7 +1183,6 @@
     {
      "beds": 2,
      "code": null,
-     "free": 6,
      "name": "2 спальни",
      "area_sqm": 52,
      "price_from_thb": 9077460,
@@ -1229,7 +1192,6 @@
     {
      "beds": 2,
      "code": null,
-     "free": 1,
      "name": "Пентхаус · 2 спальни",
      "area_sqm": 52,
      "price_from_thb": 9623565,
@@ -1279,7 +1241,6 @@
    "units": [
     {
      "beds": 2,
-     "free": 21,
      "name": "2 спальни",
      "area_sqm": 121,
      "price_from_thb": 30250000,
@@ -1288,7 +1249,6 @@
     },
     {
      "beds": 2,
-     "free": 2,
      "name": "2 спальни",
      "area_sqm": 209,
      "price_from_thb": 42030000,
@@ -1297,7 +1257,6 @@
     },
     {
      "beds": 3,
-     "free": 1,
      "name": "3 спальни",
      "area_sqm": 282,
      "price_from_thb": 61210000,
@@ -1306,7 +1265,6 @@
     },
     {
      "beds": 3,
-     "free": 18,
      "name": "3 спальни",
      "area_sqm": 285,
      "price_from_thb": 56420000,
@@ -1315,7 +1273,6 @@
     },
     {
      "beds": 3,
-     "free": 1,
      "name": "3 спальни",
      "area_sqm": 286,
      "price_from_thb": 102470000,
@@ -1324,7 +1281,6 @@
     },
     {
      "beds": 3,
-     "free": 1,
      "name": "3 спальни",
      "area_sqm": 358,
      "price_from_thb": 89660000,
@@ -1354,7 +1310,6 @@
    "units": [
     {
      "beds": 1,
-     "free": 8,
      "name": "1 спальня",
      "area_sqm": 73,
      "price_from_thb": 19640000,
@@ -1363,7 +1318,6 @@
     },
     {
      "beds": 1,
-     "free": 24,
      "name": "1 спальня",
      "area_sqm": 75,
      "price_from_thb": 16300000,
@@ -1372,7 +1326,6 @@
     },
     {
      "beds": 2,
-     "free": 3,
      "name": "2 спальни",
      "area_sqm": 104,
      "price_from_thb": 28630000,
@@ -1381,7 +1334,6 @@
     },
     {
      "beds": 2,
-     "free": 21,
      "name": "2 спальни",
      "area_sqm": 122,
      "price_from_thb": 25770000,
@@ -1390,7 +1342,6 @@
     },
     {
      "beds": 2,
-     "free": 3,
      "name": "2 спальни",
      "area_sqm": 125,
      "price_from_thb": 38990000,
@@ -1399,7 +1350,6 @@
     },
     {
      "beds": 2,
-     "free": 3,
      "name": "2 спальни",
      "area_sqm": 126,
      "price_from_thb": 39340000,
@@ -1408,7 +1358,6 @@
     },
     {
      "beds": 2,
-     "free": 6,
      "name": "Пентхаус · 2 спальни",
      "area_sqm": 173,
      "price_from_thb": 47710000,
@@ -1417,7 +1366,6 @@
     },
     {
      "beds": 3,
-     "free": 2,
      "name": "3 спальни",
      "area_sqm": 161,
      "price_from_thb": 41740000,
@@ -1426,7 +1374,6 @@
     },
     {
      "beds": 3,
-     "free": 2,
      "name": "3 спальни",
      "area_sqm": 255,
      "price_from_thb": 87800000,
@@ -1435,7 +1382,6 @@
     },
     {
      "beds": 3,
-     "free": 2,
      "name": "Пентхаус · 3 спальни",
      "area_sqm": 270,
      "price_from_thb": 76820000,
@@ -1444,7 +1390,6 @@
     },
     {
      "beds": 3,
-     "free": 1,
      "name": "Пентхаус · 3 спальни",
      "area_sqm": 273,
      "price_from_thb": 83430000,
@@ -1453,7 +1398,6 @@
     },
     {
      "beds": 3,
-     "free": 2,
      "name": "Пентхаус · 3 спальни",
      "area_sqm": 353,
      "price_from_thb": 105280000,
@@ -1473,7 +1417,6 @@
    "units": [
     {
      "beds": 1,
-     "free": 56,
      "name": "1 спальня",
      "area_sqm": 54,
      "price_from_thb": 10010000,
@@ -1482,7 +1425,6 @@
     },
     {
      "beds": 1,
-     "free": 23,
      "name": "1 спальня",
      "area_sqm": 67,
      "price_from_thb": 11810000,
@@ -1491,7 +1433,6 @@
     },
     {
      "beds": 2,
-     "free": 6,
      "name": "2 спальни",
      "area_sqm": 87,
      "price_from_thb": 17040000,
@@ -1500,7 +1441,6 @@
     },
     {
      "beds": 2,
-     "free": 11,
      "name": "2 спальни",
      "area_sqm": 94,
      "price_from_thb": 17830000,
@@ -1509,7 +1449,6 @@
     },
     {
      "beds": 2,
-     "free": 12,
      "name": "2 спальни",
      "area_sqm": 100,
      "price_from_thb": 17890000,
@@ -1518,7 +1457,6 @@
     },
     {
      "beds": 2,
-     "free": 4,
      "name": "2 спальни",
      "area_sqm": 120,
      "price_from_thb": 24080000,
@@ -1527,7 +1465,6 @@
     },
     {
      "beds": 3,
-     "free": 4,
      "name": "3 спальни",
      "area_sqm": 229,
      "price_from_thb": 45860000,
@@ -1536,7 +1473,6 @@
     },
     {
      "beds": 3,
-     "free": 1,
      "name": "3 спальни",
      "area_sqm": 258,
      "price_from_thb": 44960000,
@@ -1545,7 +1481,6 @@
     },
     {
      "beds": 3,
-     "free": 1,
      "name": "3 спальни",
      "area_sqm": 269,
      "price_from_thb": 48940000,
@@ -1554,7 +1489,6 @@
     },
     {
      "beds": 3,
-     "free": 2,
      "name": "3 спальни",
      "area_sqm": 300,
      "price_from_thb": 61980000,
@@ -1575,7 +1509,6 @@
     {
      "beds": 1,
      "code": null,
-     "free": 2,
      "name": "1 спальня",
      "area_sqm": 31,
      "price_from_thb": 6115200,
@@ -1585,7 +1518,6 @@
     {
      "beds": 1,
      "code": null,
-     "free": 9,
      "name": "1 спальня",
      "area_sqm": 39,
      "price_from_thb": 7379400,
@@ -1595,7 +1527,6 @@
     {
      "beds": 1,
      "code": "1BLX1",
-     "free": 4,
      "name": "1 спальня",
      "area_sqm": 43,
      "price_from_thb": 8332800,
@@ -1605,7 +1536,6 @@
     {
      "beds": 1,
      "code": null,
-     "free": 4,
      "name": "1 спальня",
      "area_sqm": 62,
      "price_from_thb": 12126450,
@@ -1615,7 +1545,6 @@
     {
      "beds": 2,
      "code": null,
-     "free": 8,
      "name": "2 спальни",
      "area_sqm": 76,
      "price_from_thb": 16711750,
@@ -1625,7 +1554,6 @@
     {
      "beds": 2,
      "code": null,
-     "free": 10,
      "name": "2 спальни",
      "area_sqm": 80,
      "price_from_thb": 15990750,
@@ -1635,7 +1563,6 @@
     {
      "beds": 2,
      "code": "2BLCX1",
-     "free": 12,
      "name": "2 спальни",
      "area_sqm": 86,
      "price_from_thb": 16999120,
@@ -1645,7 +1572,6 @@
     {
      "beds": 2,
      "code": "2BPMX1",
-     "free": 10,
      "name": "2 спальни",
      "area_sqm": 100,
      "price_from_thb": 19642100,
@@ -1655,7 +1581,6 @@
     {
      "beds": null,
      "code": "3BPH",
-     "free": 6,
      "name": "Пентхаус · Планировка",
      "area_sqm": 131,
      "price_from_thb": 27609000,
@@ -1790,7 +1715,6 @@
     {
      "beds": 1,
      "code": "1BLAC",
-     "free": 1,
      "name": "1 спальня",
      "area_sqm": 47,
      "price_from_thb": 7558583,
@@ -1800,7 +1724,6 @@
     {
      "beds": 1,
      "code": "1BLA",
-     "free": 1,
      "name": "1 спальня",
      "area_sqm": 48,
      "price_from_thb": 7930020,
@@ -1810,7 +1733,6 @@
     {
      "beds": 1,
      "code": "1BXLC",
-     "free": 1,
      "name": "1 спальня",
      "area_sqm": 48.5,
      "price_from_thb": 6500000,
@@ -1820,7 +1742,6 @@
     {
      "beds": 1,
      "code": "1BPMC",
-     "free": 1,
      "name": "1 спальня",
      "area_sqm": 55.5,
      "price_from_thb": 8056440,
@@ -1830,7 +1751,6 @@
     {
      "beds": 2,
      "code": "2BMC",
-     "free": 2,
      "name": "2 спальни",
      "area_sqm": 73,
      "price_from_thb": 12001080,
@@ -1840,7 +1760,6 @@
     {
      "beds": 2,
      "code": "2BSAC",
-     "free": 1,
      "name": "2 спальни",
      "area_sqm": 77,
      "price_from_thb": 12732825,
@@ -1850,7 +1769,6 @@
     {
      "beds": 2,
      "code": "2BLC",
-     "free": 1,
      "name": "2 спальни",
      "area_sqm": 81,
      "price_from_thb": 12548550,
@@ -1860,7 +1778,6 @@
     {
      "beds": 2,
      "code": "2BLAC",
-     "free": 1,
      "name": "2 спальни",
      "area_sqm": 85.5,
      "price_from_thb": 13882575,
@@ -1881,7 +1798,6 @@
     {
      "beds": 1,
      "code": "1BLAC",
-     "free": 1,
      "name": "1 спальня",
      "area_sqm": 47,
      "price_from_thb": 7558583,
@@ -1891,7 +1807,6 @@
     {
      "beds": 1,
      "code": "1BLA",
-     "free": 1,
      "name": "1 спальня",
      "area_sqm": 48,
      "price_from_thb": 7930020,
@@ -1901,7 +1816,6 @@
     {
      "beds": 1,
      "code": "1BXLC",
-     "free": 1,
      "name": "1 спальня",
      "area_sqm": 48.5,
      "price_from_thb": 6500000,
@@ -1911,7 +1825,6 @@
     {
      "beds": 1,
      "code": "1BPMC",
-     "free": 1,
      "name": "1 спальня",
      "area_sqm": 55.5,
      "price_from_thb": 8056440,
@@ -1921,7 +1834,6 @@
     {
      "beds": 2,
      "code": "2BMC",
-     "free": 1,
      "name": "2 спальни",
      "area_sqm": 73,
      "price_from_thb": 12001080,
@@ -1931,7 +1843,6 @@
     {
      "beds": 2,
      "code": "2BSAC",
-     "free": 1,
      "name": "2 спальни",
      "area_sqm": 77,
      "price_from_thb": 12732825,
@@ -1941,7 +1852,6 @@
     {
      "beds": 2,
      "code": "2BLC",
-     "free": 1,
      "name": "2 спальни",
      "area_sqm": 81,
      "price_from_thb": 12548550,
@@ -1951,7 +1861,6 @@
     {
      "beds": 2,
      "code": "2BLAC",
-     "free": 1,
      "name": "2 спальни",
      "area_sqm": 85.5,
      "price_from_thb": 13882575,
@@ -2030,7 +1939,6 @@
     {
      "beds": 1,
      "code": "1BMG3",
-     "free": 4,
      "name": "1 спальня",
      "area_sqm": 31,
      "price_from_thb": 5236272,
@@ -2040,7 +1948,6 @@
     {
      "beds": 1,
      "code": "1BLC",
-     "free": 2,
      "name": "1 спальня",
      "area_sqm": 40,
      "price_from_thb": 6130080,
@@ -2050,7 +1957,6 @@
     {
      "beds": 1,
      "code": "1BPLC1-2",
-     "free": 67,
      "name": "1 спальня",
      "area_sqm": 46,
      "price_from_thb": 6884352,
@@ -2060,7 +1966,6 @@
     {
      "beds": 1,
      "code": "1BPLAS",
-     "free": 11,
      "name": "1 спальня",
      "area_sqm": 49,
      "price_from_thb": 8485128,
@@ -2070,7 +1975,6 @@
     {
      "beds": 2,
      "code": null,
-     "free": 74,
      "name": "2 спальни",
      "area_sqm": 64,
      "price_from_thb": 9379584,
@@ -2080,7 +1984,6 @@
     {
      "beds": 2,
      "code": "2BAS2",
-     "free": 8,
      "name": "2 спальни",
      "area_sqm": 68,
      "price_from_thb": 11894688,
@@ -2090,7 +1993,6 @@
     {
      "beds": 2,
      "code": "2BPL1-1",
-     "free": 9,
      "name": "2 спальни",
      "area_sqm": 98,
      "price_from_thb": 14788008,
@@ -2100,7 +2002,6 @@
     {
      "beds": 2,
      "code": "2BPLA2",
-     "free": 1,
      "name": "2 спальни",
      "area_sqm": 107,
      "price_from_thb": 19379379,
@@ -2109,7 +2010,6 @@
     },
     {
      "beds": 2,
-     "free": 1,
      "name": "Пентхаус · 2 спальни",
      "area_sqm": 109,
      "price_from_thb": 18083844,
@@ -2118,7 +2018,6 @@
     },
     {
      "beds": 2,
-     "free": 3,
      "name": "Пентхаус · 2 спальни",
      "area_sqm": 122,
      "price_from_thb": 20227752,
@@ -2127,7 +2026,6 @@
     },
     {
      "beds": 3,
-     "free": 3,
      "name": "Пентхаус · 3 спальни",
      "area_sqm": 128,
      "price_from_thb": 21217248,
@@ -2149,7 +2047,6 @@
      "beds": 1,
      "code": "1BS",
      "name": "1 спальня S",
-     "count": 140,
      "areaMax": 34.7,
      "areaMin": 30.1,
      "area_sqm": 30.5,
@@ -2161,7 +2058,6 @@
      "beds": 1,
      "code": "1BM",
      "name": "1 спальня M",
-     "count": 348,
      "areaMax": 39.8,
      "areaMin": 33.3,
      "area_sqm": 33.3,
@@ -2173,7 +2069,6 @@
      "beds": 1,
      "code": "1BL",
      "name": "1 спальня L",
-     "count": 88,
      "areaMax": 64,
      "areaMin": 40.5,
      "area_sqm": 41.1,
@@ -2185,7 +2080,6 @@
      "beds": 1,
      "code": "1BP",
      "name": "1 спальня Plus",
-     "count": 114,
      "areaMax": 58.4,
      "areaMin": 46.8,
      "area_sqm": 47.5,
@@ -2197,7 +2091,6 @@
      "beds": 2,
      "code": "2BM",
      "name": "2 спальни M",
-     "count": 72,
      "areaMax": 76,
      "areaMin": 63.9,
      "area_sqm": 68.9,
@@ -2209,7 +2102,6 @@
      "beds": 2,
      "code": "2BL",
      "name": "2 спальни L",
-     "count": 35,
      "areaMax": 105.6,
      "areaMin": 91.1,
      "area_sqm": 104.8,
@@ -2221,7 +2113,6 @@
      "beds": 3,
      "code": "3BM",
      "name": "3 спальни M",
-     "count": 12,
      "areaMax": 125.8,
      "areaMin": 123.9,
      "area_sqm": 123.9,
@@ -2233,7 +2124,6 @@
      "beds": 3,
      "code": "3BL",
      "name": "3 спальни L",
-     "count": 18,
      "areaMax": 139.5,
      "areaMin": 138.2,
      "area_sqm": 139.5,
@@ -2244,7 +2134,6 @@
     {
      "code": "PH",
      "name": "Пентхаус",
-     "count": 14,
      "areaMax": 139.1,
      "areaMin": 81.8,
      "area_sqm": 104.8,
@@ -2287,7 +2176,6 @@
      "area": "52 м²",
      "beds": 1,
      "name": "1 спальня (A Plus)",
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 11904800,
      "from": 11904800
     },
@@ -2295,7 +2183,6 @@
      "area": "80,53 м²",
      "beds": 2,
      "name": "2 спальни (A Plus)",
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 16911300,
      "from": 16911300
     },
@@ -2303,7 +2190,6 @@
      "area": "123,71 м²",
      "beds": 3,
      "name": "3 спальни (A Plus)",
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 25979100,
      "from": 25979100
     },
@@ -2311,7 +2197,6 @@
      "area": "49 м²",
      "beds": 1,
      "name": "1 спальня (корпус Mango)",
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 9800000,
      "from": 9800000
     },
@@ -2319,7 +2204,6 @@
      "area": "77 м²",
      "beds": 2,
      "name": "2 спальни (корпус Mango)",
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 14630000,
      "from": 14630000
     },
@@ -2327,7 +2211,6 @@
      "area": "63 м²",
      "beds": 1,
      "name": "1 спальня (B Plus)",
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 12015600,
      "from": 12015600
     },
@@ -2335,7 +2218,6 @@
      "area": "62,48 м²",
      "beds": 1,
      "name": "1 спальня (C)",
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 12496000,
      "from": 12496000
     },
@@ -2343,7 +2225,6 @@
      "area": "77,57 м²",
      "beds": 1,
      "name": "1 спальня (D Plus)",
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 18616800,
      "from": 18616800
     },
@@ -2351,7 +2232,6 @@
      "area": "100,28 м²",
      "beds": 2,
      "name": "2 спальни (B)",
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 19053200,
      "from": 19053200
     },
@@ -2359,7 +2239,6 @@
      "area": "118,65 м²",
      "beds": 2,
      "name": "2 спальни (C)",
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 27289500,
      "from": 27289500
     }
@@ -2378,7 +2257,6 @@
      "area": "49 м²",
      "beds": 1,
      "name": "1 спальня (A)",
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 14100000,
      "from": 14100000
     },
@@ -2386,7 +2264,6 @@
      "area": "62 м²",
      "beds": 1,
      "name": "1 спальня (B)",
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 13900000,
      "from": 13900000
     },
@@ -2394,7 +2271,6 @@
      "area": "63 м²",
      "beds": 1,
      "name": "1 спальня (C)",
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 17800000,
      "from": 17800000
     },
@@ -2402,7 +2278,6 @@
      "area": "79 м²",
      "beds": 2,
      "name": "2 спальни (A)",
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 20700000,
      "from": 20700000
     },
@@ -2410,7 +2285,6 @@
      "area": "100 м²",
      "beds": 2,
      "name": "2 спальни (B)",
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 22300000,
      "from": 22300000
     },
@@ -2418,7 +2292,6 @@
      "area": "100 м²",
      "beds": 2,
      "name": "2 спальни (D)",
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 23600000,
      "from": 23600000
     },
@@ -2426,7 +2299,6 @@
      "area": "111 м²",
      "beds": 2,
      "name": "2 спальни (B Plus)",
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 22500000,
      "from": 22500000
     },
@@ -2434,7 +2306,6 @@
      "area": "122 м²",
      "beds": 3,
      "name": "3 спальни (A)",
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 26654100,
      "from": 26654100
     },
@@ -2442,7 +2313,6 @@
      "area": "161 м²",
      "beds": 3,
      "name": "3 спальни (B Plus)",
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 35700000,
      "from": 35700000
     },
@@ -2450,7 +2320,6 @@
      "area": "133 м²",
      "beds": 2,
      "name": "пентхаус 2 спальни",
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 46800000,
      "from": 46800000
     },
@@ -2458,7 +2327,6 @@
      "area": "200 м²",
      "beds": 3,
      "name": "пентхаус 3 спальни (Plus)",
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 70300000,
      "from": 70300000
     },
@@ -2466,7 +2334,6 @@
      "area": "223 м²",
      "beds": 4,
      "name": "4 спальни (A)",
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 64900000,
      "from": 64900000
     }
@@ -2485,7 +2352,6 @@
      "area": "72–75 м²",
      "beds": 1,
      "name": "1 спальня",
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 21600000,
      "from": 21600000
     },
@@ -2493,7 +2359,6 @@
      "area": "105–132 м²",
      "beds": 2,
      "name": "2 спальни",
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 31800000,
      "from": 31800000
     },
@@ -2501,7 +2366,6 @@
      "area": "179–229,5 м²",
      "beds": 3,
      "name": "3 спальни",
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 62650000,
      "from": 62650000
     },
@@ -2509,7 +2373,6 @@
      "area": "190 м²",
      "beds": 3,
      "name": "дуплекс 3 спальни",
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 66500000,
      "from": 66500000
     },
@@ -2517,7 +2380,6 @@
      "area": "260 м²",
      "beds": 2,
      "name": "пентхаус 2 спальни",
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 72800000,
      "from": 72800000
     },
@@ -2525,7 +2387,6 @@
      "area": "381 м²",
      "beds": 4,
      "name": "пентхаус 4 спальни",
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 110490000,
      "from": 110490000
     }
@@ -2564,7 +2425,6 @@
      "name": "1 спальня",
      "area_sqm": 32.89,
      "bedrooms": 1,
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 4788784,
      "freehold_from_thb": 5507102,
      "area": 32.89,
@@ -2575,7 +2435,6 @@
      "name": "1 спальня",
      "area_sqm": 44.84,
      "bedrooms": 1,
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 6528704,
      "freehold_from_thb": 7508010,
      "area": 44.84,
@@ -2586,7 +2445,6 @@
      "name": "2 спальни",
      "area_sqm": 46.53,
      "bedrooms": 2,
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 6886440,
      "freehold_from_thb": 7919406,
      "area": 46.53,
@@ -2597,7 +2455,6 @@
      "name": "2 спальни",
      "area_sqm": 60.09,
      "bedrooms": 2,
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 8749104,
      "freehold_from_thb": 10061470,
      "area": 60.09,
@@ -2608,7 +2465,6 @@
      "name": "4 спальни",
      "area_sqm": 176.35,
      "bedrooms": 4,
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 26099800,
      "freehold_from_thb": 30014770,
      "area": 176.35,
@@ -2638,7 +2494,6 @@
     {
      "beds": 1,
      "code": null,
-     "free": 62,
      "name": "1 спальня",
      "area_sqm": 34,
      "price_from_thb": 3570000,
@@ -2648,7 +2503,6 @@
     {
      "beds": 2,
      "code": null,
-     "free": 60,
      "name": "2 спальни",
      "area_sqm": 52,
      "price_from_thb": 5460000,
@@ -2775,7 +2629,6 @@
    "units": [
     {
      "beds": 1,
-     "free": 5,
      "name": "1 спальня",
      "area_sqm": 57,
      "price_from_thb": 16360000,
@@ -2784,7 +2637,6 @@
     },
     {
      "beds": 2,
-     "free": 7,
      "name": "2 спальни",
      "area_sqm": 93,
      "price_from_thb": 33680000,
@@ -2793,7 +2645,6 @@
     },
     {
      "beds": 2,
-     "free": 2,
      "name": "2 спальни",
      "area_sqm": 95,
      "price_from_thb": 37350000,
@@ -2802,7 +2653,6 @@
     },
     {
      "beds": 2,
-     "free": 2,
      "name": "2 спальни",
      "area_sqm": 113,
      "price_from_thb": 32950000,
@@ -2811,7 +2661,6 @@
     },
     {
      "beds": 2,
-     "free": 2,
      "name": "2 спальни",
      "area_sqm": 115,
      "price_from_thb": 29900000,
@@ -2820,7 +2669,6 @@
     },
     {
      "beds": 2,
-     "free": 3,
      "name": "Пентхаус · 2 спальни",
      "area_sqm": 96,
      "price_from_thb": 67380000,
@@ -2829,7 +2677,6 @@
     },
     {
      "beds": 2,
-     "free": 1,
      "name": "Пентхаус · 2 спальни",
      "area_sqm": 99,
      "price_from_thb": 67690000,
@@ -2838,7 +2685,6 @@
     },
     {
      "beds": 2,
-     "free": 6,
      "name": "Пентхаус · 2 спальни",
      "area_sqm": 239,
      "price_from_thb": 74630000,
@@ -2847,7 +2693,6 @@
     },
     {
      "beds": 3,
-     "free": 1,
      "name": "Пентхаус · 3 спальни",
      "area_sqm": 316,
      "price_from_thb": 120220000,
@@ -2878,7 +2723,6 @@
     {
      "beds": 1,
      "code": "A1",
-     "free": 2,
      "name": "1 спальня",
      "area_sqm": 36,
      "price_from_thb": 3946800,
@@ -2888,7 +2732,6 @@
     {
      "beds": 1,
      "code": "B1",
-     "free": 2,
      "name": "1 спальня",
      "area_sqm": 40,
      "price_from_thb": 4392300,
@@ -2898,7 +2741,6 @@
     {
      "beds": 2,
      "code": null,
-     "free": 1,
      "name": "2 спальни",
      "area_sqm": 58.5,
      "price_from_thb": 6426200,
@@ -2919,7 +2761,6 @@
     {
      "beds": 1,
      "code": "A1",
-     "free": 2,
      "name": "1 спальня",
      "area_sqm": 36,
      "price_from_thb": 3946800,
@@ -2929,7 +2770,6 @@
     {
      "beds": 1,
      "code": "B1",
-     "free": 2,
      "name": "1 спальня",
      "area_sqm": 40,
      "price_from_thb": 4392300,
@@ -2939,7 +2779,6 @@
     {
      "beds": 2,
      "code": null,
-     "free": 1,
      "name": "2 спальни",
      "area_sqm": 58.5,
      "price_from_thb": 6426200,
@@ -2960,7 +2799,6 @@
     {
      "beds": 1,
      "code": "SC",
-     "free": 10,
      "name": "1 спальня",
      "area_sqm": 35.5,
      "price_from_thb": 5623769,
@@ -2970,7 +2808,6 @@
     {
      "beds": 1,
      "code": "SC",
-     "free": 17,
      "name": "1 спальня",
      "area_sqm": 36,
      "price_from_thb": 5616555,
@@ -2980,7 +2817,6 @@
     {
      "beds": 1,
      "code": "SB",
-     "free": 10,
      "name": "1 спальня",
      "area_sqm": 41.5,
      "price_from_thb": 5955390,
@@ -2990,7 +2826,6 @@
     {
      "beds": 1,
      "code": "MC",
-     "free": 9,
      "name": "1 спальня",
      "area_sqm": 42,
      "price_from_thb": 6124062,
@@ -3000,7 +2835,6 @@
     {
      "beds": 2,
      "code": "XLC",
-     "free": 4,
      "name": "2 спальни",
      "area_sqm": 64.5,
      "price_from_thb": 11002068,
@@ -3010,7 +2844,6 @@
     {
      "beds": 2,
      "code": "XL1A",
-     "free": 2,
      "name": "2 спальни",
      "area_sqm": 67,
      "price_from_thb": 11302683,
@@ -3020,7 +2853,6 @@
     {
      "beds": 2,
      "code": "XLA",
-     "free": 2,
      "name": "2 спальни",
      "area_sqm": 67.5,
      "price_from_thb": 11022102,
@@ -3030,7 +2862,6 @@
     {
      "beds": 2,
      "code": null,
-     "free": 4,
      "name": "2 спальни",
      "area_sqm": 92,
      "price_from_thb": 14439290,
@@ -3040,7 +2871,6 @@
     {
      "beds": 3,
      "code": null,
-     "free": 2,
      "name": "3 спальни",
      "area_sqm": 121.5,
      "price_from_thb": 21545979,
@@ -3050,7 +2880,6 @@
     {
      "beds": 3,
      "code": null,
-     "free": 1,
      "name": "3 спальни",
      "area_sqm": 130,
      "price_from_thb": 22259769,
@@ -3060,7 +2889,6 @@
     {
      "beds": 3,
      "code": null,
-     "free": 1,
      "name": "3 спальни",
      "area_sqm": 162.5,
      "price_from_thb": 27115790,
@@ -3070,7 +2898,6 @@
     {
      "beds": 3,
      "code": null,
-     "free": 1,
      "name": "3 спальни",
      "area_sqm": 166,
      "price_from_thb": 29548000,
@@ -3103,12 +2930,12 @@
     {
      "тип": "Дюплекс",
      "площадь_м2": "398,59–402,51",
-     "примечание": "общая площадь с бассейном и парковкой, прайс 08.2026"
+     "примечание": "общая площадь с бассейном и парковкой"
     },
     {
      "тип": "Пентхаус",
      "площадь_м2": "694,6–702",
-     "примечание": "общая площадь с бассейном и парковкой, прайс 08.2026"
+     "примечание": "общая площадь с бассейном и парковкой"
     }
    ]
   },
@@ -3184,7 +3011,6 @@
     {
      "beds": 1,
      "code": "1BS",
-     "free": 2,
      "name": "1 спальня",
      "area_sqm": 28,
      "price_from_thb": 4851000,
@@ -3194,7 +3020,6 @@
     {
      "beds": 1,
      "code": "1BL",
-     "free": 19,
      "name": "1 спальня",
      "area_sqm": 37,
      "price_from_thb": 5827500,
@@ -3204,7 +3029,6 @@
     {
      "beds": 1,
      "code": "1BXL",
-     "free": 3,
      "name": "1 спальня",
      "area_sqm": 41,
      "price_from_thb": 6242250,
@@ -3214,7 +3038,6 @@
     {
      "beds": 1,
      "code": "1BPM",
-     "free": 28,
      "name": "1 спальня",
      "area_sqm": 47,
      "price_from_thb": 7303800,
@@ -3224,7 +3047,6 @@
     {
      "beds": 1,
      "code": "1BPMA",
-     "free": 7,
      "name": "1 спальня",
      "area_sqm": 54,
      "price_from_thb": 9128700,
@@ -3234,7 +3056,6 @@
     {
      "beds": 1,
      "code": "1BPL",
-     "free": 89,
      "name": "1 спальня",
      "area_sqm": 56,
      "price_from_thb": 8937600,
@@ -3244,7 +3065,6 @@
     {
      "beds": 1,
      "code": "1BPLA",
-     "free": 14,
      "name": "1 спальня",
      "area_sqm": 61,
      "price_from_thb": 10632300,
@@ -3253,7 +3073,6 @@
     },
     {
      "beds": 3,
-     "free": 2,
      "name": "Пентхаус · 3 спальни",
      "area_sqm": 100,
      "price_from_thb": 13965000,
@@ -3262,7 +3081,6 @@
     },
     {
      "beds": 2,
-     "free": 2,
      "name": "Пентхаус · 2 спальни",
      "area_sqm": 121,
      "price_from_thb": 18549300,
@@ -3271,7 +3089,6 @@
     },
     {
      "beds": 3,
-     "free": 1,
      "name": "Пентхаус · 3 спальни",
      "area_sqm": 125,
      "price_from_thb": 19293750,
@@ -3280,7 +3097,6 @@
     },
     {
      "beds": 2,
-     "free": 1,
      "name": "Пентхаус · 2 спальни",
      "area_sqm": 129,
      "price_from_thb": 19911150,
@@ -3289,7 +3105,6 @@
     },
     {
      "beds": 3,
-     "free": 1,
      "name": "Пентхаус · 3 спальни",
      "area_sqm": 129,
      "price_from_thb": 17608500,
@@ -3298,7 +3113,6 @@
     },
     {
      "beds": 3,
-     "free": 1,
      "name": "Пентхаус · 3 спальни",
      "area_sqm": 138,
      "price_from_thb": 21300300,
@@ -3319,7 +3133,6 @@
     {
      "beds": 3,
      "code": "S",
-     "free": 1,
      "name": "3 спальни",
      "area_sqm": 295,
      "price_from_thb": 38260000,
@@ -3329,7 +3142,6 @@
     {
      "beds": 3,
      "code": "S",
-     "free": 1,
      "name": "3 спальни",
      "area_sqm": 305,
      "price_from_thb": 36100000,
@@ -3339,7 +3151,6 @@
     {
      "beds": 3,
      "code": "A",
-     "free": 12,
      "name": "3 спальни",
      "area_sqm": 328,
      "price_from_thb": 29020000,
@@ -3349,7 +3160,6 @@
     {
      "beds": 3,
      "code": "M",
-     "free": 5,
      "name": "3 спальни",
      "area_sqm": 406,
      "price_from_thb": 47990000,
@@ -3359,7 +3169,6 @@
     {
      "beds": 4,
      "code": "L",
-     "free": 3,
      "name": "4 спальни",
      "area_sqm": 496,
      "price_from_thb": 64960000,
@@ -3369,7 +3178,6 @@
     {
      "beds": 4,
      "code": "XL",
-     "free": 2,
      "name": "4 спальни",
      "area_sqm": 660,
      "price_from_thb": 96720000,
@@ -3401,8 +3209,6 @@
      "beds": 1,
      "code": "1 Bedroom",
      "name": "1 спальня",
-     "units": 70,
-     "beds_src": "из названия типа 30.11",
      "price_to_thb": 7699260,
      "price_from_thb": 5911594,
      "from": 5911594
@@ -3411,8 +3217,6 @@
      "beds": 1,
      "code": "1 Bedroom Mirror",
      "name": "1 спальня Mirror",
-     "units": 25,
-     "beds_src": "из названия типа 30.11",
      "price_to_thb": 6869024,
      "price_from_thb": 6005681,
      "from": 6005681
@@ -3421,8 +3225,6 @@
      "beds": 1,
      "code": "1 Bedroom Corner",
      "name": "1 спальня угловая",
-     "units": 9,
-     "beds_src": "из названия типа 30.11",
      "price_to_thb": 6582309,
      "price_from_thb": 6079499,
      "from": 6079499
@@ -3431,8 +3233,6 @@
      "beds": 1,
      "code": "1 Bedroom Plus",
      "name": "1 спальня плюс",
-     "units": 38,
-     "beds_src": "из названия типа 30.11",
      "price_to_thb": 11175447,
      "price_from_thb": 8538894,
      "from": 8538894
@@ -3441,8 +3241,6 @@
      "beds": 1,
      "code": "1 Bedroom Plus Corner",
      "name": "1 спальня плюс угловая",
-     "units": 29,
-     "beds_src": "из названия типа 30.11",
      "price_to_thb": 10577234,
      "price_from_thb": 8638676,
      "from": 8638676
@@ -3451,8 +3249,6 @@
      "beds": 2,
      "code": "2 Bedrooms Corner",
      "name": "2 спальни угловая",
-     "units": 11,
-     "beds_src": "из названия типа 30.11",
      "price_to_thb": 12659805,
      "price_from_thb": 11384409,
      "from": 11384409
@@ -3461,8 +3257,6 @@
      "beds": 2,
      "code": "2 Bedrooms Plus Corner Penthouse",
      "name": "пентхаус 2 спальни плюс угловой",
-     "units": 3,
-     "beds_src": "из названия типа 30.11",
      "price_to_thb": 21184053,
      "price_from_thb": 21184053,
      "from": 21184053
@@ -3561,7 +3355,6 @@
     {
      "beds": 1,
      "code": "M4",
-     "free": 1,
      "name": "1 спальня",
      "area_sqm": 42.9,
      "price_from_thb": 6679500,
@@ -3571,7 +3364,6 @@
     {
      "beds": 1,
      "code": "L3",
-     "free": 13,
      "name": "1 спальня",
      "area_sqm": 49.85,
      "price_from_thb": 6858900,
@@ -3581,7 +3373,6 @@
     {
      "beds": 1,
      "code": "L6",
-     "free": 1,
      "name": "1 спальня",
      "area_sqm": 53.95,
      "price_from_thb": 8105200,
@@ -3591,7 +3382,6 @@
     {
      "beds": 1,
      "code": "M5",
-     "free": 3,
      "name": "1 спальня",
      "area_sqm": 42.9,
      "price_from_thb": 8138100,
@@ -3601,7 +3391,6 @@
     {
      "beds": 1,
      "code": "WN3",
-     "free": 35,
      "name": "1 спальня",
      "area_sqm": 52.65,
      "price_from_thb": 8524200,
@@ -3611,7 +3400,6 @@
     {
      "beds": 1,
      "code": "L1",
-     "free": 2,
      "name": "1 спальня",
      "area_sqm": 55.95,
      "price_from_thb": 8995530,
@@ -3621,7 +3409,6 @@
     {
      "beds": 1,
      "code": "WN4",
-     "free": 3,
      "name": "1 спальня",
      "area_sqm": 54.1,
      "price_from_thb": 9393200,
@@ -3631,7 +3418,6 @@
     {
      "beds": 1,
      "code": "WN5",
-     "free": 2,
      "name": "1 спальня",
      "area_sqm": 57.9,
      "price_from_thb": 10062000,
@@ -3641,7 +3427,6 @@
     {
      "beds": 1,
      "code": "WN2",
-     "free": 2,
      "name": "1 спальня",
      "area_sqm": 59.55,
      "price_from_thb": 10524000,
@@ -3662,7 +3447,6 @@
     {
      "beds": 1,
      "code": "L3",
-     "free": 9,
      "name": "1 спальня",
      "area_sqm": 50,
      "price_from_thb": 6858900,
@@ -3672,7 +3456,6 @@
     {
      "beds": 1,
      "code": "WN3",
-     "free": 4,
      "name": "1 спальня",
      "area_sqm": 52.5,
      "price_from_thb": 8524200,
@@ -3682,7 +3465,6 @@
     {
      "beds": 1,
      "code": "WN3",
-     "free": 8,
      "name": "1 спальня",
      "area_sqm": 53.5,
      "price_from_thb": 8583600,
@@ -3692,7 +3474,6 @@
     {
      "beds": 1,
      "code": "L6",
-     "free": 4,
      "name": "1 спальня",
      "area_sqm": 54,
      "price_from_thb": 8105200,
@@ -3800,7 +3581,6 @@
     {
      "area": "24,4–30,0 м²",
      "beds": 0,
-     "free": 137,
      "name": "Студия",
      "area_sqm": 24.43,
      "price_from_thb": 3420200,
@@ -3809,7 +3589,6 @@
     {
      "area": "35,0–46,2 м²",
      "beds": 1,
-     "free": 17,
      "name": "1 спальня",
      "area_sqm": 35,
      "price_from_thb": 5093000,
@@ -3818,7 +3597,6 @@
     {
      "area": "60,0–74,2 м²",
      "beds": 2,
-     "free": 23,
      "name": "2 спальни",
      "area_sqm": 60,
      "price_from_thb": 8493000,
@@ -3838,7 +3616,6 @@
     {
      "beds": 1,
      "code": "1BS",
-     "free": 30,
      "name": "1 спальня",
      "area_sqm": 29,
      "price_from_thb": 4750200,
@@ -3848,7 +3625,6 @@
     {
      "beds": 1,
      "code": "1BM",
-     "free": 20,
      "name": "1 спальня",
      "area_sqm": 33,
      "price_from_thb": 5336100,
@@ -3858,7 +3634,6 @@
     {
      "beds": 1,
      "code": "1BL",
-     "free": 113,
      "name": "1 спальня",
      "area_sqm": 41,
      "price_from_thb": 6629700,
@@ -3868,7 +3643,6 @@
     {
      "beds": 1,
      "code": "1BLA",
-     "free": 9,
      "name": "1 спальня",
      "area_sqm": 43,
      "price_from_thb": 7525000,
@@ -3878,7 +3652,6 @@
     {
      "beds": 1,
      "code": "1BP",
-     "free": 47,
      "name": "1 спальня",
      "area_sqm": 55,
      "price_from_thb": 8893500,
@@ -3888,7 +3661,6 @@
     {
      "beds": 2,
      "code": "2BDPAC",
-     "free": 4,
      "name": "2 спальни",
      "area_sqm": 113,
      "price_from_thb": 19248420,
@@ -3898,7 +3670,6 @@
     {
      "beds": 3,
      "code": "3BDPRC",
-     "free": 2,
      "name": "3 спальни",
      "area_sqm": 146,
      "price_from_thb": 22192000,
@@ -3908,7 +3679,6 @@
     {
      "beds": 3,
      "code": "3BDPAC",
-     "free": 1,
      "name": "3 спальни",
      "area_sqm": 148,
      "price_from_thb": 24568000,
@@ -3950,7 +3720,6 @@
      "area": "234,47 м²",
      "beds": 3,
      "name": "3 спальни, 4 санузла (стандартная вилла, участок 200 м²)",
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 16970000,
      "from": 16970000
     }
@@ -4191,7 +3960,6 @@
      "beds": 1,
      "code": "1 Bed",
      "name": "1 спальня",
-     "count": 147,
      "areaMax": 58.4,
      "areaMin": 56.4,
      "area_sqm": 56.4,
@@ -4204,8 +3972,7 @@
      "beds": 2,
      "code": "2 Bed",
      "name": "2 спальни (с выходом в сад 103,5 м²)",
-     "note": "фрихолд, прайс 22.11.2026",
-     "count": 78,
+     "note": "фрихолд",
      "areaMax": 103.5,
      "areaMin": 93,
      "area_sqm": 93,
@@ -4219,7 +3986,6 @@
      "code": "2 Bed Plus",
      "name": "2 спальни плюс (с выходом в сад 136 м²)",
      "note": "фрихолд",
-     "count": 32,
      "areaMax": 136,
      "areaMin": 124.5,
      "area_sqm": 124.5,
@@ -4233,7 +3999,6 @@
      "code": "Villa",
      "name": "Вилла, 5 спален, с бассейном",
      "note": "цена по запросу",
-     "count": 1,
      "area_sqm": 708,
      "area": 708
     }
@@ -4415,7 +4180,6 @@
     {
      "beds": 1,
      "code": "1B",
-     "free": 4,
      "name": "1 спальня, 1 с/у",
      "area_sqm": 34.75,
      "price_from_thb": 5520000,
@@ -4426,7 +4190,6 @@
      "area": "47,75–48,75 м²",
      "beds": 2,
      "code": "2A",
-     "free": 11,
      "name": "2 спальни, 1 с/у",
      "area_sqm": 47.75,
      "area_sqm_max": 48.75,
@@ -4437,7 +4200,6 @@
      "area": "59,75–61,25 м²",
      "beds": 2,
      "code": "2B",
-     "free": 15,
      "name": "2 спальни, 2 с/у",
      "area_sqm": 59.75,
      "area_sqm_max": 61.25,
@@ -4447,7 +4209,6 @@
     {
      "beds": 2,
      "code": "2C",
-     "free": 3,
      "name": "Вилла, фрихолд",
      "area_sqm": 120,
      "price_from_thb": 23990000,
@@ -4479,7 +4240,6 @@
      "beds": 0,
      "name": "Студия",
      "area_sqm": 37.67,
-     "beds_src": "из названия типа 30.11",
      "price_from_thb": 6350000,
      "area": 37.67,
      "from": 6350000
@@ -4498,7 +4258,6 @@
     {
      "beds": 1,
      "code": "1BL",
-     "free": 2,
      "name": "1 спальня",
      "area_sqm": 36.5,
      "price_from_thb": 5221467,
@@ -4508,7 +4267,6 @@
     {
      "beds": 1,
      "code": "1BL",
-     "free": 28,
      "name": "1 спальня",
      "area_sqm": 37,
      "price_from_thb": 5227459,
@@ -4518,7 +4276,6 @@
     {
      "beds": 1,
      "code": "1BL",
-     "free": 18,
      "name": "1 спальня",
      "area_sqm": 38,
      "price_from_thb": 5384754,
@@ -4528,7 +4285,6 @@
     {
      "beds": 1,
      "code": "1BL",
-     "free": 15,
      "name": "1 спальня",
      "area_sqm": 38.5,
      "price_from_thb": 5287123,
@@ -4538,7 +4294,6 @@
     {
      "beds": 2,
      "code": "2BS",
-     "free": 3,
      "name": "2 спальни",
      "area_sqm": 56.5,
      "price_from_thb": 8108715,
@@ -4548,7 +4303,6 @@
     {
      "beds": 2,
      "code": "2BM",
-     "free": 4,
      "name": "2 спальни",
      "area_sqm": 60,
      "price_from_thb": 8178173,
@@ -4558,7 +4312,6 @@
     {
      "beds": 2,
      "code": "2BM",
-     "free": 5,
      "name": "2 спальни",
      "area_sqm": 60.5,
      "price_from_thb": 8225721,
@@ -4568,7 +4321,6 @@
     {
      "beds": 2,
      "code": "2BM",
-     "free": 4,
      "name": "2 спальни",
      "area_sqm": 62,
      "price_from_thb": 8415911,
@@ -4578,7 +4330,6 @@
     {
      "beds": 3,
      "code": "3B",
-     "free": 4,
      "name": "3 спальни",
      "area_sqm": 112.5,
      "price_from_thb": 13826768,
@@ -4588,7 +4339,6 @@
     {
      "beds": 3,
      "code": "3B",
-     "free": 1,
      "name": "3 спальни",
      "area_sqm": 113,
      "price_from_thb": 14206500,
@@ -4598,7 +4348,6 @@
     {
      "beds": 3,
      "code": "3B",
-     "free": 1,
      "name": "3 спальни",
      "area_sqm": 117,
      "price_from_thb": 16236990,
@@ -4608,7 +4357,6 @@
     {
      "beds": 3,
      "code": "3BL",
-     "free": 9,
      "name": "3 спальни",
      "area_sqm": 119,
      "price_from_thb": 14987700,
@@ -4629,7 +4377,6 @@
     {
      "beds": 1,
      "code": "1BS",
-     "free": 66,
      "name": "1 спальня",
      "area_sqm": 28.4,
      "price_from_thb": 3145400,
@@ -4639,7 +4386,6 @@
     {
      "beds": 1,
      "code": "1BM",
-     "free": 77,
      "name": "1 спальня",
      "area_sqm": 30.3,
      "price_from_thb": 3622400,
@@ -4649,7 +4395,6 @@
     {
      "beds": 1,
      "code": "1BMC",
-     "free": 14,
      "name": "1 спальня",
      "area_sqm": 31,
      "price_from_thb": 3781400,
@@ -4659,7 +4404,6 @@
     {
      "beds": 1,
      "code": "1BMA",
-     "free": 1,
      "name": "1 спальня",
      "area_sqm": 38.4,
      "price_from_thb": 4526100,
@@ -4669,7 +4413,6 @@
     {
      "beds": 1,
      "code": "1BP",
-     "free": 63,
      "name": "1 спальня",
      "area_sqm": 44,
      "price_from_thb": 5350800,
@@ -4679,7 +4422,6 @@
     {
      "beds": 1,
      "code": "1BPC",
-     "free": 22,
      "name": "1 спальня",
      "area_sqm": 46.5,
      "price_from_thb": 5607400,
@@ -4689,7 +4431,6 @@
     {
      "beds": 1,
      "code": "1BPA",
-     "free": 6,
      "name": "1 спальня",
      "area_sqm": 50.9,
      "price_from_thb": 6358500,
@@ -4699,7 +4440,6 @@
     {
      "beds": 1,
      "code": "1BPA",
-     "free": 2,
      "name": "1 спальня",
      "area_sqm": 59.7,
      "price_from_thb": 7112100,
@@ -4709,7 +4449,6 @@
     {
      "beds": 2,
      "code": "2BS",
-     "free": 7,
      "name": "2 спальни",
      "area_sqm": 55.7,
      "price_from_thb": 6699100,
@@ -4719,7 +4458,6 @@
     {
      "beds": 2,
      "code": "2BM",
-     "free": 21,
      "name": "2 спальни",
      "area_sqm": 58.1,
      "price_from_thb": 6817500,
@@ -4729,7 +4467,6 @@
     {
      "beds": 2,
      "code": "2BMA",
-     "free": 2,
      "name": "2 спальни",
      "area_sqm": 62.9,
      "price_from_thb": 7560100,
@@ -4759,7 +4496,6 @@
     {
      "beds": 2,
      "code": "2 Bed-M",
-     "free": 1,
      "name": "2 спальни, тип M",
      "area_sqm": 99.95,
      "price_from_thb": 21030000,
@@ -4769,7 +4505,6 @@
     {
      "beds": 2,
      "code": "2 Bed-L",
-     "free": 2,
      "name": "2 спальни, тип L",
      "area_sqm": 120.2,
      "price_from_thb": 23260000,
@@ -4779,7 +4514,6 @@
     {
      "beds": 3,
      "code": "3 Bed-L",
-     "free": 9,
      "name": "3 спальни, тип L",
      "areaMax": 172.7,
      "areaMin": 167.05,
@@ -4791,7 +4525,6 @@
     {
      "beds": 3,
      "code": "Duplex",
-     "free": 3,
      "name": "Дуплекс, 3 спальни",
      "note": "Частный бассейн и многофункциональная комната",
      "areaMax": 298.9,
@@ -4852,7 +4585,6 @@
    "units": [
     {
      "beds": 0,
-     "free": 53,
      "name": "Студия",
      "areaMax": 31.4,
      "areaMin": 26.5,
@@ -4863,7 +4595,6 @@
     },
     {
      "beds": 1,
-     "free": 71,
      "name": "1 спальня",
      "areaMax": 53.4,
      "areaMin": 42.5,
@@ -4874,7 +4605,6 @@
     },
     {
      "beds": 2,
-     "free": 19,
      "name": "2 спальни",
      "areaMax": 70.4,
      "areaMin": 45,
@@ -4885,7 +4615,6 @@
     },
     {
      "beds": 3,
-     "free": 6,
      "name": "3 спальни",
      "area_sqm": 70.4,
      "price_from_thb": 11334400,
@@ -5047,7 +4776,6 @@
     {
      "beds": 1,
      "code": null,
-     "free": 6,
      "name": "1 спальня",
      "area_sqm": 34,
      "price_from_thb": 5746000,
@@ -5057,7 +4785,6 @@
     {
      "beds": 1,
      "code": null,
-     "free": 9,
      "name": "1 спальня",
      "area_sqm": 35,
      "price_from_thb": 6195000,
@@ -5067,7 +4794,6 @@
     {
      "beds": 1,
      "code": null,
-     "free": 1,
      "name": "1 спальня",
      "area_sqm": 50,
      "price_from_thb": 9450000,
@@ -5077,7 +4803,6 @@
     {
      "beds": 2,
      "code": null,
-     "free": 2,
      "name": "2 спальни",
      "area_sqm": 62,
      "price_from_thb": 10478000,
@@ -5087,7 +4812,6 @@
     {
      "beds": 2,
      "code": null,
-     "free": 3,
      "name": "2 спальни",
      "area_sqm": 65,
      "price_from_thb": 11050000,
@@ -5097,7 +4821,6 @@
     {
      "beds": 2,
      "code": null,
-     "free": 2,
      "name": "2 спальни",
      "area_sqm": 72,
      "price_from_thb": 11952000,
@@ -5118,7 +4841,6 @@
     {
      "beds": 0,
      "name": "студия",
-     "note": "закрытый список Property Library от 19.10.2026 (студии 26 и 28 м²)",
      "area_max": 28,
      "area_min": 26,
      "area_sqm": 28,
@@ -5129,7 +4851,6 @@
     {
      "beds": 1,
      "name": "1 спальня",
-     "note": "брошюра застройщика 12.10.2026; в прайсе 15.10.2026 — 33 и 35 м²",
      "area_max": 46,
      "area_min": 33,
      "area_sqm": 33,
@@ -5140,14 +4861,12 @@
     {
      "beds": 1,
      "name": "1 спальня+",
-     "note": "тип по планировке застройщика; 39 м², прайс застройщика 15.10.2026",
      "area_sqm": 39,
      "area": 39
     },
     {
      "beds": 2,
      "name": "2 спальни",
-     "note": "брошюра застройщика 12.10.2026; в прайсе 15.10.2026 — 51 и 52 м²",
      "area_max": 52,
      "area_min": 51
     }
@@ -5175,7 +4894,6 @@
     {
      "beds": 1,
      "code": "1BM5",
-     "free": 57,
      "name": "1 спальня",
      "area_sqm": 32.5,
      "price_from_thb": 4142362,
@@ -5185,7 +4903,6 @@
     {
      "beds": 1,
      "code": "1BM1",
-     "free": 25,
      "name": "1 спальня",
      "area_sqm": 33,
      "price_from_thb": 4232629,
@@ -5195,7 +4912,6 @@
     {
      "beds": 1,
      "code": "1BL1",
-     "free": 24,
      "name": "1 спальня",
      "area_sqm": 40.5,
      "price_from_thb": 5125870,
@@ -5205,7 +4921,6 @@
     {
      "beds": 1,
      "code": null,
-     "free": 22,
      "name": "1 спальня",
      "area_sqm": 50.5,
      "price_from_thb": 6783269,
@@ -5215,7 +4930,6 @@
     {
      "beds": 1,
      "code": "1BM3",
-     "free": 1,
      "name": "Пентхаус · 1 спальня",
      "area_sqm": 32.5,
      "price_from_thb": 4846826,
@@ -5225,7 +4939,6 @@
     {
      "beds": 2,
      "code": "2BM2",
-     "free": 26,
      "name": "2 спальни",
      "area_sqm": 60,
      "price_from_thb": 7990467,
@@ -5235,7 +4948,6 @@
     {
      "beds": 2,
      "code": "2BM5",
-     "free": 5,
      "name": "2 спальни",
      "area_sqm": 64,
      "price_from_thb": 8451393,
@@ -5245,7 +4957,6 @@
     {
      "beds": 2,
      "code": "2BL",
-     "free": 6,
      "name": "2 спальни",
      "area_sqm": 89,
      "price_from_thb": 11912757,
@@ -5255,7 +4966,6 @@
     {
      "beds": 2,
      "code": "2BXL",
-     "free": 5,
      "name": "2 спальни",
      "area_sqm": 120.5,
      "price_from_thb": 16015570,
@@ -5264,7 +4974,6 @@
     },
     {
      "beds": 2,
-     "free": 1,
      "name": "Пентхаус · 2 спальни",
      "area_sqm": 81,
      "price_from_thb": 11988000,
@@ -5273,7 +4982,6 @@
     },
     {
      "beds": 2,
-     "free": 1,
      "name": "Пентхаус · 2 спальни",
      "area_sqm": 99,
      "price_from_thb": 14652000,
@@ -5282,7 +4990,6 @@
     },
     {
      "beds": 2,
-     "free": 1,
      "name": "Пентхаус · 2 спальни",
      "area_sqm": 104.5,
      "price_from_thb": 15466000,
@@ -5291,7 +4998,6 @@
     },
     {
      "beds": 2,
-     "free": 1,
      "name": "Пентхаус · 2 спальни",
      "area_sqm": 105,
      "price_from_thb": 15540000,
@@ -5300,7 +5006,6 @@
     },
     {
      "beds": 3,
-     "free": 1,
      "name": "Пентхаус · 3 спальни",
      "area_sqm": 113.5,
      "price_from_thb": 16798000,
@@ -5309,7 +5014,6 @@
     },
     {
      "beds": 3,
-     "free": 1,
      "name": "Пентхаус · 3 спальни",
      "area_sqm": 120,
      "price_from_thb": 17760000,
@@ -5318,7 +5022,6 @@
     },
     {
      "beds": 3,
-     "free": 1,
      "name": "Пентхаус · 3 спальни",
      "area_sqm": 122,
      "price_from_thb": 18056000,
