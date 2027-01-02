@@ -27,7 +27,7 @@ function jpegSize(p) {
 /* 28.10.2026 Эльнур: «копии не уместны… своди в одну истину». Лист живёт только по адресу /<лист>/<номер>/ (build/nomera.json),
    старые адреса (<лист>.html, <лист>/index.html, kuartz-fizz.html) — переадресации из build/mkoffers.mjs. Превью ставим листу
    и каждой его переадресации (их находим по canonical), чтобы мессенджер по старой ссылке показал ту же картинку. */
-const ПРЕВЬЮ = { vibe2: 'offers/vibe2/img/preview-v13.jpg', 'zero-naiyang': 'offers/zero-naiyang/img/preview-v10.jpg',
+const ПРЕВЬЮ = { vibe2: 'offers/vibe2/img/preview-v13.jpg', 'zero-naiyang': 'offers/zero-naiyang/img/preview-v11.jpg',
   // 07.10 Эльнур: «превью ссылки соответствующее фото, не везде одно и то же» — /cg-capital и /aileen показывали Heritage
   'cg-capital': 'offers/cg-capital/img/preview-v10.jpg', aileen: 'offers/aileen/img/preview-v10.jpg',
   kuartz: 'offers/kuartz/img/preview-v11.jpg', fizz: 'offers/fizz/img/preview-v12.jpg', eden: 'offers/eden/img/preview-v11.jpg',
